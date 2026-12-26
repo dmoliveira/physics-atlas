@@ -1,14 +1,18 @@
+import { capstones } from "./capstones/catalog.js";
+import { cleanDesigns } from "./capstones/records.js";
 import { cleanSets } from "./study/sets.js";
 import { cleanRuns } from "./experiments/settings.js";
 import { lessons, paths } from "./course.js";
 import { labs } from "./labs.js";
+const filmIds = [...paths.map((p) => p.id), ...capstones.map((c) => c.film)];
 const lessonKeys = lessons.map((l) => l.slug);
 const projectKeys = paths.map((p) => "project/" + p.id);
 const saveKeys = [
   ...lessonKeys.map((k) => "lesson/" + k),
   ...projectKeys,
   ...paths.map((p) => "path/" + p.id),
-  ...paths.map((p) => "film/" + p.id),
+  ...filmIds.map((id) => "film/" + id),
+  ...capstones.map((c) => "capstone/" + c.id),
   ...labs.map((l) => "lab/" + l.id),
 ];
 export const key = "physics-atlas.v1";
@@ -30,22 +34,20 @@ export function clean(raw) {
   );
   const watched = select(
     Array.isArray(raw.watched) ? raw.watched : [],
-    paths.map((p) => p.id),
+    filmIds,
   );
   const videoTime = Object.fromEntries(
-    paths.flatMap((p) => {
-      const t = raw.videoTime?.[p.id];
-      return Number.isInteger(t) &&
-        t > 0 &&
-        t < 86400 &&
-        !watched.includes(p.id)
-        ? [[p.id, t]]
+    filmIds.flatMap((id) => {
+      const t = raw.videoTime?.[id];
+      return Number.isInteger(t) && t > 0 && t < 86400 && !watched.includes(id)
+        ? [[id, t]]
         : [];
     }),
   );
   return {
     version: 1,
     ...cleanSets(raw),
+    designs: cleanDesigns(raw.designs),
     watched,
     videoTime,
     saved: select(raw.saved, saveKeys),
