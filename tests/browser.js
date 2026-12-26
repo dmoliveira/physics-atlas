@@ -1,3 +1,4 @@
+import { checkPractice } from "./practice.js";
 import { exampleTour, exampleOnPhone } from "./examples.js";
 import { filmTour } from "./films.js";
 import { notebook } from "./notebook.js";
@@ -175,9 +176,10 @@ try {
   assert.equal(await $(".bookmark [href='#/lab/31']").count(), 1);
   await notebook(page, visit);
   await filmTour(page, visit);
+  await checkPractice(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 8 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `All ${lessons.length + paths.length * 2 + labs.length + 11 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();
