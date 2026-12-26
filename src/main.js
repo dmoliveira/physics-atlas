@@ -1,3 +1,4 @@
+import { readingLinks } from "./content/reading.js";
 import { tutorial } from "./tutorial.js";
 import "./style.css";
 import {
@@ -32,8 +33,8 @@ import {
   NotebookPen,
   ClipboardCheck,
 } from "lucide";
-import { lessons, paths, problem, accepts } from "./course.js";
-import { labs } from "./labs.js";
+import { lessons, paths, studyPaths, problem, accepts } from "./course.js";
+import { labs, labsFor } from "./labs.js";
 import { format } from "./draw.js";
 import { clean, empty, read, key, queue, schedule } from "./progress.js";
 import { mountLab } from "./player.js";
@@ -61,6 +62,8 @@ const logo = go(
 );
 const pad = (n) => String(n).padStart(2, "0");
 let filter = "All",
+  year = 0,
+  dimension = "all",
   state,
   dispose,
   noticeTimer,
@@ -90,7 +93,7 @@ function toggle(key, value) {
   else list.push(value);
   persist();
 }
-const records = paths.flatMap((p) => [
+const records = studyPaths.flatMap((p) => [
   {
     url: "path/" + p.id,
     title: p.title,
@@ -102,16 +105,16 @@ const records = paths.flatMap((p) => [
     url: "lesson/" + l.slug,
     title: l.title,
     type: p.title,
-    words: l.idea + " " + l.apply,
+    words: [l.idea, l.apply, l.formula, l.unit].join(" "),
     i: BookOpen,
   })),
-  {
-    url: "lab/" + p.id,
-    title: labs[p.id - 1].name,
-    type: "Interactive lab",
-    words: labs[p.id - 1].description,
+  ...labsFor(p.id).map((l) => ({
+    url: "lab/" + l.id,
+    title: l.name,
+    type: (l.spatial ? "3D" : "2D") + " interactive lab",
+    words: p.title + " " + l.description + " " + l.formula,
     i: FlaskConical,
-  },
+  })),
   {
     url: "project/" + p.id,
     title: p.project,
@@ -169,17 +172,18 @@ const progress = (n, total) =>
   `<progress value="${n}" max="${total}" aria-label="${n} of ${total} complete"></progress>`;
 const completed = (p) =>
   p.items.filter((l) => state.done.includes(l.slug)).length;
-function card(p, mode = "path") {
-  const url = mode + "/" + p.id,
-    lab = labs[p.id - 1],
+function card(p, mode = "path", lab) {
+  const url = mode + "/" + (lab?.id ?? p.id),
     isLab = mode === "lab",
     isPath = mode === "path";
   const name = isPath ? p.title : isLab ? lab.name : p.project;
   const meta = isPath
     ? icon(BookOpen, 16) +
-      "6 lessons" +
+      p.items.length +
+      " lessons" +
       icon(FlaskConical, 16) +
-      "1 lab" +
+      labsFor(p.id).length +
+      " labs" +
       icon(FolderCode, 16) +
       "1 project"
     : isLab
@@ -190,14 +194,29 @@ function card(p, mode = "path") {
         "Video guide"
       : icon(ClipboardCheck, 16) + "3 milestones";
   const n = completed(p);
-  return `<article class="card">
- <div class="art"><img ${p.id < 4 ? "" : 'loading="lazy"'} src="./art/${p.id}.webp" alt="">${save(url)}</div>
- <div class="body"><div class="category ${p.level.toLowerCase()}">${isPath ? "Path " + pad(p.id) : p.title} <i></i> ${p.level}</div>
+  const image = isLab ? "posters/" + lab.id : "art/" + p.id;
+  return `<article class="card ${isLab ? "lab-card" : ""}">
+ <div class="art"><img ${p.order < 4 ? "" : 'loading="lazy"'} src="./${image}.webp" alt="">${save(url)}</div>
+ <div class="body"><div class="category ${p.level.toLowerCase()}">${isPath ? "Path " + pad(p.order) + " · Year " + p.year : p.title} <i></i> ${p.level}</div>
  <h3>${go(url, name, "stretch")}</h3>
  <div class="meta">${meta}</div>
- ${isPath && n ? `<div class="meter">${progress(n, 6)}${n}/6</div>` : state.projects.includes(url) ? '<div class="success">Completed</div>' : ""}</div></article>`;
+ ${isPath && n ? `<div class="meter">${progress(n, p.items.length)}${n}/${p.items.length}</div>` : state.projects.includes(url) ? '<div class="success">Completed</div>' : ""}</div></article>`;
 }
 function catalogue(mode) {
+  const selected = studyPaths.filter(
+    (p) =>
+      (filter === "All" || filter === p.level) && (!year || year === p.year),
+  );
+  const tiles = selected.flatMap((p) =>
+    mode === "lab"
+      ? labsFor(p.id)
+          .filter(
+            (l) =>
+              dimension === "all" || (l.spatial ? "3D" : "2D") === dimension,
+          )
+          .map((l) => card(p, mode, l))
+      : [card(p, mode)],
+  );
   let title =
     mode === "path"
       ? "Learning paths"
@@ -210,15 +229,15 @@ function catalogue(mode) {
       : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
   return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}
  <div class="row catalogue">${mode === "path" ? `<h2>${title}</h2>` : "<h2>All topics</h2>"}
- <div class="actions filters"><div class="switch" aria-label="Level">${["All", "Core", "Advanced"].map((v) => `<button data-filter="${v}" aria-pressed="${v === filter}">${v}</button>`).join("")}</div>
+ <div class="actions filters">
+ ${mode === "lab" ? `<select aria-label="Lab dimensions" id="dimension">${["all", "2D", "3D"].map((d) => `<option value="${d}" ${dimension === d ? "selected" : ""}>${d === "all" ? "2D & 3D" : d}</option>`).join("")}</select>` : ""}
+ <select aria-label="Study year" id="year">${[0, 1, 2, 3, 4].map((n) => `<option value="${n}" ${n === year ? "selected" : ""}>${n ? "Year " + n : "All years"}</option>`).join("")}</select>
+ <div class="switch" aria-label="Level">${["All", "Core", "Advanced"].map((v) => `<button data-filter="${v}" aria-pressed="${v === filter}">${v}</button>`).join("")}</div>
  <button data-action="view" class="icon view" aria-label="Switch to ${state.list ? "grid" : "list"} view" title="Switch view">${icon(state.list ? LayoutGrid : List, 21)}</button></div></div>
- <div class="cards ${state.list ? "list" : ""}">${paths
-   .filter((p) => filter === "All" || filter === p.level)
-   .map((p) => card(p, mode))
-   .join("")}</div></section>`;
+ <div class="cards ${state.list ? "list" : ""}">${tiles.join("") || '<div class="panel"><h3>No matching labs</h3><p>Try a different year or dimension.</p><button class="link" data-action="clear">Clear filters</button></div>'}</div></section>`;
 }
 const pathHeader = (p) =>
-  `<div class="category ${p.level.toLowerCase()}">Year ${p.year}<i></i>Path ${pad(p.id)}<i></i>${p.level}</div>`;
+  `<div class="category ${p.level.toLowerCase()}">Year ${p.year}<i></i>Path ${pad(p.order)}<i></i>${p.level}</div>`;
 function listRow(r, done = false) {
   return go(
     r.url,
@@ -232,9 +251,13 @@ const rowFor = (url, done) =>
     done,
   );
 function lessonList(p, current) {
-  return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), 6)}${completed(p)}/6</div>
+  return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), p.items.length)}${completed(p)}/${p.items.length}</div>
  ${p.items.map((l) => go("lesson/" + l.slug, `<span>${state.done.includes(l.slug) ? icon(CircleCheck, 18) : pad(l.number)}</span>${l.title}`, "chapter " + (current === l.slug ? "here" : ""))).join("")}
- ${rowFor("lab/" + p.id)}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}</div>`;
+ ${labsFor(p.id)
+   .map((l) => rowFor("lab/" + l.id))
+   .join(
+     "",
+   )}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}</div>`;
 }
 function pathView(p) {
   const next = p.items.find((l) => !state.done.includes(l.slug)) || p.items[0];
@@ -245,6 +268,7 @@ function pathView(p) {
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
+ <h2>Further reading</h2>${readingLinks(ext, p.id)}
  </div>${lessonList(p)}</div></section>`;
 }
 const listen = `<button class="btn small" data-action="listen" aria-controls="narration" aria-expanded="false">${icon(Volume2, 17)} Listen</button>`;
@@ -274,9 +298,11 @@ function lessonView(l) {
  <div id="exercise"></div></section>
  <details class="notes" ${state.notes[l.slug] ? "open" : ""}><summary>${icon(NotebookPen)} My notes</summary>
  <textarea id="notes" aria-label="Personal notes" maxlength="6000" placeholder="Write a prediction or question…"></textarea><small>Saved in this browser. Export a backup from My learning.</small></details>
- <div class="actions">${go("lab/" + l.path, icon(FlaskConical) + labs[l.path - 1].name, "btn")}${ext(forum + "/new?category=q-a", "Ask a question", "btn")}</div>
+ <div class="actions">${labsFor(l.path)
+   .map((m) => go("lab/" + m.id, icon(FlaskConical) + m.name, "btn small"))
+   .join("")}${ext(forum + "/new?category=q-a", "Ask a question", "btn")}</div>
  <div class="finish actions"><button class="btn ${done ? "" : "primary"}" data-action="complete">${icon(done ? CircleCheck : Check)} ${done ? "Completed · Undo" : "Mark complete"}</button>
- ${l.number === 6 ? go("project/" + l.path, "Open project" + icon(ArrowRight), "btn") : ""}</div>
+ ${l.number === p.items.length ? go("project/" + l.path, "Open project" + icon(ArrowRight), "btn") : ""}</div>
  <div class="row next">${previous ? go("lesson/" + previous.slug, icon(ArrowLeft, 16) + previous.title) : "<span></span>"}
  ${next ? go("lesson/" + next.slug, next.title + icon(ArrowRight, 16)) : go("learning", "View progress")}</div>
  </article>${lessonList(p, l.slug)}</div></section>`;
@@ -316,13 +342,13 @@ function projectView(p) {
  <button class="btn primary" data-action="project">${icon(Check)}${state.projects.includes(url) ? "Completed · Undo" : "Mark project complete"}</button>
  </article>${lessonList(p)}</div></section>`;
 }
-function labView(p) {
-  const l = labs[p.id - 1];
+function labView(l) {
+  const p = paths[l.path - 1];
   return `<section class="wrap section">${back("labs", "Interactive labs")}<div class="columns">
- <article class="reading lab"><div class="row">${pathHeader(p)}${save("lab/" + p.id)}</div><h1>${l.name}</h1>
+ <article class="reading lab"><div class="row">${pathHeader(p)}${save("lab/" + l.id)}</div><h1>${l.name}</h1>
  <div id="player"></div><h2>How it works</h2><p>${l.description}</p><div class="equation">${l.formula}</div>
  <h2>Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
- <video controls playsinline preload="none" poster="./art/${p.id}.webp" aria-label="${l.name} demonstration" src="./clips/${p.id}.mp4"></video>
+ <video controls playsinline preload="none" poster="./posters/${l.id}.webp" aria-label="${l.name} demonstration" src="./clips/${l.id}.mp4"></video>
  <details><summary>Video transcript</summary>${l.shots.map(([a, b, line], j) => `<p><b>0:${pad(j * 6)}</b> · ${l.controls.map(([name, unit], k) => name + " " + [a, b][k] + unit).join(", ")}<br>${line}</p>`).join("")}</details>
  ${ext(forum + "/new?category=q-a", "Ask about this experiment")}</article>${lessonList(p)}</div></section>`;
 }
@@ -363,9 +389,9 @@ function learning() {
     notes = Object.keys(state.notes).filter((k) => state.notes[k]);
   return `<section class="wrap section">${back()}<div class="row"><h1>My learning</h1>${go("bookmarks", icon(Bookmark) + "Bookmarks (" + state.saved.length + ")", "btn")}</div>
  <div class="metrics">${[
-   [state.done.length, 72, "Lessons completed"],
-   [state.practice.length, 72, "Lessons with a correct answer"],
-   [state.projects.length, 12, "Projects completed"],
+   [state.done.length, lessons.length, "Lessons completed"],
+   [state.practice.length, lessons.length, "Lessons with a correct answer"],
+   [state.projects.length, paths.length, "Projects completed"],
  ]
    .map(
      ([n, t, label]) =>
@@ -375,18 +401,18 @@ function learning() {
  <div class="columns"><div><h2>${state.last ? "Continue learning" : "Start learning"}</h2>
  ${rowFor("lesson/" + next.slug)}
  <h2>Your four-year study plan</h2>
- <p>Work at your own pace. Each year includes three paths with a lab and a project in each.</p>
+ <p>Work at your own pace. Each year has five paths. Each path includes eight lessons, two labs and a programming project.</p>
  ${[1, 2, 3, 4]
    .map(
      (
        y,
-     ) => `<h3 class="year">Year ${y} · ${["Mechanics & signals", "Electricity & light", "Engineering systems", "Models & modern physics"][y - 1]}</h3>
- ${paths
+     ) => `<h3 class="year">Year ${y} · ${["Motion, maths & waves", "Fields, signals & light", "Engineering systems", "Models & modern physics"][y - 1]}</h3>
+ ${studyPaths
    .filter((p) => p.year === y)
    .map((p) =>
      go(
        "path/" + p.id,
-       `<img src="./art/${p.id}.webp" alt=""><span><strong>${p.title}</strong><small>${completed(p)}/6 lessons · ${state.projects.includes("project/" + p.id) ? "Project complete" : "Project open"}</small></span>${icon(ChevronRight)}`,
+       `<img src="./art/${p.id}.webp" alt=""><span><strong>${p.title}</strong><small>${completed(p)}/${p.items.length} lessons · ${state.projects.includes("project/" + p.id) ? "Project complete" : "Project open"}</small></span>${icon(ChevronRight)}`,
        "entry",
      ),
    )
@@ -404,48 +430,8 @@ function learning() {
  ${ext(forum, "Community discussions")}</div></div></section>`;
 }
 function resources() {
-  const fl = "https://www.feynmanlectures.caltech.edu/";
-  const links = [
-    [
-      "University Physics, Volume 1",
-      "Mechanics, waves and fluids",
-      "https://openstax.org/details/books/university-physics-volume-1",
-    ],
-    [
-      "University Physics, Volume 2",
-      "Thermodynamics, electricity and magnetism",
-      "https://openstax.org/details/books/university-physics-volume-2",
-    ],
-    [
-      "University Physics, Volume 3",
-      "Optics and modern physics",
-      "https://openstax.org/details/books/university-physics-volume-3",
-    ],
-    [
-      "The Feynman Lectures on Physics",
-      "Classical physics and worked reasoning",
-      fl + "I_toc.html",
-    ],
-    ["The laws of induction", "Fields and circuits", fl + "II_17.html"],
-    ["Probability amplitudes", "Quantum mechanics", fl + "III_03.html"],
-    [
-      "The special theory of relativity",
-      "Moving clocks and coordinates",
-      fl + "I_15.html",
-    ],
-    [
-      "Integration basics",
-      "Programming numerical methods",
-      "https://gafferongames.com/post/integration_basics/",
-    ],
-    [
-      "NIST fundamental constants",
-      "Reference values and units",
-      "https://physics.nist.gov/cuu/Constants/",
-    ],
-  ];
   return `<section class="wrap section narrow">${back()}<h1>Reading list</h1><p>Go deeper with an open textbook, a lecture or a programming guide.</p>
- ${links.map(([title, type, url]) => ext(url, `<span><strong>${title}</strong><small>${type}</small></span>`, "entry")).join("")}</section>`;
+ ${readingLinks(ext)}</section>`;
 }
 let current, unit, mode;
 function render(stay = false) {
@@ -453,9 +439,11 @@ function render(stay = false) {
   dispose = null;
   $("audio")?.pause();
   window.speechSynthesis?.cancel();
-  const [route, id] = location.hash.slice(2).split("/");
+  const [locationPath, params] = location.hash.slice(2).split("?");
+  const [route, id] = locationPath.split("/");
+  const lab = route === "lab" ? labs.find((l) => String(l.id) === id) : null;
   mode = route || "path";
-  unit = paths.find((p) => String(p.id) === id);
+  unit = lab ? paths[lab.path - 1] : paths.find((p) => String(p.id) === id);
   current = lessons.find((l) => l.slug === id);
   let view,
     active = route;
@@ -472,7 +460,7 @@ function render(stay = false) {
       route === "path"
         ? pathView(unit)
         : route === "lab"
-          ? labView(unit)
+          ? labView(lab)
           : projectView(unit);
     active = route === "path" ? "" : route + "s";
   } else if (route === "learning") view = learning();
@@ -506,7 +494,7 @@ function render(stay = false) {
     };
   }
   if ($("#player"))
-    dispose = mountLab($("#player"), unit.id, icon, {
+    dispose = mountLab($("#player"), lab.id, icon, {
       Play,
       Pause,
       RotateCcw,
@@ -631,9 +619,15 @@ document.addEventListener("click", (e) => {
       $('[data-save="' + url + '"]')?.focus({ preventScroll: true });
     }
   }
-  if (f || action === "view") {
-    if (f) filter = f;
-    else {
+  if (f || action === "view" || action === "clear") {
+    if (action === "clear") {
+      year = 0;
+      filter = "All";
+      dimension = "all";
+    } else if (f) {
+      filter = f;
+      year = 0;
+    } else {
       state.list = !state.list;
       persist();
     }
@@ -696,7 +690,21 @@ document.addEventListener("click", (e) => {
   }
   if (action === "import") $("#backup").click();
 });
+document.addEventListener("change", (e) => {
+  const id = e.target.id;
+  if (id !== "year" && id !== "dimension") return;
+  if (id === "year") {
+    year = Number(e.target.value);
+    filter = "All";
+  } else dimension = e.target.value;
+  const top = $(".catalogue").getBoundingClientRect().top;
+  render(true);
+  window.scrollBy(0, $(".catalogue").getBoundingClientRect().top - top);
+  $("#" + id).focus({ preventScroll: true });
+});
 window.addEventListener("hashchange", () => {
+  year = 0;
+  dimension = "all";
   filter = "All";
   render();
 });

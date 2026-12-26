@@ -1,10 +1,12 @@
 import { lessons, paths } from "./course.js";
+import { labs } from "./labs.js";
 const lessonKeys = lessons.map((l) => l.slug);
 const projectKeys = paths.map((p) => "project/" + p.id);
 const saveKeys = [
   ...lessonKeys.map((k) => "lesson/" + k),
   ...projectKeys,
-  ...paths.flatMap((p) => ["path/" + p.id, "lab/" + p.id]),
+  ...paths.map((p) => "path/" + p.id),
+  ...labs.map((l) => "lab/" + l.id),
 ];
 export const key = "physics-atlas.v1";
 export function clean(raw) {

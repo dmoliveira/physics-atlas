@@ -37,8 +37,8 @@ export function mountLab(
       id,
       values,
       time,
-      (values[2] * Math.PI) / 180,
-      (values[3] * Math.PI) / 180,
+      lab.spatial ? (values[2] * Math.PI) / 180 : undefined,
+      lab.spatial ? (values[3] * Math.PI) / 180 : undefined,
     );
   }
   function change() {
@@ -62,7 +62,7 @@ export function mountLab(
     paint();
   }
   function loop(now) {
-    time += Math.min(0.08, (now - old) / 1000);
+    time += Math.min(0.08, Math.max(0, now - old) / 1000);
     old = now;
     paint();
     frame = requestAnimationFrame(loop);

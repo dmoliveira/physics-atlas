@@ -1260,3 +1260,70 @@ audio {
 .columns > * {
   min-width: 0;
 }
+
+select {
+  min-height: 43px;
+  border: 1px solid var(--stroke);
+  padding: 0 10px;
+  background: #111c2d;
+  color: #dbe7f6;
+  font: 600 14px var(--body);
+  border-radius: 11px;
+  cursor: pointer;
+}
+select:hover {
+  border-color: #56778d;
+}
+.catalogue {
+  flex-wrap: wrap;
+}
+.lab-card .art {
+  background: #081625;
+  aspect-ratio: 2;
+}
+.lab-card .art img {
+  object-fit: contain;
+}
+.list .lab-card .art {
+  aspect-ratio: auto;
+}
+@media (min-width: 961px) {
+  .outline {
+    max-height: calc(100svh - 48px);
+    overflow: auto;
+    scrollbar-width: thin;
+  }
+}
+@media (max-width: 640px) {
+  .filters .switch {
+    order: -1;
+  }
+  .filters .view {
+    order: -1;
+  }
+  .filters select {
+    flex: 1;
+  }
+  .filters {
+    gap: 10px 5px;
+  }
+  .filters:has(#dimension) select {
+    min-width: 42%;
+  }
+  .filters .switch button {
+    padding-inline: clamp(8px, 3vw, 14px);
+  }
+}
+@media (max-width: 475px) {
+  .filters:has(#dimension) .switch {
+    flex: 1;
+    justify-content: space-evenly;
+  }
+  .filters:not(:has(#dimension)) .switch {
+    flex: 1;
+    justify-content: space-evenly;
+  }
+  .filters:not(:has(#dimension)) select {
+    flex-basis: 100%;
+  }
+}
