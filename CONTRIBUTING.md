@@ -20,9 +20,9 @@ The browser test opens its own preview server and uses an isolated browser profi
 
 | Area | Files | Review notes |
 | --- | --- | --- |
-| Lessons and project briefs | [course.js](src/course.js) | Keep existing slugs and path order stable. Bookmarks and backups depend on them. |
+| Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Change the recommended order in the sequence list. Bookmarks and backups depend on them. |
 | Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
-| Experiments | [labs.js](src/labs.js), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
+| Experiments | [labs.js](src/labs.js), [experiments](src/experiments), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
 | Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
 | Study records | [progress.js](src/progress.js) | Preserve old exports, validate imports and use plain text for learner notes. Avoid collecting personal information. |
 | Navigation and visuals | [main.js](src/main.js), [style.css](src/style.css) | Test relative links under a Pages subdirectory, keyboard focus, reduced motion and long headings. |
@@ -35,7 +35,7 @@ Runtime audio and video are checked in. The ordinary build needs no media genera
 
 ### Demonstrations
 
-Install FFmpeg with libx264 and Chromium through Playwright. Run `npm run videos -- 9` to render the orbit guide or `npm run videos` for the full set. Each recording uses three six-second sequences from the lab definitions. Check captions, units, parameter values and the matching text transcript.
+Install FFmpeg with libx264 and Chromium through Playwright. Run `npm run videos -- 9` to render the orbit guide or `npm run videos` for the full set. Each recording uses three six-second sequences from the lab definitions. Use space-separated lab IDs for a subset. Run `node scripts/posters.js` for fresh WebP previews. Check captions, units, parameter values and the matching text transcript. Run `python3 scripts/check-media.py` to decode the media collection and check durations.
 
 ### Spoken introductions
 
@@ -50,7 +50,7 @@ gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx \
 .work/voice/bin/python scripts/narrate.py units
 ```
 
-Pass one or more lesson slugs, or omit them to render every introduction. Listen for mispronounced units or symbols. Keep the introductory paragraph as the text equivalent. Avoid committing model weights, logs, browser profiles or study backups.
+Pass one or more lesson slugs, use `--missing` for new lessons, or omit the arguments to render every introduction. Listen for mispronounced units or symbols. Keep the introductory paragraph as the text equivalent. Avoid committing model weights, logs, browser profiles or study backups.
 
 ## Publishing
 

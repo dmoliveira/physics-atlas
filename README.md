@@ -4,8 +4,8 @@
 <p align="center"><strong>Interactive physics for computer science and engineering students</strong></p>
 <p align="center">
   <a href="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml"><img alt="Test and publish" src="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml/badge.svg"></a>
-  <a href="https://dmoliveira.github.io/physics-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/lessons-72-64ebcc?labelColor=122035"></a>
-  <a href="https://dmoliveira.github.io/physics-atlas/#/labs"><img alt="12 interactive labs" src="https://img.shields.io/badge/interactive_labs-12-aecfff?labelColor=122035"></a>
+  <a href="https://dmoliveira.github.io/physics-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/lessons-160-64ebcc?labelColor=122035"></a>
+  <a href="https://dmoliveira.github.io/physics-atlas/#/labs"><img alt="40 interactive labs" src="https://img.shields.io/badge/interactive_labs-40-aecfff?labelColor=122035"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ffd585?labelColor=122035"></a>
   <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Donate with Stripe" src="https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&logoColor=white"></a>
 </p>
@@ -27,22 +27,36 @@ Set the [projectile lab](https://dmoliveira.github.io/physics-atlas/#/lab/1) to 
 
 ## 🧭 A suggested four-year route
 
-Each path has six short lessons, a lab with an 18-second captioned demonstration and a three-part project. Start anywhere. Each path lists its prerequisites.
+Each path has eight narrated lessons, two interactive labs with 18-second captioned demonstrations and a three-part programming project. Start anywhere. Each path lists its prerequisites.
 
 | Year | Learning path | Project |
 | --- | --- | --- |
 | 1 · Core | [01 Motion & forces](https://dmoliveira.github.io/physics-atlas/#/path/1) | [Build a launch simulator](https://dmoliveira.github.io/physics-atlas/#/project/1) |
-| | [02 Energy & momentum](https://dmoliveira.github.io/physics-atlas/#/path/2) | [Design a collision engine](https://dmoliveira.github.io/physics-atlas/#/project/2) |
-| | [03 Waves & sound](https://dmoliveira.github.io/physics-atlas/#/path/3) | [Build a beat detector](https://dmoliveira.github.io/physics-atlas/#/project/3) |
-| 2 · Core | [04 Electricity & circuits](https://dmoliveira.github.io/physics-atlas/#/path/4) | [Prototype an RC timer](https://dmoliveira.github.io/physics-atlas/#/project/4) |
-| | [05 Fields & magnetism](https://dmoliveira.github.io/physics-atlas/#/path/5) | [Trace a charged particle](https://dmoliveira.github.io/physics-atlas/#/project/5) |
-| | [06 Light & optics](https://dmoliveira.github.io/physics-atlas/#/path/6) | [Write a two-medium ray tracer](https://dmoliveira.github.io/physics-atlas/#/project/6) |
-| 3 · Advanced | [07 Heat & matter](https://dmoliveira.github.io/physics-atlas/#/path/7) | [Budget a processor’s heat](https://dmoliveira.github.io/physics-atlas/#/project/7) |
-| | [08 Fluids & structures](https://dmoliveira.github.io/physics-atlas/#/path/8) | [Investigate a flow sensor](https://dmoliveira.github.io/physics-atlas/#/project/8) |
-| | [09 Rotation & gravity](https://dmoliveira.github.io/physics-atlas/#/path/9) | [Verify an orbital predictor](https://dmoliveira.github.io/physics-atlas/#/project/9) |
-| 4 · Advanced | [10 Computational physics](https://dmoliveira.github.io/physics-atlas/#/path/10) | [Compare integration schemes](https://dmoliveira.github.io/physics-atlas/#/project/10) |
-| | [11 Quantum physics](https://dmoliveira.github.io/physics-atlas/#/path/11) | [Sample an electron in a box](https://dmoliveira.github.io/physics-atlas/#/project/11) |
-| | [12 Relativity & spacetime](https://dmoliveira.github.io/physics-atlas/#/path/12) | [Build a clock comparison tool](https://dmoliveira.github.io/physics-atlas/#/project/12) |
+|  | [02 Energy & momentum](https://dmoliveira.github.io/physics-atlas/#/path/2) | [Design a collision engine](https://dmoliveira.github.io/physics-atlas/#/project/2) |
+|  | [03 Waves & sound](https://dmoliveira.github.io/physics-atlas/#/path/3) | [Build a beat detector](https://dmoliveira.github.io/physics-atlas/#/project/3) |
+|  | [04 Maths for physics](https://dmoliveira.github.io/physics-atlas/#/path/13) | [Calibrate a distance sensor](https://dmoliveira.github.io/physics-atlas/#/project/13) |
+|  | [05 Oscillations & resonance](https://dmoliveira.github.io/physics-atlas/#/path/14) | [Tune a vibration absorber](https://dmoliveira.github.io/physics-atlas/#/project/14) |
+| 2 · Core | [06 Electricity & circuits](https://dmoliveira.github.io/physics-atlas/#/path/4) | [Prototype an RC timer](https://dmoliveira.github.io/physics-atlas/#/project/4) |
+|  | [07 Fields & magnetism](https://dmoliveira.github.io/physics-atlas/#/path/5) | [Trace a charged particle](https://dmoliveira.github.io/physics-atlas/#/project/5) |
+|  | [08 Light & optics](https://dmoliveira.github.io/physics-atlas/#/path/6) | [Write a two-medium ray tracer](https://dmoliveira.github.io/physics-atlas/#/project/6) |
+|  | [09 Signals & spectra](https://dmoliveira.github.io/physics-atlas/#/path/15) | [Find a hidden frequency](https://dmoliveira.github.io/physics-atlas/#/project/15) |
+|  | [10 Electronics & sensors](https://dmoliveira.github.io/physics-atlas/#/path/16) | [Build a virtual light meter](https://dmoliveira.github.io/physics-atlas/#/project/16) |
+| 3 · Advanced | [11 Heat & matter](https://dmoliveira.github.io/physics-atlas/#/path/7) | [Budget a processor’s heat](https://dmoliveira.github.io/physics-atlas/#/project/7) |
+|  | [12 Fluids & structures](https://dmoliveira.github.io/physics-atlas/#/path/8) | [Investigate a flow sensor](https://dmoliveira.github.io/physics-atlas/#/project/8) |
+|  | [13 Rotation & gravity](https://dmoliveira.github.io/physics-atlas/#/path/9) | [Verify an orbital predictor](https://dmoliveira.github.io/physics-atlas/#/project/9) |
+|  | [14 Materials & machines](https://dmoliveira.github.io/physics-atlas/#/path/17) | [Compare two beam designs](https://dmoliveira.github.io/physics-atlas/#/project/17) |
+|  | [15 Robotics & control](https://dmoliveira.github.io/physics-atlas/#/path/18) | [Program a virtual tracking robot](https://dmoliveira.github.io/physics-atlas/#/project/18) |
+| 4 · Advanced | [16 Computational physics](https://dmoliveira.github.io/physics-atlas/#/path/10) | [Compare integration schemes](https://dmoliveira.github.io/physics-atlas/#/project/10) |
+|  | [17 Quantum physics](https://dmoliveira.github.io/physics-atlas/#/path/11) | [Sample an electron in a box](https://dmoliveira.github.io/physics-atlas/#/project/11) |
+|  | [18 Relativity & spacetime](https://dmoliveira.github.io/physics-atlas/#/path/12) | [Build a clock comparison tool](https://dmoliveira.github.io/physics-atlas/#/project/12) |
+|  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
+|  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
+
+## 🧪 Three more experiments to try
+
+| [![Two-link robot](public/posters/18.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/18) | [![Sampled wave](public/posters/15.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/15) | [![An exoplanet transit](public/posters/20.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/20) |
+| :-- | :-- | :-- |
+| **[Reach a target](https://dmoliveira.github.io/physics-atlas/#/lab/18)** · Rotate the arm, then the camera. Which changes the actual coordinates? | **[Fool a sampler](https://dmoliveira.github.io/physics-atlas/#/lab/15)** · Find two waves that leave exactly the same samples. | **[Find a planet](https://dmoliveira.github.io/physics-atlas/#/lab/20)** · Double a planet’s radius and predict the change in starlight. |
 
 ## 📚 How to study
 
