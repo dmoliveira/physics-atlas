@@ -136,6 +136,14 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 
 **Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, capstone trials and tasks, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
+## 📥 Take a course offline
+
+1. Open [Offline downloads](https://dmoliveira.github.io/physics-atlas/#/offline) from **Study** or **My learning**. Choose **Save** on the interactive course. This small download includes the diagrams, simulations, transcripts, practice sets and programming projects.
+2. Add any combination of lesson audio, experiment previews, narrated films and printable books. Check the size next to each group. Keep this page open while files are saving.
+3. Reopen the same address in the same browser. If you use a home-screen app, save from inside that app. Choose **Check for updates** when connected to replace an older edition. You can remove saved downloads without removing study progress.
+
+Downloads are optional. Use a recent browser with site storage enabled over HTTPS or localhost. Your browser can reclaim space. Keep a separate JSON backup of your progress. External references and discussions require a connection.
+
 ## 💬 Learn with others
 
 - [Ask a question](https://github.com/dmoliveira/physics-atlas/discussions/categories/q-a) with the lesson link, assumptions and the step where you got stuck.

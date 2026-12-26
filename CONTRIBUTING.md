@@ -13,6 +13,7 @@ npm run build
 npx playwright install chromium
 npm run test:figures
 npm run test:browser
+npm run test:offline
 ```
 
 The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
@@ -97,6 +98,14 @@ Each [model](src/capstones/models) exports a standalone function of three number
 ### Experiments and private data
 
 The [lab challenges](src/experiments/challenges.js) fix one control and check the displayed outcome. Provide a reachable reference solution, a hint and a different default setup. Preserve input order and stored units. [Setup links](src/experiments/settings.js) accept only validated control values. Keep notes, saved runs and other student data out of these links.
+
+## Offline editions
+
+Use `npm run build` followed by `npm run preview` for the real [offline manager](src/offline). The development server deliberately skips registration. The [inventory builder](scripts/offline.js) groups every output file, checks the allowlist and records byte sizes and SHA-256 digests. Keep paths relative to the deployed base URL. After changing the app mark, regenerate the PNG icons with `node scripts/app-icons.js`.
+
+The initial visit registers no worker. The first successful download installs a module worker scoped to the current Pages subdirectory. The downloader verifies all files in a temporary cache, then replaces that group's pointer. A cancelled or inconsistent download leaves the earlier copy available. Each scope uses a distinct storage prefix. Never clear unrelated caches or local progress when removing an edition.
+
+The [offline tour](tests/offline.js) serves a subdirectory and supplies an inconsistent release before cutting network access. It checks script chunks, data transfer, byte ranges, PDF and caption files, and removal. Use `ATLAS_PLAY=1 npm run test:offline` with Chromium and WebKit to exercise actual MP4 playback in both engines. Use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:offline` to check just the deployed core in a disposable profile.
 
 ## Publishing
 
