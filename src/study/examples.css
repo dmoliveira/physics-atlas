@@ -1,0 +1,220 @@
+.jump-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  margin: 0 0 24px;
+}
+.jump-links .link {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.why {
+  margin: 0 0 30px;
+}
+.why p {
+  padding: 3px 0 3px 18px;
+  border-left: 2px solid #2f635f;
+}
+.worked .row h2 {
+  margin: 0;
+}
+.worked,
+.applied,
+#concept,
+#numeric,
+#study-notes {
+  scroll-margin-top: 12px;
+}
+.worked:focus,
+.applied:focus,
+#concept:focus,
+#numeric:focus,
+#study-notes:focus {
+  outline: none;
+}
+.explorer {
+  padding: 21px;
+  background: linear-gradient(150deg, #112539, #0e1b2c);
+}
+.model-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  gap: 12px 28px;
+}
+.model-inputs label,
+.plot-controls label,
+.model-result span {
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 550;
+}
+.model-inputs b {
+  font-variant-numeric: tabular-nums;
+}
+.model-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 11px 0 15px;
+  border-bottom: 1px solid #2a4056;
+}
+.model-result output {
+  font: 750 24px var(--heading);
+  color: var(--mint);
+}
+.plot-controls {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.plot-controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plot-controls select {
+  min-height: 39px;
+  padding: 4px;
+  max-width: 100%;
+}
+.plot-controls .switch button {
+  padding: 5px 10px;
+  font-size: 13px;
+  gap: 6px;
+}
+#model-plot .chart {
+  margin-bottom: 8px;
+}
+#model-table {
+  margin-top: 16px;
+}
+#model-table td:first-child {
+  text-align: left;
+}
+#model-table tr.selected {
+  background: #154045;
+}
+#model-tip {
+  display: block;
+  margin-top: 10px;
+}
+#working {
+  margin: 16px 0;
+}
+#solution {
+  padding-left: 23px;
+}
+#solution:not(:has(li:not([hidden]))) {
+  margin: 0;
+}
+#solution li {
+  padding: 6px 0 7px 8px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #cedbed;
+}
+#solution li::marker {
+  color: var(--mint);
+  font-weight: 700;
+}
+#concept {
+  margin-bottom: 24px;
+}
+#concept span.success {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.choices {
+  display: grid;
+  gap: 10px;
+}
+.choices button {
+  font-size: 16px;
+  line-height: 1.4;
+  gap: 14px;
+  text-align: left;
+  display: flex;
+  border: 1px solid #34475c;
+  background: #0c1726;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.choices button > span {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #54667a;
+  border-radius: 8px;
+  color: #c6d9e8;
+  font-size: 13px;
+  font-weight: 700;
+}
+.choices button:hover {
+  border-color: #83bfbb;
+}
+.choices .right {
+  background: #133735;
+  border-color: #3ea787;
+}
+.choices .wrong {
+  background: #382b23;
+  border-color: #c98c50;
+}
+#concept-feedback p {
+  margin: 18px 0 0;
+}
+.worked #model-reset {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .jump-links {
+    gap: 8px 14px;
+  }
+  .worked h2 {
+    font-size: 23px;
+  }
+  .explorer {
+    padding: 16px 13px;
+  }
+  .model-result output {
+    font-size: 21px;
+  }
+  .plot-controls label,
+  .plot-controls .switch {
+    width: 100%;
+  }
+  .plot-controls .switch button {
+    flex: 1;
+    justify-content: center;
+  }
+  .plot-controls select {
+    flex: 1;
+    min-width: 0;
+  }
+  .choices button {
+    font-size: 15px;
+    padding: 10px;
+    gap: 9px;
+  }
+  .model-inputs {
+    gap: 7px;
+  }
+}
+@media (max-width: 385px) {
+  .jump-links {
+    gap: 5px 13px;
+  }
+  .jump-links .link {
+    font-size: 13px;
+  }
+  .worked .row h2 {
+    font-size: 21px;
+  }
+}

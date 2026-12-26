@@ -1,3 +1,4 @@
+import { mountExamples, jumpLinks, listenText } from "./study/examples.js";
 import {
   filmRecords,
   library,
@@ -296,7 +297,7 @@ function lessonView(l) {
   return `<section class="wrap section">${back("path/" + p.id, p.title)}
  <div class="columns"><article class="reading">
  <div class="row">${pathHeader(p)}<div class="actions">${listen}${save("lesson/" + l.slug)}</div></div>
- <h1>${l.title}</h1>
+ <h1>${l.title}</h1>${jumpLinks()}
  <section id="narration" class="panel" hidden>
  <b>Listen to the main idea</b>
  <audio controls preload="none" src="./audio/${l.slug}.mp3" aria-label="Narrated introduction"></audio>
@@ -306,12 +307,12 @@ function lessonView(l) {
  </section>
  <div id="spoken"><p class="lead">${l.idea}</p>
  <div class="equation">${l.formula}</div>
- <h2>Worked example</h2><p>${ex.question}</p>
+ <div id="extra"><h2>Worked example</h2><p>${ex.question}</p>
  <p>${ex.steps}</p><p class="answer">Result &nbsp; <b>${format(ex.answer)} ${l.unit}</b></p>
- <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div>
- <section class="panel practice"><div class="row"><h2>Check your understanding</h2><button class="icon" data-action="another" title="New problem" aria-label="New problem">${icon(RefreshCw)}</button></div>
+ <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div></div>
+ <section class="panel practice" id="numeric" tabindex="-1"><div class="row"><h2>Practice with numbers</h2><button class="icon" data-action="another" title="New problem" aria-label="New problem">${icon(RefreshCw)}</button></div>
  <div id="exercise"></div></section>
- <details class="notes" ${state.notes[l.slug] ? "open" : ""}><summary>${icon(NotebookPen)} My notes</summary>
+ <details class="notes" id="study-notes" tabindex="-1" ${state.notes[l.slug] ? "open" : ""}><summary>${icon(NotebookPen)} My notes</summary>
  <textarea id="notes" aria-label="Personal notes" maxlength="6000" placeholder="Write a prediction or question…"></textarea><small>Saved in this browser. Export a backup from My learning.</small></details>
  <div class="actions">${labsFor(l.path)
    .map((m) => go("lab/" + m.id, icon(FlaskConical) + m.name, "btn small"))
@@ -486,7 +487,7 @@ function render(stay = false) {
   dispose = null;
   $("audio")?.pause();
   $("video")?.pause();
-  window.speechSynthesis?.cancel();
+  stopSpeech();
   const [locationPath, params] = location.hash.slice(2).split("?");
   const [route, id] = locationPath.split("/");
   const lab = route === "lab" ? labs.find((l) => String(l.id) === id) : null;
@@ -541,6 +542,7 @@ function render(stay = false) {
     );
   document.title = ($("h1")?.textContent || "Explore") + " · Physics Atlas";
   if ($("#exercise")) exercise(current);
+  if ($("#extra")) mountExamples($("#extra"), current, mediaAPI());
   if ($("#notes")) {
     $("#notes").value = state.notes[current.slug] || "";
     $("#notes").oninput = (e) => {
@@ -617,32 +619,46 @@ $("#query").oninput = search;
 $("#query").onkeydown = (e) => {
   if (e.key === "Enter") $("#results a")?.click();
 };
+let reader;
+function stopSpeech() {
+  if (reader) reader.innerHTML = icon(Volume2, 16) + "Read full lesson aloud";
+  reader = null;
+  window.speechSynthesis?.cancel();
+}
 function speak(button) {
   const api = window.speechSynthesis;
   if (!api || !window.SpeechSynthesisUtterance) {
     notify("Read aloud is unavailable in this browser.");
     return;
   }
-  if (api.speaking) {
-    api.cancel();
-    button.innerHTML = icon(Volume2, 16) + "Read full lesson aloud";
+  if (reader) {
+    stopSpeech();
     return;
   }
-  const msg = new SpeechSynthesisUtterance(
-    current.title + ". " + $("#spoken").innerText,
-  );
-  msg.lang = "en-US";
-  msg.rate = 0.95;
-  msg.onend = () => {
-    button.innerHTML = icon(Volume2, 16) + "Read full lesson aloud";
-  };
-  msg.onerror = (e) => {
-    msg.onend();
-    if (!["interrupted", "canceled"].includes(e.error))
-      notify("No speech voice available. Check device voice settings.");
-  };
+  reader = button;
   button.innerHTML = icon(VolumeX, 17) + "Stop";
-  api.speak(msg);
+  const lines = listenText(current)
+    .flatMap((text) => text.split(/(?<=[.!?])\s+/))
+    .filter(Boolean);
+  function next() {
+    if (reader !== button) return;
+    if (!lines.length) {
+      stopSpeech();
+      return;
+    }
+    const msg = new SpeechSynthesisUtterance(lines.shift());
+    msg.lang = "en-US";
+    msg.rate = 0.95;
+    msg.onend = next;
+    msg.onerror = (e) => {
+      if (reader !== button || ["interrupted", "canceled"].includes(e.error))
+        return;
+      stopSpeech();
+      notify("Check that a speech voice is available on this device.");
+    };
+    api.speak(msg);
+  }
+  next();
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -706,6 +722,14 @@ document.addEventListener("click", (e) => {
   if (action === "menu")
     button.setAttribute("aria-expanded", $("nav").classList.toggle("open"));
   if (action === "search") openSearch();
+  if (button.dataset.jump) {
+    const target = $("#" + button.dataset.jump);
+    if (target) {
+      if (target.tagName === "DETAILS") target.open = true;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    }
+  }
   if (action === "listen") {
     const panel = $("#narration"),
       audio = $("audio");
@@ -713,9 +737,9 @@ document.addEventListener("click", (e) => {
     button.setAttribute("aria-expanded", String(!panel.hidden));
     if (panel.hidden) {
       audio.pause();
-      window.speechSynthesis?.cancel();
+      stopSpeech();
     } else {
-      audio.onplay = () => window.speechSynthesis?.cancel();
+      audio.onplay = () => stopSpeech();
       audio
         .play()
         .catch(() =>

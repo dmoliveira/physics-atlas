@@ -48,6 +48,10 @@ export function clean(raw) {
     videoTime,
     saved: select(raw.saved, saveKeys),
     done: select(raw.done, lessonKeys),
+    concepts: select(
+      Array.isArray(raw.concepts) ? raw.concepts : [],
+      lessonKeys,
+    ),
     projects: select(raw.projects, projectKeys),
     practice: select(raw.practice, lessonKeys),
     notes,
