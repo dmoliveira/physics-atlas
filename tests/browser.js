@@ -132,6 +132,10 @@ try {
   for (const p of paths) {
     await visit("path/" + p.id, p.title);
     await visit("project/" + p.id, p.project);
+    const value = await $("#tutorial output").innerText();
+    await $("#tutorial input").press("ArrowRight");
+    assert.notEqual(await $("#tutorial output").innerText(), value);
+    assert.match(await $("#tutorial a").getAttribute("href"), /console.log/);
     await visit("lab/" + p.id, labs[p.id - 1].name);
     const old = await $(".measurements").innerText();
     await $("input[type=range]").first().press("ArrowRight");

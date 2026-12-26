@@ -1231,3 +1231,32 @@ audio {
   display: block;
   margin-top: 12px;
 }
+#tutorial pre {
+  border-radius: 10px;
+  padding: 18px;
+  background: var(--bg);
+  color: #bce0ff;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow: auto;
+}
+#tutorial label,
+#tutorial output,
+#tutorial small {
+  display: block;
+}
+#tutorial b {
+  float: right;
+}
+#tutorial output {
+  font: 16px/1.6 monospace;
+  color: var(--mint);
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+#tutorial {
+  min-width: 0;
+}
+.columns > * {
+  min-width: 0;
+}

@@ -1,3 +1,4 @@
+import { tutorial } from "./tutorial.js";
 import "./style.css";
 import {
   createElement,
@@ -309,6 +310,7 @@ function projectView(p) {
  <img class="cover" src="./art/${p.id}.webp" alt="">
  <div class="row">${pathHeader(p)}${save(url)}</div><h1>${p.project}</h1>
  <ol class="steps">${p.milestones.map((m, j) => `<li><b>${["Predict", "Build & test", "Explain"][j]}</b><p>${m}</p></li>`).join("")}</ol>
+ <section class="panel" id="tutorial"></section>
  <div class="callout"><h3>Share your findings</h3><p>Post your assumptions, a graph or a short code sample, and one result that surprised you. Remove any private data before sharing.</p>
  ${ext(forum + "/new?category=show-and-tell", "Show and tell")}</div>
  <button class="btn primary" data-action="project">${icon(Check)}${state.projects.includes(url) ? "Completed · Undo" : "Mark project complete"}</button>
@@ -488,6 +490,7 @@ function render(stay = false) {
       "</section>";
   header(active);
   main.innerHTML = view;
+  if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
   if (temporary)
     main.insertAdjacentHTML(
       "afterbegin",

@@ -64,3 +64,26 @@ test("model limits, symmetry and convergence", () => {
   assert.ok(euler(0.1, 3, 4) > euler(1, 3, 4));
   assert.ok(Math.abs(euler(0.4, 3, 4) - 15.68) < 1e-8);
 });
+test("project starter reference cases", async () => {
+  const samples = [
+    [45, 400 / 9.81],
+    [-1, 1],
+    [220, 2.02974],
+    [4, -Math.log(0.4)],
+    [2, -4 * Math.sin(0.2)],
+    [0, 0],
+    [1, 0.15],
+    [2, 6000],
+    [7000, 97.1419],
+    [10, 0.5 * 1.01 ** 100],
+    [0.5, 1],
+    [0, 0],
+  ];
+  for (const [i, [input, expected]] of samples.entries()) {
+    const fn = (await import("../src/starters/" + (i + 1) + ".js")).default;
+    assert.ok(
+      Math.abs(fn(input) - expected) < 0.001,
+      "Project " + (i + 1) + " returned " + fn(input),
+    );
+  }
+});
