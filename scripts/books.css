@@ -1,0 +1,325 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+body {
+  margin: 0;
+  color: #172f44;
+  font:
+    10.5pt/1.4 "DM Sans Variable",
+    "STIX Two Text",
+    "STIX Two Math",
+    sans-serif;
+}
+h1,
+h2,
+h3,
+p,
+b,
+ol,
+li {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: Manrope, "DM Sans Variable", sans-serif;
+  font-weight: 790;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: #0b2138;
+}
+a {
+  color: #006753;
+  text-decoration: underline;
+  text-decoration-color: #7badab;
+  text-underline-offset: 2.5px;
+}
+.page {
+  width: 210mm;
+  height: 296.7mm;
+  padding: 12mm 16mm 10mm;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+}
+.page:last-child {
+  break-after: auto;
+}
+header,
+footer,
+.row,
+.name,
+.write {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4mm;
+}
+header {
+  padding-bottom: 4mm;
+  margin-bottom: 6mm;
+  border-bottom: 1.3pt solid #142c46;
+}
+header b {
+  font:
+    790 13pt Manrope,
+    sans-serif;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+}
+header svg {
+  width: 8mm;
+  height: 8mm;
+}
+header strong,
+footer {
+  font-size: 9pt;
+  color: #435d75;
+  font-weight: 600;
+}
+footer {
+  border-top: 1px solid #afc3ca;
+  margin-top: 4mm;
+  padding-top: 3.5mm;
+}
+footer a {
+  color: #365971;
+  text-decoration: none;
+}
+.eyebrow,
+small,
+.toc-head {
+  font:
+    760 8.8pt/1.3 "DM Sans Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #006951;
+}
+.row b {
+  font-size: 9.75pt;
+}
+h2 {
+  font-size: 23pt;
+  margin: 2mm 0 3.5mm;
+}
+h3 {
+  font-size: 13pt;
+}
+small {
+  font-size: 8.2pt;
+  letter-spacing: 0.085em;
+  color: #446279;
+}
+.cover .banner {
+  width: 100%;
+  height: 62mm;
+  object-fit: cover;
+  object-position: 50% 48%;
+  border-radius: 3mm;
+  margin: 0 0 7mm;
+}
+.cover h1 {
+  font-size: 28pt;
+  margin: 2mm 0;
+  letter-spacing: -0.05em;
+}
+.cover .intro {
+  font-size: 11.5pt;
+  color: #435d75;
+}
+.toc {
+  margin: 7mm 0 6mm;
+}
+.toc > div {
+  display: grid;
+  grid-template-columns: 18mm auto 31mm 16mm;
+  align-items: center;
+  gap: 2mm;
+  padding: 3mm 2mm;
+  border-bottom: 1px solid #bed0d8;
+  font-size: 11pt;
+}
+.toc > div > :nth-child(n + 3) {
+  text-align: center;
+}
+.toc .toc-head {
+  font-size: 8pt;
+  background: #e5f5f1;
+}
+.toc a {
+  font-weight: 700;
+  justify-self: start;
+}
+.guide h2 {
+  font-size: 15pt;
+  margin: 0 0 2mm;
+}
+.guide p {
+  margin-bottom: 2mm;
+}
+.name {
+  margin-top: auto;
+  justify-content: flex-start;
+  font-weight: 700;
+  gap: 3mm;
+  padding: 2mm 0 3mm;
+  color: #20516a;
+}
+.name i,
+.write i {
+  width: 83mm;
+  display: block;
+  border-bottom: 1px solid #8099aa;
+  height: 5mm;
+}
+.name i:last-child {
+  width: 40mm;
+}
+.blocks {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  flex: 1;
+  min-height: 0;
+}
+.problem {
+  display: grid;
+  grid-template-columns: 10mm 1fr;
+  gap: 3mm;
+  border-top: 1px solid #abc4ce;
+  padding: 4.8mm 0 0;
+}
+.qnum {
+  height: 9mm;
+  width: 9mm;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  font-weight: 750;
+  background: #dff5ef;
+  color: #006452;
+  font-size: 10pt;
+}
+.problem p {
+  margin: 2mm 0;
+}
+.problem ol {
+  padding-left: 6mm;
+}
+.problem li {
+  padding-left: 1.5mm;
+  margin-bottom: 0.6mm;
+}
+.problem li::marker {
+  color: #096e5f;
+  font-weight: 740;
+}
+.rule {
+  height: 8mm;
+  border-bottom: 1px solid #adc0cb;
+}
+.write {
+  justify-content: flex-start;
+  margin-top: 4mm;
+  gap: 2.5mm;
+  font-size: 10pt;
+  font-weight: 700;
+}
+.result {
+  margin-top: 2mm;
+}
+.result strong {
+  font-size: 11.3pt;
+  color: #006452;
+  display: block;
+}
+.result p,
+.investigation p {
+  margin: 1.4mm 0 0;
+}
+.formula {
+  font:
+    600 11pt/1.3 "STIX Two Text",
+    "STIX Two Math",
+    "Times New Roman",
+    serif;
+  color: #2d4a6c;
+}
+.answers .blocks {
+  grid-template-rows: 1fr 1.24fr 1fr 1.24fr;
+}
+.answers .problem {
+  padding-top: 3.4mm;
+}
+.answers .calc .result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 65mm;
+  gap: 4mm;
+}
+.answers .result svg {
+  display: block;
+  width: 100%;
+}
+.experiments .blocks {
+  grid-template-rows: 1fr 1fr auto;
+}
+.investigation {
+  border-top: 1px solid #abc4ce;
+  padding-top: 4mm;
+}
+.lab-head {
+  display: grid;
+  grid-template-columns: auto 51mm;
+  gap: 5mm;
+}
+.lab-head img {
+  width: 100%;
+  border-radius: 2mm;
+}
+.lab-head h3,
+.project h3 {
+  margin-top: 1.3mm;
+  font-size: 14pt;
+}
+table {
+  margin: 3mm 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 9.5pt;
+}
+th,
+td {
+  border: 1px solid #adc4d3;
+  text-align: center;
+  padding: 1mm 2mm;
+  height: 9mm;
+}
+th:first-child {
+  width: 27mm;
+}
+thead th {
+  background: #e6f5f1;
+  color: #15584e;
+}
+tbody th {
+  text-align: left;
+}
+.project {
+  padding: 3.2mm 4mm;
+  border-left: 1mm solid #007f69;
+  background: #edf6f8;
+}
+.project p {
+  margin-top: 1.6mm;
+}
