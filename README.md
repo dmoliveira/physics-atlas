@@ -6,7 +6,7 @@
   <a href="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml"><img alt="Test and publish" src="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/lessons-160-64ebcc?labelColor=122035"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/#/labs"><img alt="40 interactive labs" src="https://img.shields.io/badge/interactive_labs-40-aecfff?labelColor=122035"></a>
-  <a href="https://dmoliveira.github.io/physics-atlas/#/videos"><img alt="20 narrated films" src="https://img.shields.io/badge/narrated_films-20-f6b885?labelColor=122035"></a>
+  <a href="https://dmoliveira.github.io/physics-atlas/#/videos"><img alt="24 narrated films" src="https://img.shields.io/badge/narrated_films-24-f6b885?labelColor=122035"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ffd585?labelColor=122035"></a>
   <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Donate with Stripe" src="https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&logoColor=white"></a>
 </p>
@@ -30,7 +30,7 @@ Set the [projectile lab](https://dmoliveira.github.io/physics-atlas/#/lab/1) to 
 
 ## 🎬 Watch, calculate, try
 
-The [media library](https://dmoliveira.github.io/physics-atlas/#/videos) has 20 original films, 40 short experiment previews and 160 spoken introductions. Each film includes seven chapters, English captions, a transcript, a draggable calculation and links that reproduce the settings on screen. You can download the MP4 and captions separately.
+The [media library](https://dmoliveira.github.io/physics-atlas/#/videos) has 24 original films in 168 chapters, 40 short experiment previews and 160 spoken introductions. Each film includes seven chapters, English captions, a transcript, a draggable calculation and links that reproduce the settings on screen. You can download the MP4 and captions separately.
 
 | Start with a question | Watch | Try it yourself |
 | --- | --- | --- |
@@ -65,6 +65,21 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 |  | [18 Relativity & spacetime](https://dmoliveira.github.io/physics-atlas/#/path/12) | [Build a clock comparison tool](https://dmoliveira.github.io/physics-atlas/#/project/12) |
 |  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
 |  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
+
+## 🛠️ Build a portfolio
+
+[![Four engineering challenges, from a supply drone to a distant star](public/art/capstones.webp)](https://dmoliveira.github.io/physics-atlas/#/capstones)
+
+Each year ends with a design problem. Predict a result, change one input and step through the animation. Save up to 12 trials per project, compare targets and explain what your model leaves out. Open the worked design when you want a reference.
+
+| Year | Interactive capstone | Design question | Walkthrough |
+| --- | --- | --- | --- |
+| 1 | [Land a supply pod](https://dmoliveira.github.io/physics-atlas/#/capstone/1) | Can you reach a two-metre landing zone with a speed limit and a height constraint? | [Watch the flight](https://dmoliveira.github.io/physics-atlas/#/film/21) |
+| 2 | [Read a flickering beacon](https://dmoliveira.github.io/physics-atlas/#/capstone/2) | Which gain, word size and sampling rate preserve a 27 Hz signal at 720 bits per second or less? | [Follow the samples](https://dmoliveira.github.io/physics-atlas/#/film/22) |
+| 3 | [Cool a compute node](https://dmoliveira.github.io/physics-atlas/#/capstone/3) | Can a two-speed fan keep a processor cool on a fixed energy budget? | [Inspect the controller](https://dmoliveira.github.io/physics-atlas/#/film/23) |
+| 4 | [Find a planet in noise](https://dmoliveira.github.io/physics-atlas/#/capstone/4) | How much light can you collect without blurring the start of a synthetic transit? | [Analyse the light curve](https://dmoliveira.github.io/physics-atlas/#/film/24) |
+
+Each walkthrough opens specific trials in the simulator. Download the model with your own settings as a standalone `.mjs` file, the measurements as CSV and a frame as PNG. **Copy setup link** shares the three input values. **Report** includes your notes and saved trials, so review the file before posting it. The models and limits are classroom examples.
 
 ## 📐 Explore a worked diagram
 
@@ -119,7 +134,7 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, capstone trials and tasks, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 💬 Learn with others
 
@@ -150,4 +165,4 @@ Learning is free. Optional donations help maintain lessons, improve simulations 
 
 ## License & credits
 
-[MIT](LICENSE) · Diego Marinho. Illustrations were generated with GPT Image. Narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The example videos are rendered from the same code as the labs. See the bundled notices for [Manrope](public/licenses/manrope.txt), [DM Sans](public/licenses/dm-sans.txt) and [Lucide](public/licenses/lucide.txt). Linked books and lectures remain with their respective authors.
+[MIT](LICENSE) · Diego Marinho. Illustrations were generated with GPT Image. Narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The example videos are rendered from the same code as the labs and capstones. See the bundled notices for [Manrope](public/licenses/manrope.txt), [DM Sans](public/licenses/dm-sans.txt) and [Lucide](public/licenses/lucide.txt). Linked books and lectures remain with their respective authors.

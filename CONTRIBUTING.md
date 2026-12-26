@@ -72,7 +72,7 @@ Pass one or more lesson slugs, use `--missing` for new lessons, or omit the argu
 
 ### Narrated films and captions
 
-The four [story collections](src/film) supply both the spoken text and the site transcript. Each film has a question, five shots in two labs and a calculation with a matching curve. Keep shot values on the slider grids. Treat the film numbers as permanent path IDs.
+The [story collections](src/film) supply both the spoken text and the site transcript. Films 1–20 follow the permanent path IDs and alternate between two labs. Films 21–24 each follow one capstone. Each film has a question, five experiments and a calculation with a matching curve. Keep the five sets of inputs on the control grids.
 
 Use the same Kokoro environment as above. For one film, run the following from the repository root.
 
@@ -86,7 +86,13 @@ npx playwright install chromium webkit
 npm run test:media
 ```
 
-Check the seven PNG proofs in `.work/films/` before encoding. The speech script caches takes locally, sets WebVTT cues and emits frame offsets. Keep the matching [timings](src/film/times) and [media](public/films) together. Omit film numbers to render the whole course. Use an FFmpeg build with H.264 and AAC. The media test uses browsers with those codecs. It checks playback, captions, resuming and links to the live model. With `ATLAS_URL` it samples five films on each engine to limit network use.
+Check the seven PNG proofs in `.work/films/` before encoding. The speech script caches takes locally, sets WebVTT cues and emits frame offsets. Keep the matching [timings](src/film/times) and [media](public/films) together. Omit film numbers to render the whole course. Use an FFmpeg build with H.264 and AAC. The media test uses browsers with those codecs. It checks playback, captions, resuming and links to the live model. With `ATLAS_URL` it samples nine films on each engine to limit network use.
+
+### Capstones
+
+Each [model](src/capstones/models) exports a standalone function of three numbers. Students download that exact source with a short driver. Keep imports, DOM access and randomness out of the model. Return named columns, samples, goal metrics and pass flags in the order used by the [catalogue](src/capstones/catalog.js). The [canvas renderer](src/capstones/draw.js) serves both the simulator and the walkthrough. Check the first and last sample, the illustrated reference design, the full control grid and the CSV. Document approximations and point readers to original sources.
+
+[Progress](src/capstones/records.js) keeps at most 12 distinct trials, three milestones and private text. Keep links limited to the current input values. If a control changes, consider previously shared URLs and exported records. The [browser tour](tests/capstones.js) exercises each film deep link, task, file format and backup.
 
 ### Experiments and private data
 
