@@ -1,0 +1,303 @@
+/* Shared study plots and tables */
+.chart {
+  margin: 14px 0;
+  padding: 14px 12px 10px;
+  background: #081625;
+  border: 1px solid #293f54;
+  border-radius: 13px;
+}
+.chart-label {
+  font-weight: 700;
+  color: var(--mint);
+  padding-left: 6px;
+}
+.chart svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.chart text {
+  font: 550 18px var(--body);
+  fill: #b1c3d8;
+}
+.chart .xlabel {
+  font-weight: 650;
+  font-size: 19px;
+  fill: #f1f8fd;
+}
+.chart .guide {
+  stroke: #253a50;
+  stroke-width: 1.3;
+}
+.chart .axes {
+  stroke: #607f97;
+  stroke-width: 1.5;
+  fill: none;
+}
+.chart .trace {
+  stroke: var(--mint);
+  stroke-width: 3.5;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart .pt {
+  fill: var(--mint);
+  stroke: #0a1928;
+  stroke-width: 2;
+}
+.chart .focus-pt {
+  fill: #ffbc6e;
+  stroke: #fff3d2;
+  stroke-width: 2.5;
+}
+.chart .cross {
+  stroke: #ffbc6e;
+  stroke-width: 1.75;
+  stroke-dasharray: 7 4;
+  fill: none;
+}
+.scrub svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--stroke);
+  border-radius: 11px;
+  max-height: 350px;
+  margin-bottom: 9px;
+}
+.table-wrap table {
+  width: 100%;
+  border-spacing: 0;
+  line-height: 1.4;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--stroke);
+}
+.table-wrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  color: #bfd0e3;
+  background: #122235;
+  font-size: 13px;
+  min-width: 75px;
+}
+.table-wrap tbody tr:last-child :is(td, th) {
+  border-bottom: none;
+}
+.table-wrap tbody tr:is(:hover, :focus-within) {
+  background: #112b37;
+}
+.table-wrap tbody :is(th, td) {
+  white-space: nowrap;
+}
+.table-wrap th:first-child {
+  text-align: left;
+}
+.table-wrap .icon {
+  width: 30px;
+  height: 30px;
+}
+.plot-options,
+.slider > div,
+.presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.plot-options {
+  margin-top: 18px;
+  align-items: flex-end;
+}
+.plot-options label {
+  flex: 1;
+  font-size: 14px;
+  color: var(--soft);
+  min-width: min(185px, 100%);
+}
+.plot-options select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+.slider > div {
+  justify-content: space-between;
+}
+.slider span {
+  align-items: center;
+  font-weight: 650;
+  font-size: 14px;
+}
+.slider input[type="number"] {
+  width: 86px;
+  padding: 5px 7px;
+  text-align: right;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.playback {
+  gap: 9px;
+}
+.playback select {
+  min-height: 38px;
+}
+.playback + small,
+.lab-tools small {
+  display: block;
+  margin-top: 12px;
+}
+.presets {
+  border-top: 1px solid var(--stroke);
+  padding-top: 16px;
+  margin-top: 17px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--soft);
+}
+.presets button.btn {
+  padding: 5px 13px;
+}
+.presets button[aria-pressed="true"] {
+  color: var(--mint);
+  background: #133637;
+  border-color: #338a7e;
+}
+.reading p.setup-info {
+  font-size: 15px;
+  margin: 14px 0 0;
+  line-height: 1.55;
+  color: #d3e2f4;
+}
+.setup-info:empty,
+#record-status:empty {
+  display: none;
+}
+dialog.expanded {
+  width: min(1220px, 98vw);
+  padding: 0;
+  overflow: auto;
+  max-height: 96svh;
+  margin: auto;
+}
+.expanded #player {
+  border: none;
+}
+.expanded #player canvas {
+  max-height: 60svh;
+  object-fit: contain;
+  background: #071425;
+}
+.expanded .controls {
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+.expanded .playback {
+  position: sticky;
+  bottom: 0;
+  padding-block: 6px;
+  background: var(--surface);
+}
+.expanded .presets {
+  margin-top: 8px;
+}
+.lab-tools {
+  margin: 20px 0;
+}
+#lab-notebook {
+  padding: 20px 0;
+  border-block: 1px solid var(--stroke);
+}
+#record-status {
+  color: var(--mint);
+}
+#copy-url {
+  margin-block: 8px;
+}
+.note-caption {
+  display: block;
+  margin-top: 22px;
+  color: var(--soft);
+}
+#lab-notes {
+  min-height: 95px;
+}
+.challenge h2 {
+  margin-top: 12px;
+  font-size: 24px;
+}
+.challenge .eyebrow {
+  letter-spacing: 0.12em;
+}
+.target {
+  padding: 13px 15px;
+  border-radius: 9px;
+  background: #081625;
+  margin-bottom: 16px;
+}
+.target strong {
+  font: 700 21px var(--heading);
+  color: #ffcd87;
+}
+#test-result p {
+  margin-bottom: 12px;
+}
+.reading .lab-tools details p {
+  margin: 16px 0;
+}
+@media (max-width: 640px) {
+  .slider input[type="number"] {
+    font-size: 16px;
+  }
+  .lab-tools > .actions {
+    gap: 8px;
+  }
+  .lab-tools > .actions button {
+    padding-inline: 10px;
+  }
+  .playback .btn.small {
+    padding-inline: 11px;
+  }
+  .chart {
+    padding: 9px 6px;
+  }
+  .chart text,
+  .chart .xlabel {
+    font-size: 21px;
+  }
+  .chart-label {
+    font-size: 14px;
+  }
+  .chart .trace {
+    stroke-width: 5;
+  }
+  .chart .pt {
+    r: 8px;
+  }
+  .chart .focus-pt {
+    r: 11px;
+  }
+  .challenge h2 {
+    font-size: 22px;
+  }
+  .challenge .actions {
+    gap: 12px;
+  }
+  .table-wrap table {
+    font-size: 13px;
+  }
+  .table-wrap th,
+  .table-wrap td {
+    padding: 8px;
+  }
+  .table-wrap thead th {
+    font-size: 12px;
+  }
+}

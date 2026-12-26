@@ -1,6 +1,8 @@
 import { readingLinks } from "./content/reading.js";
 import { tutorial } from "./tutorial.js";
 import "./style.css";
+import "./study/plots.css";
+import { labTools } from "./experiments/notebook.js";
 import {
   createElement,
   Search,
@@ -15,13 +17,11 @@ import {
   Check,
   Volume2,
   VolumeX,
-  RotateCcw,
   Download,
   Upload,
   Heart,
   Menu,
   Play,
-  Pause,
   CircleCheck,
   LayoutGrid,
   List,
@@ -200,7 +200,7 @@ function card(p, mode = "path", lab) {
  <div class="body"><div class="category ${p.level.toLowerCase()}">${isPath ? "Path " + pad(p.order) + " · Year " + p.year : p.title} <i></i> ${p.level}</div>
  <h3>${go(url, name, "stretch")}</h3>
  <div class="meta">${meta}</div>
- ${isPath && n ? `<div class="meter">${progress(n, p.items.length)}${n}/${p.items.length}</div>` : state.projects.includes(url) ? '<div class="success">Completed</div>' : ""}</div></article>`;
+ ${isPath && n ? `<div class="meter">${progress(n, p.items.length)}${n}/${p.items.length}</div>` : isLab && state.challenges.includes(lab.id) ? '<div class="success">Challenge completed</div>' : state.projects.includes(url) ? '<div class="success">Completed</div>' : ""}</div></article>`;
 }
 function catalogue(mode) {
   const selected = studyPaths.filter(
@@ -254,7 +254,7 @@ function lessonList(p, current) {
   return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), p.items.length)}${completed(p)}/${p.items.length}</div>
  ${p.items.map((l) => go("lesson/" + l.slug, `<span>${state.done.includes(l.slug) ? icon(CircleCheck, 18) : pad(l.number)}</span>${l.title}`, "chapter " + (current === l.slug ? "here" : ""))).join("")}
  ${labsFor(p.id)
-   .map((l) => rowFor("lab/" + l.id))
+   .map((l) => rowFor("lab/" + l.id, state.challenges.includes(l.id)))
    .join(
      "",
    )}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}</div>`;
@@ -346,7 +346,7 @@ function labView(l) {
   const p = paths[l.path - 1];
   return `<section class="wrap section">${back("labs", "Interactive labs")}<div class="columns">
  <article class="reading lab"><div class="row">${pathHeader(p)}${save("lab/" + l.id)}</div><h1>${l.name}</h1>
- <div id="player"></div><h2>How it works</h2><p>${l.description}</p><div class="equation">${l.formula}</div>
+ <div id="player"></div>${labTools(l, icon, state)}<h2>How it works</h2><p>${l.description}</p><div class="equation">${l.formula}</div>
  <h2>Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
  <video controls playsinline preload="none" poster="./posters/${l.id}.webp" aria-label="${l.name} demonstration" src="./clips/${l.id}.mp4"></video>
  <details><summary>Video transcript</summary>${l.shots.map(([a, b, line], j) => `<p><b>0:${pad(j * 6)}</b> · ${l.controls.map(([name, unit], k) => name + " " + [a, b][k] + unit).join(", ")}<br>${line}</p>`).join("")}</details>
@@ -426,6 +426,32 @@ function learning() {
  <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
+ <h2>Lab notebooks</h2><p>${state.challenges.length} of ${labs.length} challenges completed</p>
+ ${
+   labs
+     .filter(
+       (l) =>
+         state.labNotes[l.id] ||
+         state.runs[l.id]?.length ||
+         state.challenges.includes(l.id),
+     )
+     .map((l) =>
+       listRow(
+         {
+           url: "lab/" + l.id,
+           title: l.name,
+           type:
+             (state.runs[l.id]?.length || 0) +
+             " runs" +
+             (state.labNotes[l.id] ? " · Notes" : ""),
+           i: NotebookPen,
+         },
+         state.challenges.includes(l.id),
+       ),
+     )
+     .join("") ||
+   go("labs", "Record your first experiment " + icon(ArrowRight, 16))
+ }
  <h2>Study together</h2><p>Ask about a tricky calculation or compare your results with other learners. Posting requires a GitHub account.</p>
  ${ext(forum, "Community discussions")}</div></div></section>`;
 }
@@ -494,12 +520,12 @@ function render(stay = false) {
     };
   }
   if ($("#player"))
-    dispose = mountLab($("#player"), lab.id, icon, {
-      Play,
-      Pause,
-      RotateCcw,
-      Volume2,
-      VolumeX,
+    dispose = mountLab($("#player"), lab.id, {
+      icon,
+      params,
+      notify,
+      state,
+      persist,
     });
   if ($("#backup"))
     $("#backup").onchange = async (e) => {
@@ -507,7 +533,7 @@ function render(stay = false) {
       if (!file) return;
       e.target.value = "";
       try {
-        if (file.size > 2e6) throw Error();
+        if (file.size > 10e6) throw Error();
         const backup = clean(JSON.parse(await file.text()));
         if (
           confirm(
@@ -582,7 +608,11 @@ function speak(button) {
   api.speak(msg);
 }
 document.addEventListener("keydown", (e) => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+  if (
+    (e.ctrlKey || e.metaKey) &&
+    e.key.toLowerCase() === "k" &&
+    !$(".expanded[open]")
+  ) {
     e.preventDefault();
     openSearch();
   }

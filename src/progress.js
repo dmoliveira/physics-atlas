@@ -1,3 +1,4 @@
+import { cleanRuns } from "./experiments/settings.js";
 import { lessons, paths } from "./course.js";
 import { labs } from "./labs.js";
 const lessonKeys = lessons.map((l) => l.slug);
@@ -32,6 +33,18 @@ export function clean(raw) {
     projects: select(raw.projects, projectKeys),
     practice: select(raw.practice, lessonKeys),
     notes,
+    runs: cleanRuns(raw.runs),
+    challenges: select(
+      Array.isArray(raw.challenges) ? raw.challenges : [],
+      labs.map((l) => l.id),
+    ),
+    labNotes: Object.fromEntries(
+      labs.flatMap((l) =>
+        typeof raw.labNotes?.[l.id] === "string" && raw.labNotes[l.id]
+          ? [[l.id, raw.labNotes[l.id].slice(0, 4000)]]
+          : [],
+      ),
+    ),
     reviews: Object.fromEntries(
       lessonKeys.flatMap((k) => {
         const r = raw.reviews?.[k];
