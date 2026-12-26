@@ -27,6 +27,7 @@ The browser test opens its own preview server and uses an isolated browser profi
 | Lesson diagrams | [figures](src/figures), [layout check](tests/figures.js) | Return SVG shapes and an explanatory caption for every setting. The arguments are the two labelled inputs, in question order, and the computed answer. A single input leaves the second slot undefined. Use the course coordinate system of 600 × 280. |
 | Experiments | [labs.js](src/labs.js), [experiments](src/experiments), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
 | Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
+| Handbook | [units](src/study/units.js), [constants](src/study/constants.js) | Cite the source for each new physical constant. Keep exact, rounded and measured values distinct. Define a zero and a scale relative to the first unit, then add a known conversion and reverse test. |
 | Study records | [progress.js](src/progress.js) | Preserve old exports, validate imports and use plain text for learner notes. Avoid collecting personal information. |
 | Navigation and visuals | [main.js](src/main.js), [style.css](src/style.css) | Test relative links under a Pages subdirectory, keyboard focus, reduced motion and long headings. |
 

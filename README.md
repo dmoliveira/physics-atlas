@@ -87,6 +87,12 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 | :-- | :-- | :-- |
 | **[Reach a target](https://dmoliveira.github.io/physics-atlas/#/lab/18)** · Rotate the arm, then the camera. Which changes the actual coordinates? | **[Fool a sampler](https://dmoliveira.github.io/physics-atlas/#/lab/15)** · Find two waves that leave exactly the same samples. | **[Find a planet](https://dmoliveira.github.io/physics-atlas/#/lab/20)** · Double a planet’s radius and predict the change in starlight. |
 
+## 📖 A handbook for the lab bench
+
+- [Equations](https://dmoliveira.github.io/physics-atlas/#/handbook) cover all 160 lessons. Search for a symbol, choose a path or use your bookmarks to create a study sheet. Hide the equations, recall them from memory and reveal one at a time.
+- [Convert 2.4 eV to joules](https://dmoliveira.github.io/physics-atlas/#/handbook/units?group=energy) or [compare a temperature change](https://dmoliveira.github.io/physics-atlas/#/handbook/units?group=change) with [an absolute temperature](https://dmoliveira.github.io/physics-atlas/#/handbook/units?group=temperature). All 23 quantities have an example, intermediate steps and a shareable setup.
+- [Physical constants](https://dmoliveira.github.io/physics-atlas/#/handbook/constants) include units, precision labels, standard uncertainties for measured values and examples. The values come from the [NIST 2022 CODATA table](https://physics.nist.gov/cuu/Constants/Table/allascii.txt).
+
 ## ✍️ Practise on screen or on paper
 
 [Build a practice set](https://dmoliveira.github.io/physics-atlas/#/practice) by topic, year or across the whole course. Mix conceptual questions and calculations or focus on one type. Pause, resume and retry missed problems. Your first score stays on record. Copy a link to give a friend the same questions without sharing your answers.
