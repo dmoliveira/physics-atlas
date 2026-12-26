@@ -1,0 +1,648 @@
+import "./style.css";
+import {
+  createElement,
+  Search,
+  Bookmark,
+  ArrowRight,
+  ArrowLeft,
+  ArrowUpRight,
+  ChevronRight,
+  FlaskConical,
+  BookOpen,
+  Box,
+  Check,
+  Volume2,
+  VolumeX,
+  RotateCcw,
+  Download,
+  Upload,
+  Heart,
+  Menu,
+  Play,
+  Pause,
+  CircleCheck,
+  LayoutGrid,
+  List,
+  Orbit,
+  FolderCode,
+  Lightbulb,
+  RefreshCw,
+  Map,
+  NotebookPen,
+  ClipboardCheck,
+} from "lucide";
+import { lessons, paths, problem, accepts } from "./course.js";
+import { labs } from "./labs.js";
+import { format } from "./draw.js";
+import { clean, empty, read, key } from "./progress.js";
+import { mountLab } from "./player.js";
+const $ = (s) => document.querySelector(s);
+const main = $("main"),
+  dialog = $("dialog");
+const repo = "https://github.com/dmoliveira/physics-atlas";
+const forum = repo + "/discussions";
+const support = "https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00";
+const icon = (item, size = 19) =>
+  createElement(item, {
+    width: size,
+    height: size,
+    "stroke-width": 1.8,
+    "aria-hidden": "true",
+  }).outerHTML;
+const ext = (url, text, cls = "link") =>
+  `<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${text} ${icon(ArrowUpRight, 16)}</a>`;
+const go = (url, text, cls = "link") =>
+  `<a class="${cls}" href="#/${url}">${text}</a>`;
+const logo = go(
+  "",
+  '<img src="./mark.svg" alt="" width="36" height="36">Physics Atlas',
+  "brand",
+);
+const pad = (n) => String(n).padStart(2, "0");
+let filter = "All",
+  state,
+  dispose,
+  noticeTimer,
+  temporary = false;
+function notify(msg) {
+  $("#notice").textContent = msg;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => ($("#notice").textContent = ""), 3200);
+}
+try {
+  state = read();
+} catch {
+  state = empty();
+  temporary = true;
+}
+function persist() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    temporary = true;
+    notify("Storage unavailable. Use My learning to export your work.");
+  }
+}
+function toggle(key, value) {
+  const list = state[key];
+  if (list.includes(value)) list.splice(list.indexOf(value), 1);
+  else list.push(value);
+  persist();
+}
+const records = paths.flatMap((p) => [
+  {
+    url: "path/" + p.id,
+    title: p.title,
+    type: "Learning path",
+    words: p.description,
+    i: Map,
+  },
+  ...p.items.map((l) => ({
+    url: "lesson/" + l.slug,
+    title: l.title,
+    type: p.title,
+    words: l.idea + " " + l.apply,
+    i: BookOpen,
+  })),
+  {
+    url: "lab/" + p.id,
+    title: labs[p.id - 1].name,
+    type: "Interactive lab",
+    words: labs[p.id - 1].description,
+    i: FlaskConical,
+  },
+  {
+    url: "project/" + p.id,
+    title: p.project,
+    type: "Project",
+    words: p.milestones.join(" "),
+    i: FolderCode,
+  },
+]);
+const back = (url = "", text = "Explore") =>
+  go(url, icon(ArrowLeft, 16) + text, "back");
+function save(url) {
+  const on = state.saved.includes(url);
+  const name = records.find((r) => r.url === url)?.title;
+  const label = (on ? "Remove bookmark for " : "Bookmark ") + name;
+  return `<button data-save="${url}" aria-pressed="${on}" class="icon save" aria-label="${label}" title="${label}">${icon(Bookmark, 19)}</button>`;
+}
+function resume() {
+  const current = lessons.find((l) => l.slug === state.last);
+  if (!current)
+    return lessons.find((l) => !state.done.includes(l.slug)) || lessons[0];
+  const ix = lessons.indexOf(current);
+  return (
+    [...lessons.slice(ix), ...lessons.slice(0, ix)].find(
+      (l) => !state.done.includes(l.slug),
+    ) || current
+  );
+}
+const logoSearch = `<button class="search" data-action="search" aria-label="Search">${icon(Search, 18)} <span>Search</span><kbd>⌘ K</kbd></button>`;
+function header(active) {
+  const navs = [
+    ["", "Explore"],
+    ["labs", "Labs"],
+    ["projects", "Projects"],
+    ["learning", "My learning"],
+  ];
+  $("header").innerHTML = `<div class="wrap header">${logo}
+ <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
+ ${ext(forum, "Community", "external")}</nav>
+ <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
+ <button class="icon mobile" aria-label="Menu" data-action="menu" aria-expanded="false">${icon(Menu, 24)}</button></div></div>`;
+}
+$("footer").innerHTML =
+  `<div class="wrap row">${logo}<div class="actions">${go("resources", "Reading list") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
+function hero() {
+  const started = state.last || state.done.length;
+  return `<section class="hero"><div class="wrap">
+ <div class="copy"><div class="eyebrow"><span></span>For computer science & engineering</div>
+ <h1>Physics in motion<span>.</span></h1>
+ <p>Build intuition through visual lessons, interactive simulations, and real-world engineering projects.</p>
+ <div class="actions">${go("lesson/" + resume().slug, (started ? "Continue learning" : "Start learning") + icon(ArrowRight), "btn primary") + go("labs", icon(FlaskConical) + "Explore labs", "btn glass")}</div></div>
+ ${go("lab/9", icon(Orbit, 18) + "Orbital mechanics" + icon(ArrowUpRight, 15), "spotlight")}
+ </div></section>`;
+}
+const progress = (n, total) =>
+  `<progress value="${n}" max="${total}" aria-label="${n} of ${total} complete"></progress>`;
+const completed = (p) =>
+  p.items.filter((l) => state.done.includes(l.slug)).length;
+function card(p, mode = "path") {
+  const url = mode + "/" + p.id,
+    lab = labs[p.id - 1],
+    isLab = mode === "lab",
+    isPath = mode === "path";
+  const name = isPath ? p.title : isLab ? lab.name : p.project;
+  const meta = isPath
+    ? icon(BookOpen, 16) +
+      "6 lessons" +
+      icon(FlaskConical, 16) +
+      "1 lab" +
+      icon(FolderCode, 16) +
+      "1 project"
+    : isLab
+      ? icon(Box, 16) +
+        (lab.spatial ? "3D" : "2D") +
+        " simulation" +
+        icon(Play, 15) +
+        "Video guide"
+      : icon(ClipboardCheck, 16) + "3 milestones";
+  const n = completed(p);
+  return `<article class="card">
+ <div class="art"><img ${p.id < 4 ? "" : 'loading="lazy"'} src="./art/${p.id}.webp" alt="">${save(url)}</div>
+ <div class="body"><div class="category ${p.level.toLowerCase()}">${isPath ? "Path " + pad(p.id) : p.title} <i></i> ${p.level}</div>
+ <h3>${go(url, name, "stretch")}</h3>
+ <div class="meta">${meta}</div>
+ ${isPath && n ? `<div class="meter">${progress(n, 6)}${n}/6</div>` : state.projects.includes(url) ? '<div class="success">Completed</div>' : ""}</div></article>`;
+}
+function catalogue(mode) {
+  let title =
+    mode === "path"
+      ? "Learning paths"
+      : mode === "lab"
+        ? "Interactive labs"
+        : "Projects";
+  const top =
+    mode === "path"
+      ? ""
+      : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
+  return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}
+ <div class="row catalogue">${mode === "path" ? `<h2>${title}</h2>` : "<h2>All topics</h2>"}
+ <div class="actions filters"><div class="switch" aria-label="Level">${["All", "Core", "Advanced"].map((v) => `<button data-filter="${v}" aria-pressed="${v === filter}">${v}</button>`).join("")}</div>
+ <button data-action="view" class="icon view" aria-label="Switch to ${state.list ? "grid" : "list"} view" title="Switch view">${icon(state.list ? LayoutGrid : List, 21)}</button></div></div>
+ <div class="cards ${state.list ? "list" : ""}">${paths
+   .filter((p) => filter === "All" || filter === p.level)
+   .map((p) => card(p, mode))
+   .join("")}</div></section>`;
+}
+const pathHeader = (p) =>
+  `<div class="category ${p.level.toLowerCase()}">Year ${p.year}<i></i>Path ${pad(p.id)}<i></i>${p.level}</div>`;
+function listRow(r, done = false) {
+  return go(
+    r.url,
+    `${icon(done ? CircleCheck : r.i, 22)}<span><strong>${r.title}</strong><small>${r.type}</small></span>${icon(ChevronRight)}`,
+    "entry" + (done ? " finished" : ""),
+  );
+}
+const rowFor = (url, done) =>
+  listRow(
+    records.find((r) => r.url === url),
+    done,
+  );
+function lessonList(p, current) {
+  return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), 6)}${completed(p)}/6</div>
+ ${p.items.map((l) => go("lesson/" + l.slug, `<span>${state.done.includes(l.slug) ? icon(CircleCheck, 18) : pad(l.number)}</span>${l.title}`, "chapter " + (current === l.slug ? "here" : ""))).join("")}
+ ${rowFor("lab/" + p.id)}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}</div>`;
+}
+function pathView(p) {
+  const next = p.items.find((l) => !state.done.includes(l.slug)) || p.items[0];
+  return `<section class="wrap section">${back()}<div class="columns"><div>
+ <img class="cover" src="./art/${p.id}.webp" alt="">${pathHeader(p)}
+ <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
+ <p><b>What you’ll need</b> · ${p.requires}</p>
+ ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
+ <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
+ ${go("project/" + p.id, p.project + icon(ArrowRight))}
+ </div>${lessonList(p)}</div></section>`;
+}
+const listen = `<button class="btn small" data-action="listen">${icon(Volume2, 17)} Listen</button>`;
+function lessonView(l) {
+  const p = paths[l.path - 1],
+    ex = problem(l, 4, 3);
+  const next = lessons[lessons.indexOf(l) + 1],
+    done = state.done.includes(l.slug);
+  const previous = lessons[lessons.indexOf(l) - 1];
+  return `<section class="wrap section">${back("path/" + p.id, p.title)}
+ <div class="columns"><article class="reading">
+ <div class="row">${pathHeader(p)}<div class="actions">${listen}${save("lesson/" + l.slug)}</div></div>
+ <h1>${l.title}</h1>
+ <div id="spoken"><p class="lead">${l.idea}</p>
+ <div class="equation">${l.formula}</div>
+ <h2>Worked example</h2><p>${ex.question}</p>
+ <p>${ex.steps}</p><p class="answer">Result &nbsp; <b>${format(ex.answer)} ${l.unit}</b></p>
+ <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div>
+ <section class="panel practice"><div class="row"><h2>Check your understanding</h2><button class="icon" data-action="another" title="New problem" aria-label="New problem">${icon(RefreshCw)}</button></div>
+ <div id="exercise"></div></section>
+ <details class="notes" ${state.notes[l.slug] ? "open" : ""}><summary>${icon(NotebookPen)} My notes</summary>
+ <textarea id="notes" aria-label="Personal notes" maxlength="6000" placeholder="Write a prediction or question…"></textarea><small>Saved in this browser. Export a backup from My learning.</small></details>
+ <div class="actions">${go("lab/" + l.path, icon(FlaskConical) + labs[l.path - 1].name, "btn")}${ext(forum + "/new?category=q-a", "Ask a question", "btn")}</div>
+ <div class="finish actions"><button class="btn ${done ? "" : "primary"}" data-action="complete">${icon(done ? CircleCheck : Check)} ${done ? "Completed · Undo" : "Mark complete"}</button>
+ ${l.number === 6 ? go("project/" + l.path, "Open project" + icon(ArrowRight), "btn") : ""}</div>
+ <div class="row next">${previous ? go("lesson/" + previous.slug, icon(ArrowLeft, 16) + previous.title) : "<span></span>"}
+ ${next ? go("lesson/" + next.slug, next.title + icon(ArrowRight, 16)) : go("learning", "View progress")}</div>
+ </article>${lessonList(p, l.slug)}</div></section>`;
+}
+function exercise(l) {
+  const roll = () => 2 + Math.floor(Math.random() * 8);
+  let q;
+  do {
+    q = problem(l, roll(), roll());
+  } while (
+    q.question === problem(l, 4, 3).question ||
+    q.question === $("#task")?.textContent
+  );
+  $("#exercise").innerHTML = `<p id="task">${q.question}</p>
+ <form class="actions" id="check"><input type="number" step="any" required placeholder="Your answer" aria-label="Your answer"><b>${l.unit}</b><button class="btn primary small">Check answer</button></form>
+ <small>Round to three decimal places or enter more digits.</small>
+ <div id="feedback" role="status"></div><details><summary>Show steps</summary><p>${q.steps}</p><b>${format(q.answer)} ${l.unit}</b></details>`;
+  $("#check").onsubmit = (e) => {
+    e.preventDefault();
+    const right = accepts($("#check input").value, q.answer);
+    if (right && !state.practice.includes(l.slug)) toggle("practice", l.slug);
+    $("#feedback").innerHTML = right
+      ? `<p class="success">Correct! ${q.steps}</p><button class="link" data-action="another">Try another ${icon(RefreshCw, 16)}</button>`
+      : '<p class="retry">Try again. Check the units and order of operations, or open the steps below.</p>';
+  };
+}
+function projectView(p) {
+  const url = "project/" + p.id;
+  return `<section class="wrap section">${back("projects", "Projects")}<div class="columns"><article class="reading">
+ <img class="cover" src="./art/${p.id}.webp" alt="">
+ <div class="row">${pathHeader(p)}${save(url)}</div><h1>${p.project}</h1>
+ <ol class="steps">${p.milestones.map((m, j) => `<li><b>${["Predict", "Build & test", "Explain"][j]}</b><p>${m}</p></li>`).join("")}</ol>
+ <div class="callout"><h3>Share your findings</h3><p>Post your assumptions, a graph or a short code sample, and one result that surprised you. Remove any private data before sharing.</p>
+ ${ext(forum + "/new?category=show-and-tell", "Show and tell")}</div>
+ <button class="btn primary" data-action="project">${icon(Check)}${state.projects.includes(url) ? "Completed · Undo" : "Mark project complete"}</button>
+ </article>${lessonList(p)}</div></section>`;
+}
+function labView(p) {
+  const l = labs[p.id - 1];
+  return `<section class="wrap section">${back("labs", "Interactive labs")}<div class="columns">
+ <article class="reading lab"><div class="row">${pathHeader(p)}${save("lab/" + p.id)}</div><h1>${l.name}</h1>
+ <div id="player"></div><h2>How it works</h2><p>${l.description}</p><div class="equation">${l.formula}</div>
+ <h2>Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
+ <video controls playsinline preload="none" poster="./art/${p.id}.webp" aria-label="${l.name} demonstration" src="./clips/${p.id}.mp4"></video>
+ <details><summary>Video transcript</summary>${l.shots.map(([a, b, line], j) => `<p><b>0:${pad(j * 6)}</b> · ${l.controls.map(([name, unit], k) => name + " " + [a, b][k] + unit).join(", ")}<br>${line}</p>`).join("")}</details>
+ ${ext(forum + "/new?category=q-a", "Ask about this experiment")}</article>${lessonList(p)}</div></section>`;
+}
+
+function savedView() {
+  return `<section class="wrap section narrow">${back("learning", "My learning")}<h1>Bookmarks</h1>
+ <p>Saved in this browser, newest first.</p>
+ ${
+   state.saved.length
+     ? [...state.saved]
+         .reverse()
+         .map(
+           (url) =>
+             `<div class="row bookmark">${rowFor(url)}${save(url)}</div>`,
+         )
+         .join("")
+     : `<div class="panel empty">${icon(Bookmark, 32)}<h2>Save a place to come back to</h2><p>Use the bookmark icon on a lesson, path, lab or project.</p>${go("", "Browse paths" + icon(ArrowRight), "btn primary")}</div>`
+ }</section>`;
+}
+function learning() {
+  const next = resume(),
+    notes = Object.keys(state.notes).filter((k) => state.notes[k]);
+  return `<section class="wrap section">${back()}<div class="row"><h1>My learning</h1>${go("bookmarks", icon(Bookmark) + "Bookmarks (" + state.saved.length + ")", "btn")}</div>
+ <div class="metrics">${[
+   [state.done.length, 72, "Lessons completed"],
+   [state.practice.length, 72, "Lessons with a correct answer"],
+   [state.projects.length, 12, "Projects completed"],
+ ]
+   .map(
+     ([n, t, label]) =>
+       `<div class="panel"><h2>${n} / ${t}</h2><p>${label}</p>${progress(n, t)}</div>`,
+   )
+   .join("")}</div>
+ <div class="columns"><div><h2>${state.last ? "Continue learning" : "Start learning"}</h2>
+ ${rowFor("lesson/" + next.slug)}
+ <h2>Your four-year study plan</h2>
+ <p>Work at your own pace. Each year includes three paths with a lab and a project in each.</p>
+ ${[1, 2, 3, 4]
+   .map(
+     (
+       y,
+     ) => `<h3 class="year">Year ${y} · ${["Mechanics & signals", "Electricity & light", "Engineering systems", "Models & modern physics"][y - 1]}</h3>
+ ${paths
+   .filter((p) => p.year === y)
+   .map((p) =>
+     go(
+       "path/" + p.id,
+       `<img src="./art/${p.id}.webp" alt=""><span><strong>${p.title}</strong><small>${completed(p)}/6 lessons · ${state.projects.includes("project/" + p.id) ? "Project complete" : "Project open"}</small></span>${icon(ChevronRight)}`,
+       "entry",
+     ),
+   )
+   .join("")}`,
+   )
+   .join("")}
+ </div><div>
+ <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
+ <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
+ <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
+ <h2>Study together</h2><p>Ask about a tricky calculation or compare your results with other learners. Posting requires a GitHub account.</p>
+ ${ext(forum, "Community discussions")}</div></div></section>`;
+}
+function resources() {
+  const fl = "https://www.feynmanlectures.caltech.edu/";
+  const links = [
+    [
+      "University Physics, Volume 1",
+      "Mechanics, waves and fluids",
+      "https://openstax.org/details/books/university-physics-volume-1",
+    ],
+    [
+      "University Physics, Volume 2",
+      "Thermodynamics, electricity and magnetism",
+      "https://openstax.org/details/books/university-physics-volume-2",
+    ],
+    [
+      "University Physics, Volume 3",
+      "Optics and modern physics",
+      "https://openstax.org/details/books/university-physics-volume-3",
+    ],
+    [
+      "The Feynman Lectures on Physics",
+      "Classical physics and worked reasoning",
+      fl + "I_toc.html",
+    ],
+    ["The laws of induction", "Fields and circuits", fl + "II_17.html"],
+    ["Probability amplitudes", "Quantum mechanics", fl + "III_03.html"],
+    [
+      "The special theory of relativity",
+      "Moving clocks and coordinates",
+      fl + "I_15.html",
+    ],
+    [
+      "Integration basics",
+      "Programming numerical methods",
+      "https://gafferongames.com/post/integration_basics/",
+    ],
+    [
+      "NIST fundamental constants",
+      "Reference values and units",
+      "https://physics.nist.gov/cuu/Constants/",
+    ],
+  ];
+  return `<section class="wrap section narrow">${back()}<h1>Reading list</h1><p>Go deeper with an open textbook, a lecture or a programming guide.</p>
+ ${links.map(([title, type, url]) => ext(url, `<span><strong>${title}</strong><small>${type}</small></span>`, "entry")).join("")}</section>`;
+}
+let current, unit, mode;
+function render(stay = false) {
+  dispose?.();
+  dispose = null;
+  window.speechSynthesis?.cancel();
+  const [route, id] = location.hash.slice(2).split("/");
+  mode = route || "path";
+  unit = paths.find((p) => String(p.id) === id);
+  current = lessons.find((l) => l.slug === id);
+  let view,
+    active = route;
+  if (!route || route === "labs" || route === "projects") {
+    mode = route === "labs" ? "lab" : route === "projects" ? "project" : "path";
+    view = catalogue(mode);
+  } else if (current && route === "lesson") {
+    state.last = current.slug;
+    persist();
+    view = lessonView(current);
+    active = "";
+  } else if (unit && ["path", "project", "lab"].includes(route)) {
+    view =
+      route === "path"
+        ? pathView(unit)
+        : route === "lab"
+          ? labView(unit)
+          : projectView(unit);
+    active = route === "path" ? "" : route + "s";
+  } else if (route === "learning") view = learning();
+  else if (route === "bookmarks") {
+    view = savedView();
+    active = "learning";
+  } else if (route === "resources") view = resources();
+  else
+    view =
+      '<section class="wrap section"><h1>Page not found</h1>' +
+      back() +
+      "</section>";
+  header(active);
+  main.innerHTML = view;
+  if (temporary)
+    main.insertAdjacentHTML(
+      "afterbegin",
+      '<div class="warning">Storage unavailable. Export your work from My learning before leaving.</div>',
+    );
+  document.title = ($("h1")?.textContent || "Explore") + " · Physics Atlas";
+  if ($("#exercise")) {
+    exercise(current);
+    $("#notes").value = state.notes[current.slug] || "";
+    $("#notes").oninput = (e) => {
+      state.notes[current.slug] = e.target.value;
+      persist();
+    };
+  }
+  if ($("#player"))
+    dispose = mountLab($("#player"), unit.id, icon, {
+      Play,
+      Pause,
+      RotateCcw,
+      Volume2,
+      VolumeX,
+    });
+  if ($("#backup"))
+    $("#backup").onchange = async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      e.target.value = "";
+      try {
+        if (file.size > 2e6) throw Error();
+        const backup = clean(JSON.parse(await file.text()));
+        if (
+          confirm(
+            "Replace the progress, notes and bookmarks in this browser with this backup?",
+          )
+        ) {
+          state = backup;
+          persist();
+          render(true);
+          notify("Backup imported.");
+        }
+      } catch {
+        notify("Choose a valid Physics Atlas JSON backup.");
+      }
+    };
+  if (!stay) {
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+}
+function search() {
+  const words = $("#query").value.toLowerCase().trim().split(/\s+/);
+  const matches = records.filter((r) =>
+    words.every((w) =>
+      [r.title, r.words, r.type].join(" ").toLowerCase().includes(w),
+    ),
+  );
+  matches.sort(
+    (a, b) =>
+      Number(b.title.toLowerCase().includes(words[0])) -
+      Number(a.title.toLowerCase().includes(words[0])),
+  );
+  $("#results").innerHTML =
+    matches.map((r) => listRow(r)).join("") ||
+    "<p>No matches. Try “energy” or “orbit”.</p>";
+}
+function openSearch() {
+  $("#query").value = "";
+  search();
+  dialog.showModal();
+  $("#query").focus();
+}
+$("#query").oninput = search;
+$("#query").onkeydown = (e) => {
+  if (e.key === "Enter") $("#results a")?.click();
+};
+function speak(button) {
+  const api = window.speechSynthesis;
+  if (!api || !window.SpeechSynthesisUtterance) {
+    notify("Read aloud is unavailable in this browser.");
+    return;
+  }
+  if (api.speaking) {
+    api.cancel();
+    button.innerHTML = icon(Volume2, 17) + "Listen";
+    return;
+  }
+  const msg = new SpeechSynthesisUtterance(
+    current.title + ". " + $("#spoken").innerText,
+  );
+  msg.lang = "en-US";
+  msg.rate = 0.95;
+  msg.onend = () => {
+    button.innerHTML = icon(Volume2, 17) + "Listen";
+  };
+  msg.onerror = (e) => {
+    msg.onend();
+    if (!["interrupted", "canceled"].includes(e.error))
+      notify("No speech voice available. Check device voice settings.");
+  };
+  button.innerHTML = icon(VolumeX, 17) + "Stop";
+  api.speak(msg);
+}
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    openSearch();
+  }
+  if (e.key === "Escape") {
+    $("nav").classList.remove("open");
+    $(".mobile").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (a) {
+    dialog.close();
+    $("nav").classList.remove("open");
+    $(".mobile").setAttribute("aria-expanded", "false");
+    if (a.classList.contains("skip")) {
+      e.preventDefault();
+      main.focus();
+      return;
+    }
+    if (a.hash === location.hash && a.origin === location.origin)
+      window.scrollTo(0, 0);
+    return;
+  }
+  const button = e.target.closest("button");
+  if (!button) return;
+  const { save: url, action, filter: f } = button.dataset;
+  if (url) {
+    toggle("saved", url);
+    notify(state.saved.includes(url) ? "Bookmark added" : "Bookmark removed");
+    if (mode === "bookmarks") render(true);
+    else {
+      button.outerHTML = save(url);
+      $("#pin").hidden = !state.saved.length;
+      $('[data-save="' + url + '"]')?.focus({ preventScroll: true });
+    }
+  }
+  if (f || action === "view") {
+    if (f) filter = f;
+    else {
+      state.list = !state.list;
+      persist();
+    }
+    const old = $(".catalogue").getBoundingClientRect().top;
+    render(true);
+    window.scrollBy(0, $(".catalogue").getBoundingClientRect().top - old);
+    $(f ? '[data-filter="' + f + '"]' : ".view").focus({ preventScroll: true });
+  }
+  if (action === "menu")
+    button.setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+  if (action === "search") openSearch();
+  if (action === "listen") speak(button);
+  if (action === "another") {
+    exercise(current);
+    $("#check input").focus();
+  }
+  if (action === "complete") {
+    toggle("done", current.slug);
+    const done = state.done.includes(current.slug);
+    button.classList.toggle("primary", !done);
+    button.innerHTML =
+      icon(done ? CircleCheck : Check) +
+      (done ? "Completed · Undo" : "Mark complete");
+    $(".outline").outerHTML = lessonList(paths[current.path - 1], current.slug);
+    notify(done ? "Lesson completed" : "Lesson reopened");
+  }
+  if (action === "project") {
+    toggle("projects", "project/" + unit.id);
+    render(true);
+  }
+  if (action === "export") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }),
+    );
+    a.download = "physics-atlas-progress.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  if (action === "import") $("#backup").click();
+});
+window.addEventListener("hashchange", () => {
+  filter = "All";
+  render();
+});
+render();

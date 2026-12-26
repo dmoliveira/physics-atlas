@@ -1,0 +1,152 @@
+// Test the built site, or pass ATLAS_URL for a public deployment smoke test.
+import { chromium } from "playwright";
+import { preview } from "vite";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { paths, lessons } from "../src/course.js";
+import { labs } from "../src/labs.js";
+const server = process.env.ATLAS_URL
+  ? null
+  : await preview({ preview: { host: "127.0.0.1", port: 4590 } });
+const base = process.env.ATLAS_URL || server.resolvedUrls.local[0];
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1360, height: 900 },
+  });
+  page.setDefaultTimeout(7000);
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.status() + " " + r.url());
+  });
+  const $ = (s) => page.locator(s);
+  const click = (s) => $(s).click();
+  async function visit(path, heading) {
+    await page.goto(base + "#/" + path);
+    await page
+      .getByRole("heading", { level: 1, name: heading, exact: true })
+      .waitFor();
+    assert.ok(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      path + " overflows",
+    );
+  }
+  await visit("", "Physics in motion.");
+  assert.equal(await $(".cards .card").count(), 12);
+  await click('[data-filter="Advanced"]');
+  assert.equal(await $(".cards .card").count(), 6);
+  await click(".view");
+  assert.ok(await $(".list").isVisible());
+  await click(".view");
+  await click('[data-filter="All"]');
+  await click('[data-save="path/1"]');
+  await click('.card a[href="#/path/1"]');
+  await click(".columns .primary");
+  await $("#task").waitFor();
+  await click('[data-save="lesson/units"]');
+  const [pixels, scale] = (await $("#task").textContent())
+    .match(/\d+/g)
+    .map(Number);
+  await $("#check input").fill("-1");
+  await click("#check button");
+  await $(".retry").waitFor();
+  await $("#check input").fill(String((pixels * scale) / 10));
+  await click("#check button");
+  await $("#feedback .success").waitFor();
+  const before = await $("#task").textContent();
+  await click('#feedback [data-action="another"]');
+  assert.notEqual(await $("#task").textContent(), before);
+  await click(".notes summary");
+  await $("#notes").fill("A scale of <2> & a reminder");
+  await click('[data-action="complete"]');
+  await page.reload();
+  assert.equal(await $("#notes").inputValue(), "A scale of <2> & a reminder");
+  await visit("learning", "My learning");
+  assert.match(await $(".metrics").innerText(), /1 \/ 72/);
+  assert.equal(
+    await $(".columns .entry").first().getAttribute("href"),
+    "#/lesson/vectors",
+  );
+  const download = page.waitForEvent("download");
+  await click('[data-action="export"]');
+  const data = await readFile(await (await download).path());
+  const saved = JSON.parse(data);
+  assert.deepEqual(saved.practice, ["units"]);
+  assert.deepEqual(saved.saved, ["path/1", "lesson/units"]);
+  await page.evaluate(() => localStorage.removeItem("physics-atlas.v1"));
+  await page.reload();
+  page.once("dialog", (d) => d.accept());
+  await $("#backup").setInputFiles({
+    name: "study.json",
+    mimeType: "application/json",
+    buffer: data,
+  });
+  await page.getByText("Backup imported.").waitFor();
+  await click(".tools a");
+  await $(".bookmark").first().waitFor();
+  assert.equal(await $(".bookmark").count(), 2);
+  await click('.bookmark [data-save="path/1"]');
+  assert.equal(await $(".bookmark").count(), 1);
+  await page.keyboard.press("Control+k");
+  await $("#query").fill("Orbital mechanics");
+  await page.keyboard.press("Enter");
+  await $("#player").waitFor();
+  await click("#play");
+  const rotation = await $("input[type=range]").nth(2).inputValue();
+  await $("canvas").scrollIntoViewIfNeeded();
+  const box = await $("canvas").boundingBox();
+  await page.mouse.move(box.x + 80, box.y + 60);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 120, box.y + 80);
+  await page.mouse.up();
+  assert.notEqual(await $("input[type=range]").nth(2).inputValue(), rotation);
+  await click("#reset");
+  assert.equal(await $("input[type=range]").nth(2).inputValue(), rotation);
+  await visit("lab/3", "Sound & beats");
+  await click("#tone");
+  assert.match(await $("#tone").innerText(), /Stop tones/);
+  await click("#tone");
+  console.log(
+    "Navigation, filtering, answers, notes, resume, transfer, bookmarks, search, 3D and audio controls passed",
+  );
+  await page.setViewportSize({ width: 360, height: 780 });
+  await click(".mobile");
+  await click('nav [href="#/projects"]');
+  await $(".cards").waitFor();
+  await click('.card a[href="#/project/1"]');
+  await click('[data-action="project"]');
+  assert.match(await $('[data-action="project"]').innerText(), /Undo/);
+  for (const l of lessons) {
+    await visit("lesson/" + l.slug, l.title);
+    assert.match(await $("#task").innerText(), /[0-9]/);
+  }
+  for (const p of paths) {
+    await visit("path/" + p.id, p.title);
+    await visit("project/" + p.id, p.project);
+    await visit("lab/" + p.id, labs[p.id - 1].name);
+    const old = await $(".measurements").innerText();
+    await $("input[type=range]").first().press("ArrowRight");
+    assert.notEqual(await $(".measurements").innerText(), old, p.title);
+    await click("#reset");
+    assert.equal(await $(".measurements").innerText(), old);
+  }
+  for (const [path, title] of Object.entries({
+    "": "Physics in motion.",
+    labs: "Interactive labs",
+    projects: "Projects",
+    learning: "My learning",
+    resources: "Reading list",
+    bookmarks: "Bookmarks",
+  }))
+    await visit(path, title);
+  assert.deepEqual(errors, []);
+  console.log(
+    "All 114 routes fit at 360px, all 12 live readouts update and reset",
+  );
+} finally {
+  await browser.close();
+  if (server) await server.close();
+}

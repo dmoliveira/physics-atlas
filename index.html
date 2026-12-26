@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#081320" />
+    <meta
+      name="description"
+      content="Explore physics for computer science and engineering with 72 visual lessons, interactive experiments, practice problems and projects."
+    />
+    <meta
+      property="og:image"
+      content="https://dmoliveira.github.io/physics-atlas/art/atlas.webp"
+    />
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <title>Physics Atlas • Interactive physics for CS and engineering</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header></header>
+    <main id="content" tabindex="-1"></main>
+    <footer></footer>
+    <dialog aria-labelledby="search-title">
+      <form method="dialog" class="row">
+        <h2 id="search-title">Search the atlas</h2>
+        <button class="icon" aria-label="Close search">✕</button>
+      </form>
+      <input
+        type="search"
+        id="query"
+        autocomplete="off"
+        placeholder="Find a path, lesson, lab or project"
+        aria-label="Search the atlas"
+      />
+      <div id="results"></div>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <noscript>Enable JavaScript to explore the interactive lessons.</noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
