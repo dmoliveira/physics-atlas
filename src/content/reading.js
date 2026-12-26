@@ -53,6 +53,18 @@ const readings = [
     [6, 19],
   ],
   [
+    "Diffraction from a circular aperture",
+    "San José State University · Airy patterns and angular resolution (PDF)",
+    "https://www.sjsu.edu/faculty/beyersdorf/Archive/Phys158F06/12-5%20Fraunhofer%20Diffraction.pdf#page=15",
+    [19],
+  ],
+  [
+    "Integral representations of Bessel functions",
+    "NIST · Mathematics behind the circular aperture profiles",
+    "https://dlmf.nist.gov/10.9.E2",
+    [19],
+  ],
+  [
     "Probability amplitudes",
     "Caltech · Combining alternatives",
     lecture + "III_03.html",
