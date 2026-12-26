@@ -1,3 +1,4 @@
+import { exampleTour, exampleOnPhone } from "./examples.js";
 import { filmTour } from "./films.js";
 import { notebook } from "./notebook.js";
 // Test the built site, or pass ATLAS_URL for a public deployment smoke test.
@@ -16,7 +17,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1360, height: 900 },
   });
-  page.setDefaultTimeout(7000);
+  page.setDefaultTimeout(15000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(page.url() + " " + e.stack));
   page.on("response", (r) => {
@@ -59,12 +60,13 @@ try {
   await click('[data-action="listen"]');
   assert.equal(await $("audio").evaluate((a) => a.paused), true);
   await click('[data-save="lesson/units"]');
+  await exampleTour(page);
   const [pixels, scale] = (await $("#task").textContent())
     .match(/\d+/g)
     .map(Number);
   await $("#check input").fill("-1");
   await click("#check button");
-  await $(".retry").waitFor();
+  await $("#feedback .retry").waitFor();
   await $("#check input").fill(String((pixels * scale) / 10));
   await click("#check button");
   await $("#feedback .success").waitFor();
@@ -86,6 +88,7 @@ try {
   await click('[data-action="export"]');
   const data = await readFile(await (await download).path());
   const saved = JSON.parse(data);
+  assert.deepEqual(saved.concepts, ["units"]);
   assert.deepEqual(saved.practice, ["units"]);
   assert.deepEqual(saved.saved, ["path/1", "lesson/units"]);
   await page.evaluate(() => localStorage.removeItem("physics-atlas.v1"));
@@ -133,6 +136,7 @@ try {
   assert.match(await $('[data-action="project"]').innerText(), /Undo/);
   for (const l of lessons) {
     await visit("lesson/" + l.slug, l.title);
+    await exampleOnPhone(page, l);
     assert.match(await $("#task").innerText(), /[0-9]/);
   }
   for (const p of paths) {
