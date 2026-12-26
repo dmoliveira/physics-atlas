@@ -37,6 +37,10 @@ The [accessibility test](tests/accessibility.js) uses axe-core with a fresh brow
 
 For deeper reading, consult the [course references](https://dmoliveira.github.io/physics-atlas/#/resources). Write original explanations, figures and questions. Use names, diagrams and units consistently between text and simulation.
 
+### Feedback on calculations
+
+Write one [starting hint](src/study/hints.js) per lesson that remains true across every generated problem. A student can read the hint without opening the working. For a specific misconception, add a candidate result and a suggested check to [feedback.js](src/study/feedback.js). Match the number without assuming you know the student's reasoning. Grading takes priority because a flawed method can give the correct answer for some inputs. [Tests](tests/feedback.test.js) exercise all 10,240 input pairs with three significant figures. Existing three-decimal-place submissions remain valid.
+
 ## Check diagrams
 
 Run `npm run test:figures -- 19` to check only the imaging path or omit the ID for all 10,240 settings. Chromium measures the labels in the course font. Inspect the geometry and physics by eye as well. If you change a diagram on the front page of the repository, run `node scripts/figures.js` to refresh the three README examples.

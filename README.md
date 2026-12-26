@@ -149,6 +149,8 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 5. **Build something.** Download a project’s `.mjs` file with your chosen input, run it in Node.js and extend it through three milestones.
 6. **Come back.** [Spaced practice](https://dmoliveira.github.io/physics-atlas/#/review) schedules reviews from one day to a year apart. A missed problem returns to the current queue.
 
+**Stuck on a calculation?** Choose **Get a hint** to see one starting move for the current problem. The 160 hints work in lessons, review sessions and practice sets. A missed answer can trigger a check for a unit conversion, sign, precision or a model-specific mistake. For example, [the rover problem](https://dmoliveira.github.io/physics-atlas/#/lesson/vectors) recognises a total path length and prompts you to look for displacement. Keep intermediate digits and aim for three significant figures.
+
 Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.

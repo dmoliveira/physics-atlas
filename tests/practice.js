@@ -21,6 +21,9 @@ export async function checkPractice(page, visit) {
   await click('[data-pick="' + ((questions[0].answer + 1) % 3) + '"]');
   await $("#set-feedback .retry").waitFor();
   await click("#next-item");
+  await click("#set-question .first-step summary");
+  await $("#set-question .first-step p").waitFor();
+  assert.equal(await $("#set-feedback").count(), 0);
   await $("#set-check input").fill(String(questions[1].answer));
   await click("#set-check button");
   await $("#set-feedback .success").waitFor();

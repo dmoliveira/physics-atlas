@@ -68,9 +68,16 @@ try {
   const [pixels, scale] = (await $("#task").textContent())
     .match(/\d+/g)
     .map(Number);
-  await $("#check input").fill("-1");
+  await click("#exercise .first-step summary");
+  assert.match(
+    await $("#exercise .first-step p").textContent(),
+    /millimetres per pixel/,
+  );
+  assert.equal(await $("#exercise details").last().getAttribute("open"), null);
+  await $("#check input").fill(String(pixels * scale));
   await click("#check button");
   await $("#feedback .retry").waitFor();
+  assert.match(await $("#feedback .retry").innerText(), /factor of 10\b/);
   await $("#check input").fill(String((pixels * scale) / 10));
   await click("#check button");
   await $("#feedback .success").waitFor();

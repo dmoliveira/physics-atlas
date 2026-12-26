@@ -13,6 +13,7 @@ import {
 } from "lucide";
 import { guideFor } from "./examples.js";
 import { readable } from "./plot.js";
+import { feedback, nudge, rounding } from "./feedback.js";
 import {
   config,
   scopes,
@@ -201,7 +202,7 @@ function worksheet(root, { icon }, items) {
  </div>
  <div class="paper">
  <p class="write-name">Name ____________________________ &nbsp; Date ______________</p>
- <p>Choose one response for each concept. For calculations, show your reasoning and include units. Round to three decimal places or give more digits.</p>
+ <p>Choose one response for each concept. For calculations, show your reasoning and include units. ${rounding}</p>
  <ol class="questions">${items
    .map(
      (q, i) => `<li><h2>${i + 1}. ${q.l.title}</h2><p>${q.question}</p>
@@ -268,6 +269,7 @@ function practice(root, { go, icon, state, persist }, cfg, questions) {
        return `<details class="check-row"><summary><span class="${correct ? "success" : "retry"}">${i + 1}. ${q.l.title}</span><small>${correct ? "Correct" : answers[i] === "skip" ? "Skipped" : "Revisit"}</small></summary>
         <p>${q.question}</p>
         ${correct ? "" : `<p>Your response · ${entered(q, answers[i])}</p>`}
+        ${!correct && !q.concept && answers[i] !== "skip" ? `<p class="retry">${feedback(answers[i], q)}</p>` : ""}
         <p class="success">${resultText(q)}</p><p>${q.steps}</p>
         ${go(lessonLink(q), icon(BookOpen, 16) + "Study this example")}
        </details>`;
@@ -299,7 +301,7 @@ function practice(root, { go, icon, state, persist }, cfg, questions) {
       ? `<div class="choices">${q.choices.map((choice, i) => `<button data-pick="${i}" ${done ? "disabled" : ""} class="${done ? (i === q.answer ? "right" : value === i ? "wrong" : "") : ""}"><span>${letter(i)}</span>${choice}</button>`).join("")}</div>`
       : done
         ? `<p>Your response · ${entered(q, value)}</p>`
-        : `<form id="set-check" class="actions"><input type="number" step="any" required placeholder="Your answer" aria-label="Numerical answer"><b>${q.l.unit}</b><button class="btn primary small">Check answer</button></form><small>Round to three decimal places or give more digits.</small>`;
+        : `<form id="set-check" class="actions"><input type="number" step="any" required placeholder="Your answer" aria-label="Numerical answer"><b>${q.l.unit}</b><button class="btn primary small">Check answer</button></form><small>${rounding}</small>${nudge(q.l)}`;
     root.innerHTML = `<div class="panel practice round-question" id="set-question" tabindex="-1">
     <div class="row"><small>${retry ? "Retry" : "Question"} ${index + 1} of ${items.length}</small><small>${s.score} correct</small></div>
     <progress max="${items.length}" value="${items.length - s.open.length}" aria-label="Questions answered"></progress>
@@ -310,6 +312,7 @@ function practice(root, { go, icon, state, persist }, cfg, questions) {
       done
         ? `<div id="set-feedback" tabindex="-1" role="status">
     <h3 class="${ok ? "success" : "retry"}">${ok ? "Correct" : value === "skip" ? "Skipped" : "Review this one"}</h3>
+    ${!ok && !q.concept && value !== "skip" ? `<p class="retry">${feedback(value, q)}</p>` : ""}
     <p><b>${resultText(q)}</b></p><p>${q.steps}</p>
     <div class="actions"><button class="btn primary" id="next-item">${s.finished ? "See results" : "Next question"}${icon(ArrowRight, 17)}</button>
     ${go(lessonLink(q), "Open lesson" + icon(BookOpen, 16))}</div>

@@ -85,7 +85,8 @@ import {
 } from "lucide";
 import { lessons, paths, studyPaths, problem, accepts } from "./course.js";
 import { labs, labsFor } from "./labs.js";
-import { format } from "./draw.js";
+import { readable } from "./study/plot.js";
+import { feedback, nudge, rounding } from "./study/feedback.js";
 import { clean, empty, read, key, queue, schedule } from "./progress.js";
 import { mountLab } from "./player.js";
 const $ = (s) => document.querySelector(s);
@@ -399,7 +400,7 @@ function lessonView(l) {
  <div id="spoken"><p class="lead">${l.idea}</p>
  <div class="equation">${l.formula}</div>
  <div id="extra"><h2>Worked example</h2><p>${ex.question}</p>
- <p>${ex.steps}</p><p class="answer">Result &nbsp; <b>${format(ex.answer)} ${l.unit}</b></p>
+ <p>${ex.steps}</p><p class="answer">Result &nbsp; <b>${readable(ex.answer)} ${l.unit}</b></p>
  <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div></div>
  <section class="panel practice" id="numeric" tabindex="-1"><div class="row"><h2>Practice with numbers</h2><button class="icon" data-action="another" title="New problem" aria-label="New problem">${icon(RefreshCw)}</button></div>
  <div id="exercise"></div></section>
@@ -418,23 +419,26 @@ function exercise(l) {
   const roll = () => 2 + Math.floor(Math.random() * 8);
   let q;
   do {
-    q = problem(l, roll(), roll());
+    const a = roll(),
+      b = roll();
+    q = { ...problem(l, a, b), l, a, b };
   } while (
     q.question === problem(l, 4, 3).question ||
     q.question === $("#task")?.textContent
   );
   $("#exercise").innerHTML = `<p id="task">${q.question}</p>
  <form class="actions" id="check"><input type="number" step="any" required placeholder="Your answer" aria-label="Your answer"><b>${l.unit}</b><button class="btn primary small">Check answer</button></form>
- <small>Round to three decimal places or enter more digits.</small>
- <div id="feedback" role="status"></div><details><summary>Show steps</summary><p>${q.steps}</p><b>${format(q.answer)} ${l.unit}</b></details>`;
+ <small>${rounding}</small>
+ <div id="feedback" role="status"></div>${nudge(l)}<details><summary>Show steps</summary><p>${q.steps}</p><b>${readable(q.answer)} ${l.unit}</b></details>`;
   $("#check").onsubmit = (e) => {
     e.preventDefault();
-    const right = accepts($("#check input").value, q.answer);
+    const value = $("#check input").value;
+    const right = accepts(value, q.answer);
     schedule(state, l.slug, right);
     persist();
     $("#feedback").innerHTML = right
       ? `<p class="success">Correct! ${q.steps}</p>${mode === "review" ? '<button class="link" data-action="advance">Continue review ' + icon(ArrowRight, 16) + "</button>" : '<button class="link" data-action="another">Try another ' + icon(RefreshCw, 16) + "</button>"}`
-      : '<p class="retry">Try again. Check the units and order of operations, or open the steps below.</p>';
+      : `<p class="retry">Try again. ${feedback(value, q)}</p>`;
   };
 }
 function projectView(p) {
