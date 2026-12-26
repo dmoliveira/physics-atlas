@@ -475,7 +475,7 @@ dialog {
   border-radius: 50%;
   background: currentColor;
 }
-.card h3 {
+.card :is(h2, h3) {
   margin: 7px 0 14px;
   font-size: 23px;
   letter-spacing: -0.035em;
@@ -928,7 +928,7 @@ footer img {
     font-size: 13px;
     gap: 5px;
   }
-  .card h3 {
+  .card :is(h2, h3) {
     font-size: 21px;
   }
   .hero p {
@@ -1147,7 +1147,7 @@ footer img {
   .panel {
     padding: 18px;
   }
-  .card h3 {
+  .card :is(h2, h3) {
     font-size: 23px;
   }
   .body {
@@ -1230,6 +1230,10 @@ audio {
 #narration small {
   display: block;
   margin-top: 12px;
+}
+#tutorial h2 {
+  font-size: 21px;
+  margin: 0;
 }
 #tutorial pre {
   border-radius: 10px;

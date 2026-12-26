@@ -139,7 +139,7 @@ export function loadLibrary({ go, icon, save, state }) {
           return `<article class="card film-card ${film ? "" : "clip"}">
        <div class="art"><img src="./${film ? "art" : "posters"}/${item.id}.webp" alt="" loading="lazy"><span class="playtime">${icon(Play, 14)}${film ? clock(item.duration) : "0:18"}</span>${save(url)}</div>
        <div class="body"><div class="category ${path.level.toLowerCase()}">Year ${path.year}<i></i>${item.capstone ? "Capstone · " : ""}${path.title}</div>
-       <h3>${go(url + (film ? "" : "?clip=1"), film ? item.title : item.name, "stretch")}</h3>
+       <h2>${go(url + (film ? "" : "?clip=1"), film ? item.title : item.name, "stretch")}</h2>
        ${film ? `<p>${item.question}</p>${state.watched.includes(item.id) ? `<div class="success">${icon(CircleCheck, 16)} Watched</div>` : resume ? `<div class="meter"><progress value="${resume}" max="${item.duration}" aria-label="Film progress"></progress>${clock(resume)}</div>` : ""}` : `<small>${item.spatial ? "3D" : "2D"} experiment · Open clip and lab</small>`}</div></article>`;
         })
         .join("") || "<p>No matches. Try another topic or year.</p>";

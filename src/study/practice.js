@@ -204,7 +204,7 @@ function worksheet(root, { icon }, items) {
  <p>Choose one response for each concept. For calculations, show your reasoning and include units. Round to three decimal places or give more digits.</p>
  <ol class="questions">${items
    .map(
-     (q, i) => `<li><h3>${i + 1}. ${q.l.title}</h3><p>${q.question}</p>
+     (q, i) => `<li><h2>${i + 1}. ${q.l.title}</h2><p>${q.question}</p>
  ${q.concept ? q.choices.map((answer, j) => `<div class="paper-answer">${letter(j)}. ${answer}</div>`).join("") : `<div class="working-space">Answer ___________________ ${q.l.unit}</div>`}
  </li>`,
    )

@@ -14,8 +14,8 @@ export function tutorial(el, id) {
   const code = source[path],
     fn = functions[path];
   const name = code.match(/export default function (\w+)/)[1];
-  el.innerHTML = `<div class="row"><h3>JavaScript starter</h3><a class="link" download="${name}.mjs">Download .mjs</a></div>
- <pre><code></code></pre>
+  el.innerHTML = `<div class="row"><h2>JavaScript starter</h2><a class="link" download="${name}.mjs">Download .mjs</a></div>
+ <pre role="region" tabindex="0" aria-label="JavaScript source code"><code></code></pre>
  <label>${label} <b></b><input aria-label="${label}" type="range" min="${min}" max="${max}" value="${start}" step="${step}"></label>
  <output></output><small>Move the slider to run the function. Download the example and run <code>node ${name}.mjs</code> to continue locally.</small>`;
   el.querySelector("code").textContent = code.trim();
