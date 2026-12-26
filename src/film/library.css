@@ -375,3 +375,16 @@
 .film > .row .save {
   margin-top: 12px;
 }
+
+#playback-status {
+  color: var(--soft);
+  font-size: 15px;
+  margin: 14px 0 0;
+}
+#playback-status:empty {
+  display: none;
+}
+.transcript section:has([aria-current="step"]) {
+  border-left: 3px solid var(--mint);
+  padding-left: 16px;
+}

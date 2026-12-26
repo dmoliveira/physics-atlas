@@ -194,7 +194,8 @@ export function filmView(p, api) {
   <div class="row"><h1>${f.title}</h1>${save("film/" + f.id)}</div>
   <div class="film-grid">
    <div class="feature">
-    <video id="feature" controls playsinline preload="metadata" aria-label="${f.title}" poster="./art/${f.id}.webp" src="${base}.mp4"><track kind="captions" src="${base}.vtt" label="English" srclang="en"></video>
+    <video id="feature" controls playsinline preload="none" aria-label="${f.title}" poster="./art/${f.id}.webp" src="${base}.mp4"><track kind="captions" src="${base}.vtt" label="English" srclang="en"></video>
+    <p id="playback-status" role="status"></p>
     <div class="actions under-film">
      ${!watched && time > 1 ? `<button id="resume-film" class="btn primary small">${icon(Play, 15)}Resume at ${clock(time)}</button>` : ""}
      <button id="watched" class="btn small" aria-pressed="${watched}">${watchedLabel(watched, icon)}</button>
@@ -217,7 +218,7 @@ export function filmView(p, api) {
      <div class="row"><span>${curves[f.id].y}</span><output id="film-y" for="film-input"></output></div>
      <div class="row calc-reset"><small>${curves[f.id].fixed}</small><button class="link" id="film-reset">${icon(SkipBack, 15)}Reset</button></div>
    </section>
-   <details class="transcript"><summary>Full transcript and experiment settings</summary>
+   <details class="transcript" id="film-text" tabindex="-1"><summary>Full transcript and experiment settings</summary>
     ${f.scenes
       .map(
         (s, i) => `<section>${jump(s, i)}<p>${s.speech}</p>
@@ -304,9 +305,40 @@ export function mountFilm(p, api) {
         $(".calculation").scrollIntoView({ block: "center" });
       };
   }
+  // The transcript and exercises are usable before any video downloads.
+  // Delay the notice to avoid a flash on local or already buffered seeks.
+  const status = $("#playback-status");
+  let waiting;
+  function clearWait() {
+    clearTimeout(waiting);
+    status.textContent = "";
+  }
+  function waitForMedia() {
+    clearTimeout(waiting);
+    waiting = setTimeout(() => {
+      if (!player.paused || player.seeking)
+        status.textContent = navigator.onLine
+          ? "Loading video… You can read the transcript while it loads."
+          : "Offline. Save the film collection in Offline downloads when connected.";
+    }, 650);
+  }
+  function unavailable() {
+    clearWait();
+    status.textContent = navigator.onLine
+      ? "Video unavailable. Try the MP4 link, or read the transcript and open the experiments."
+      : "This video is unavailable offline. The transcript and interactive examples still work.";
+  }
+  player.onwaiting = player.onseeking = waitForMedia;
+  player.onplaying = player.onseeked = clearWait;
+  player.onpause = () => {
+    if (!player.error) clearWait();
+  };
+  player.onerror = unavailable;
   function jumpTo(time) {
     if (resume) resume.hidden = true;
+    if (player.error) player.load();
     player.currentTime = time;
+    waitForMedia();
     tick();
     player.play().catch((e) => {
       if (e.name !== "AbortError")
@@ -358,6 +390,14 @@ export function mountFilm(p, api) {
   return () => {
     remember();
     player.ontimeupdate = null;
+    clearWait();
+    player.onwaiting =
+      player.onseeking =
+      player.onplaying =
+      player.onseeked =
+      player.onpause =
+      player.onerror =
+        null;
     player.onended = null;
     player.pause();
   };

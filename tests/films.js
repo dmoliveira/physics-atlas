@@ -28,6 +28,14 @@ export async function filmTour(page, visit) {
       await $("#feature track").getAttribute("src"),
       "./films/" + f.id + ".vtt",
     );
+    assert.equal(await $("#feature").getAttribute("preload"), "none");
+    if (f.id === 24) {
+      await click('[data-jump="film-text"]');
+      await $("#film-text[open]").waitFor();
+      assert.ok(
+        await $("#film-text").evaluate((el) => el === document.activeElement),
+      );
+    }
     const initial = await $("#film-x").textContent();
     await $("#film-input").press("Home");
     if ((await $("#film-x").textContent()) === initial)

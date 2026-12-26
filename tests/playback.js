@@ -18,7 +18,7 @@ try {
         viewport: { width: 390, height: 844 },
         reducedMotion: "reduce",
       });
-      page.setDefaultTimeout(15000);
+      page.setDefaultTimeout(process.env.ATLAS_URL ? 90000 : 15000);
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.stack));
       const items = process.env.ATLAS_URL
