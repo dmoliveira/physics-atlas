@@ -204,6 +204,42 @@ export const curves = {
     "Uniform star · central crossing",
     (x) => 100 * transitDepth(x),
   ),
+  21: curve(
+    "Time (s)",
+    "Distance (m)",
+    0,
+    3,
+    2.464,
+    "Forward speed 23 m/s · Drag time 2.5 s",
+    (t) => -57.5 * Math.expm1(-t / 2.5),
+  ),
+  22: curve(
+    "Amplifier resistance (kΩ)",
+    "Peak voltage (V)",
+    0,
+    80,
+    56,
+    "Peak current 56 µA · The converter clips above 3.3 V",
+    (r) => 0.056 * r,
+  ),
+  23: curve(
+    "Fan duty (%)",
+    "Fan power (W)",
+    0,
+    100,
+    90,
+    "Illustrative fan law with 12 W at full duty",
+    (u) => 12 * (u / 100) ** 3,
+  ),
+  24: curve(
+    "Radius ratio (%)",
+    "Depth (%)",
+    0,
+    6,
+    3.5,
+    "Central transit · Uniform star · Full overlap",
+    (k) => (k * k) / 100,
+  ),
 };
 export function series(id, count = 144) {
   const { min, max, fn } = curves[id];

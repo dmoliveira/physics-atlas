@@ -22,10 +22,8 @@ for folder in (cache, media, times):
 
 stories = json.loads(subprocess.check_output([
     "node", "--input-type=module", "-e",
-    """import {readdirSync} from 'node:fs';
-    const files = readdirSync('src/film').filter(n=>/^year[1-4][.]js$/.test(n)).sort();
-    const courses=await Promise.all(files.map(n=>import('./src/film/'+n)));
-    console.log(JSON.stringify(courses.flatMap(r=>r.default)));"""
+    """import { stories } from './src/film/stories.js';
+    console.log(JSON.stringify(stories));"""
 ]))
 model = voice_model()
 

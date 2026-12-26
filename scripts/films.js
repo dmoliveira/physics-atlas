@@ -6,7 +6,6 @@ import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { once } from "node:events";
 import { spawn } from "node:child_process";
 import { stories } from "../src/film/stories.js";
-
 const args = process.argv.slice(2);
 const selected = args.filter((s) => !s.startsWith("--")).map(Number);
 const proofs = args.includes("--proofs");
@@ -53,6 +52,28 @@ try {
           frames[j] + (j === 3 ? 170 : 100),
         );
         await writeFile(source + "-" + j + ".png", Buffer.from(data, "base64"));
+      }
+      if (movie.capstone) {
+        const png = await page.evaluate(async (id) => {
+          const { capstones } = await import("/src/capstones/catalog.js");
+          const { drawCapstone } = await import("/src/capstones/draw.js");
+          const cap = capstones[id - 1],
+            canvas = document.createElement("canvas");
+          canvas.width = 1260;
+          canvas.height = 630;
+          drawCapstone(
+            canvas.getContext("2d"),
+            id,
+            cap.solution,
+            cap.model(...cap.solution),
+            [0.59, 0.67, 0.69, 0.52][id - 1],
+          );
+          return canvas.toDataURL("image/webp", 0.94).split(",")[1];
+        }, movie.capstone);
+        await writeFile(
+          "public/art/" + id + ".webp",
+          Buffer.from(png, "base64"),
+        );
       }
       console.log("Proofs", id);
       continue;

@@ -1,6 +1,8 @@
 // Browser-side film compositor. All equations, paths and plots use live course data.
 import { curves, series } from "../src/film/curves.js";
 import { draw, format } from "../src/draw.js";
+import { capstones } from "../src/capstones/catalog.js";
+import { drawCapstone } from "../src/capstones/draw.js";
 import { paths } from "../src/course.js";
 import { labs, range } from "../src/labs.js";
 
@@ -88,7 +90,16 @@ function header(icon, p, i, title, accent) {
     "Manrope Variable",
   );
   box(274, 33, 1, 24, "#47677a");
-  text("Path " + pad(p.order) + "   /   " + p.title, 300, 54, 21, mint, 510);
+  text(
+    (p.film ? "Capstone " + p.year : "Path " + pad(p.order)) +
+      "   /   " +
+      p.title,
+    300,
+    54,
+    21,
+    mint,
+    510,
+  );
   text(
     i ? title : "YEAR " + p.year + "   /   " + p.level.toUpperCase(),
     1228,
@@ -105,7 +116,7 @@ function cover(image, movie, p, icon, t) {
   const scale = Math.max(1280 / image.width, 720 / image.height);
   c.drawImage(
     image,
-    (1280 - scale * image.width) / 2,
+    (1280 - scale * image.width) * (movie.id === 21 ? 0.19 : 0.5),
     (720 - scale * image.height) / 2,
     image.width * scale,
     image.height * scale,
@@ -211,7 +222,9 @@ function work(movie, scene, u) {
   circle(X, Y, 13, "#ffc46945");
   circle(X, Y, 7, gold);
   text(
-    format(marker) + " → " + format(fn(marker)),
+    format(marker) +
+      " → " +
+      (movie.id === 24 ? Number(fn(marker).toFixed(4)) : format(fn(marker))),
     1195,
     215,
     23,
@@ -299,6 +312,39 @@ function labScene(scene, i, u, t) {
   });
   text(scene.takeaway, 640, 631, 30, gold, 1160, 700, "center");
 }
+function projectScene(p, scene, result, u) {
+  const stage = Math.min(1, u / 0.88);
+  drawCapstone(sim, p.id, scene.settings, result, stage);
+  c.save();
+  c.beginPath();
+  c.roundRect(50, 154, 864, 432, 18);
+  c.clip();
+  c.drawImage(sim.canvas, 50, 154);
+  c.restore();
+  box(936, 154, 294, 432, "#102235", 18);
+  const rows = [
+    ...p.controls.map(([label, unit], i) => [
+      label,
+      scene.settings[i],
+      unit,
+      white,
+    ]),
+    ...p.goals.map(([label, unit], i) => [
+      label,
+      format(result.metrics[i]),
+      unit,
+      result.pass[i] ? mint : "#ffa797",
+    ]),
+  ];
+  const dy = 409 / rows.length;
+  rows.forEach(([label, value, unit, tone], i) => {
+    const y = 184 + i * dy;
+    text(label, 958, y, 18, dim, 245, 550);
+    text(value + (unit ? " " + unit : ""), 958, y + 28, 26, tone, 240, 730);
+    if (i === 2) box(958, y + dy - 20, 244, 1, "#47677a");
+  });
+  text(scene.takeaway, 640, 631, 28, gold, 1160, 700, "center");
+}
 async function asset(url) {
   const el = new Image();
   el.src = url;
@@ -310,11 +356,22 @@ export async function animator(movie, timing) {
   const { frames, fps } = timing;
   const [mark, image] = await Promise.all([
     asset("/mark.svg"),
-    asset("/art/" + movie.id + ".webp"),
+    asset(
+      "/art/" +
+        (movie.capstone
+          ? ["capstones", 15, 7, 20][movie.capstone - 1]
+          : movie.id) +
+        ".webp",
+    ),
     document.fonts.load('800 76px "Manrope Variable"'),
     document.fonts.load('700 28px "DM Sans Variable"'),
   ]);
-  const p = paths[movie.id - 1];
+  const p = movie.capstone
+    ? capstones[movie.capstone - 1]
+    : paths[movie.id - 1];
+  const runs = movie.scenes.map((s) =>
+    s.settings ? p.model(...s.settings) : null,
+  );
   return function frame(n, format = "image/jpeg") {
     const i = frames.findIndex((x) => x > n) - 1,
       scene = movie.scenes[i];
@@ -328,7 +385,11 @@ export async function animator(movie, timing) {
         mark,
         p,
         i,
-        scene.lab ? labs[scene.lab - 1].name : "CALCULATION",
+        scene.settings
+          ? "DESIGN TRIAL"
+          : scene.lab
+            ? labs[scene.lab - 1].name
+            : "CALCULATION",
         dim,
       );
       text(
@@ -342,7 +403,8 @@ export async function animator(movie, timing) {
         "left",
         "Manrope Variable",
       );
-      if (scene.lab) labScene(scene, i, u, t);
+      if (scene.settings) projectScene(p, scene, runs[i], u);
+      else if (scene.lab) labScene(scene, i, u, t);
       else work(movie, scene, u);
     }
     // Leave the lower caption area free of instructional content.
