@@ -1,0 +1,91 @@
+.books {
+  max-width: 1080px;
+}
+.books > p {
+  max-width: 765px;
+}
+.book-grid {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.panel.book {
+  --g: clamp(17px, 2.4vw, 28px);
+  padding: var(--g);
+}
+.book > img {
+  max-width: none;
+  display: block;
+  width: calc(100% + 2 * var(--g));
+  margin: calc(-1 * var(--g)) calc(-1 * var(--g)) 24px;
+  aspect-ratio: 3.25;
+  object-fit: cover;
+}
+.books .book h2 {
+  margin: 8px 0 12px;
+  font-size: clamp(23px, 2.35vw, 28px);
+}
+.book p {
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 3.1em;
+}
+.book .btn {
+  gap: 7px;
+  font-size: 14px;
+  padding-inline: 14px;
+}
+.book .btn small {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.book details {
+  border-top: 1px solid var(--stroke);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+.book summary {
+  font-weight: 650;
+  cursor: pointer;
+  line-height: 1.8;
+}
+.book summary span {
+  font-size: 14px;
+  color: var(--soft);
+  float: right;
+}
+.book .entry {
+  padding-inline: 6px;
+}
+.book .entry small {
+  margin-top: 3px;
+}
+@media (max-width: 960px) {
+  .book .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .book .btn {
+    padding-inline: 8px;
+  }
+  .book .btn small {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+  .book p {
+    min-height: 0;
+  }
+}
+@media (max-width: 370px) {
+  .book .btn svg {
+    display: none;
+  }
+}

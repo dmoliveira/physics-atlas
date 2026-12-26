@@ -1,3 +1,4 @@
+import { books, bookSet } from "../src/study/books.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { config, setKey, setSelection, makeItem } from "../src/study/sets.js";
@@ -96,6 +97,19 @@ export async function checkPractice(page, visit) {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+  await visit("workbooks", "Workbooks");
+  assert.equal(await $(".book .entry").count(), 20);
+  assert.equal(await $(".book a[download]").count(), 8);
+  for (const link of await $(".book a[download]").all()) {
+    const url = await link.evaluate((a) => a.href);
+    const head = await page.request.head(url);
+    assert.ok(head.ok(), url);
+    assert.match(head.headers()["content-type"], /application\/pdf/);
+  }
+  await $(".book summary").last().click();
+  await $(".book .entry").last().click();
+  await $("#set-prompt").waitFor();
+  assert.equal(new URL(page.url()).hash, "#/" + bookSet(books[3].paths[4]));
   console.log(
     "Practice selection, resume, backup, feedback, retries, private sharing and printable keys passed",
   );

@@ -179,7 +179,7 @@ try {
   await checkPractice(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 11 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `All ${lessons.length + paths.length * 2 + labs.length + 12 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();

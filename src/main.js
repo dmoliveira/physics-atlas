@@ -1,3 +1,4 @@
+import { workbooks } from "./study/workbooks.js";
 import {
   practiceLobby,
   setupLobby,
@@ -145,6 +146,13 @@ const records = studyPaths
   ])
   .concat(filmRecords, [
     {
+      url: "workbooks",
+      title: "Workbooks",
+      type: "Study tools",
+      words: "pdf printable teaching classroom handouts answer keys",
+      i: BookOpen,
+    },
+    {
       url: "practice",
       title: "Practice sets",
       type: "Study tools",
@@ -196,7 +204,7 @@ function header(active) {
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
  <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
- <div>${go("practice", icon(Target, 17) + "Practice sets") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
+ <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
  <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
  ${ext(forum, "Community", "external")}</nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
@@ -561,6 +569,9 @@ function render(stay = false) {
   } else if (route === "bookmarks") {
     view = savedView();
     active = "learning";
+  } else if (route === "workbooks") {
+    view = workbooks(mediaAPI());
+    active = "study";
   } else if (route === "practice") {
     view = practiceLobby(mediaAPI(), params);
     active = "study";

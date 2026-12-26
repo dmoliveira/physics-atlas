@@ -117,6 +117,9 @@ export function practiceLobby({ back, go, state, icon }, params) {
  <p>Mixed sets alternate concepts and calculations. A year set draws from all five paths in turn. All-course sets balance the four years.</p>
  <p>Your first answers set the score. Retry missed questions for extra practice. Numerical answers also update your spaced review schedule.</p>
  <small>This browser keeps your last 25 sets and personal bests. Export a backup in My learning.</small></div>
+ <div class="panel practice-aside"><h3>${icon(BookOpen, 20)} Yearly workbooks</h3>
+ <p>Download 40 questions and 10 lab challenges for each year, with a separate answer key.</p>
+ ${go("workbooks", "Get the PDFs " + icon(ArrowRight, 16))}</div>
  <div class="panel practice-aside"><h3>${icon(Printer, 20)} Teaching a class?</h3>
  <p>Open the worksheet to print, save as PDF or share the same problems. Turn on the answer key to include the worked solutions.</p>
  ${go("worksheet?scope=p1&kind=mix&count=8&seed=1024", "Sample worksheet " + icon(ArrowRight, 16))}</div>
