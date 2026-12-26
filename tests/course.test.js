@@ -10,6 +10,8 @@ test("each path includes media, lessons, one lab and a project", () => {
   assert.equal(new Set(lessons.map((l) => l.slug)).size, 72);
   for (const p of paths) {
     assert.equal(p.items.length, 6);
+    for (const l of p.items)
+      assert.ok(existsSync("public/audio/" + l.slug + ".mp3"));
     assert.equal(p.milestones.length, 3);
     assert.ok(existsSync("public/art/" + p.id + ".webp"));
     assert.ok(existsSync("public/clips/" + p.id + ".mp4"));

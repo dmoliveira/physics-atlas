@@ -1220,3 +1220,14 @@ footer img {
 .columns .panel + .panel {
   margin-top: 20px;
 }
+#narration {
+  margin-bottom: 22px;
+}
+audio {
+  width: 100%;
+  margin-block: 12px;
+}
+#narration small {
+  display: block;
+  margin-top: 12px;
+}

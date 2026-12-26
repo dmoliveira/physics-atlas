@@ -46,6 +46,12 @@ try {
   await click('.card a[href="#/path/1"]');
   await click(".columns .primary");
   await $("#task").waitFor();
+  await click('[data-action="listen"]');
+  await page.waitForFunction(
+    () => document.querySelector("audio")?.currentTime > 0,
+  );
+  await click('[data-action="listen"]');
+  assert.equal(await $("audio").evaluate((a) => a.paused), true);
   await click('[data-save="lesson/units"]');
   const [pixels, scale] = (await $("#task").textContent())
     .match(/\d+/g)

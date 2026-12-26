@@ -246,7 +246,7 @@ function pathView(p) {
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
  </div>${lessonList(p)}</div></section>`;
 }
-const listen = `<button class="btn small" data-action="listen">${icon(Volume2, 17)} Listen</button>`;
+const listen = `<button class="btn small" data-action="listen" aria-controls="narration" aria-expanded="false">${icon(Volume2, 17)} Listen</button>`;
 function lessonView(l) {
   const p = paths[l.path - 1],
     ex = problem(l, 4, 3);
@@ -257,6 +257,13 @@ function lessonView(l) {
  <div class="columns"><article class="reading">
  <div class="row">${pathHeader(p)}<div class="actions">${listen}${save("lesson/" + l.slug)}</div></div>
  <h1>${l.title}</h1>
+ <section id="narration" class="panel" hidden>
+ <b>Listen to the main idea</b>
+ <audio controls preload="none" src="./audio/${l.slug}.mp3" aria-label="Narrated introduction"></audio>
+ <div class="actions"><a download href="./audio/${l.slug}.mp3" class="link">${icon(Download, 16)}Download MP3</a>
+ <button data-action="read" class="btn small">${icon(Volume2, 16)}Read full lesson aloud</button></div>
+ <small>The recording covers the paragraph below. Full reading uses your device’s voice.</small>
+ </section>
  <div id="spoken"><p class="lead">${l.idea}</p>
  <div class="equation">${l.formula}</div>
  <h2>Worked example</h2><p>${ex.question}</p>
@@ -442,6 +449,7 @@ let current, unit, mode;
 function render(stay = false) {
   dispose?.();
   dispose = null;
+  $("audio")?.pause();
   window.speechSynthesis?.cancel();
   const [route, id] = location.hash.slice(2).split("/");
   mode = route || "path";
@@ -563,7 +571,7 @@ function speak(button) {
   }
   if (api.speaking) {
     api.cancel();
-    button.innerHTML = icon(Volume2, 17) + "Listen";
+    button.innerHTML = icon(Volume2, 16) + "Read full lesson aloud";
     return;
   }
   const msg = new SpeechSynthesisUtterance(
@@ -572,7 +580,7 @@ function speak(button) {
   msg.lang = "en-US";
   msg.rate = 0.95;
   msg.onend = () => {
-    button.innerHTML = icon(Volume2, 17) + "Listen";
+    button.innerHTML = icon(Volume2, 16) + "Read full lesson aloud";
   };
   msg.onerror = (e) => {
     msg.onend();
@@ -634,7 +642,27 @@ document.addEventListener("click", (e) => {
   if (action === "menu")
     button.setAttribute("aria-expanded", $("nav").classList.toggle("open"));
   if (action === "search") openSearch();
-  if (action === "listen") speak(button);
+  if (action === "listen") {
+    const panel = $("#narration"),
+      audio = $("audio");
+    panel.hidden = !panel.hidden;
+    button.setAttribute("aria-expanded", String(!panel.hidden));
+    if (panel.hidden) {
+      audio.pause();
+      window.speechSynthesis?.cancel();
+    } else {
+      audio.onplay = () => window.speechSynthesis?.cancel();
+      audio
+        .play()
+        .catch(() =>
+          notify("Use the audio controls or download the recording."),
+        );
+    }
+  }
+  if (action === "read") {
+    $("audio").pause();
+    speak(button);
+  }
   if (action === "advance") render();
   if (action === "another") {
     exercise(current);
