@@ -1,3 +1,5 @@
+import { capstones } from "../capstones/catalog.js";
+import { designURL } from "../capstones/records.js";
 import {
   Clapperboard,
   Headphones,
@@ -13,7 +15,7 @@ import {
 import { stories } from "./stories.js";
 import { curves, series } from "./curves.js";
 import { labs } from "../labs.js";
-import { paths, studyPaths, lessons } from "../course.js";
+import { paths, lessons } from "../course.js";
 import { labURL } from "../experiments/settings.js";
 import { chart, scrubPlot, readable } from "../study/plot.js";
 import "./library.css";
@@ -26,12 +28,15 @@ export const films = stories.map((f) => {
   const { frames, fps } = timings["./times/" + f.id + ".json"];
   return {
     ...f,
-    path: paths[f.id - 1],
+    path: f.capstone
+      ? { ...capstones[f.capstone - 1], id: f.id }
+      : paths[f.id - 1],
     duration: frames.at(-1) / fps,
     scenes: f.scenes.map((s, i) => ({ ...s, start: frames[i] / fps })),
   };
 });
 const byPath = (id) => films.find((f) => f.id === id);
+export const filmPath = (id) => films.find((f) => String(f.id) === id)?.path;
 const clock = (seconds) =>
   Math.floor(seconds / 60) +
   ":" +
@@ -133,7 +138,7 @@ export function loadLibrary({ go, icon, save, state }) {
           const resume = state.videoTime[item.id] || 0;
           return `<article class="card film-card ${film ? "" : "clip"}">
        <div class="art"><img src="./${film ? "art" : "posters"}/${item.id}.webp" alt="" loading="lazy"><span class="playtime">${icon(Play, 14)}${film ? clock(item.duration) : "0:18"}</span>${save(url)}</div>
-       <div class="body"><div class="category ${path.level.toLowerCase()}">Year ${path.year}<i></i>${path.title}</div>
+       <div class="body"><div class="category ${path.level.toLowerCase()}">Year ${path.year}<i></i>${item.capstone ? "Capstone · " : ""}${path.title}</div>
        <h3>${go(url + (film ? "" : "?clip=1"), film ? item.title : item.name, "stretch")}</h3>
        ${film ? `<p>${item.question}</p>${state.watched.includes(item.id) ? `<div class="success">${icon(CircleCheck, 16)} Watched</div>` : resume ? `<div class="meter"><progress value="${resume}" max="${item.duration}" aria-label="Film progress"></progress>${clock(resume)}</div>` : ""}` : `<small>${item.spatial ? "3D" : "2D"} experiment · Open clip and lab</small>`}</div></article>`;
         })
@@ -158,7 +163,13 @@ const watchedLabel = (on, icon) =>
   icon(on ? CircleCheck : Check, 16) + (on ? "Watched · Undo" : "Mark watched");
 const jump = (s, k) =>
   `<button class="seek" data-seek="${k}"><time>${clock(s.start)}</time><span>${s.heading}</span></button>`;
-function toShot(s, { go, icon }, cls = "link") {
+function toShot(s, { go, icon }, cls = "link", cap) {
+  if (s.settings)
+    return go(
+      designURL(cap, s.settings),
+      icon(FlaskConical, 17) + "Try this design",
+      cls,
+    );
   return s.lab
     ? go(
         labURL(s.lab, [s.a, s.b]),
@@ -170,7 +181,8 @@ function toShot(s, { go, icon }, cls = "link") {
 export function filmView(p, api) {
   const { go, icon, state, back, save } = api;
   const f = byPath(p.id);
-  const next = studyPaths[p.order];
+  const next = films[films.indexOf(f) + 1];
+  const cap = f.capstone ? capstones[f.capstone - 1] : null;
   const time = Math.min(state.videoTime[f.id] || 0, Math.floor(f.duration) - 1);
   const watched = state.watched.includes(f.id);
   const lesson = lessons.find((l) => l.slug === f.lesson);
@@ -211,7 +223,8 @@ export function filmView(p, api) {
         (s, i) => `<section>${jump(s, i)}<p>${s.speech}</p>
      ${s.lab === 3 ? `<p>[Test tones at ${s.a} Hz and ${s.b} Hz]</p>` : ""}
      ${s.lab ? `<p class="film-settings">${labs[s.lab - 1].controls.map(([n, u], j) => n + " " + [s.a, s.b][j] + " " + u).join(" · ")}</p>` : ""}
-     ${toShot(s, api)}</section>`,
+     ${s.settings ? `<p class="film-settings">${cap.controls.map(([n, u], j) => n + " " + s.settings[j] + " " + u).join(" · ")}</p>` : ""}
+     ${toShot(s, api, "link", cap)}</section>`,
       )
       .join("")}
    </details>
@@ -219,7 +232,7 @@ export function filmView(p, api) {
      <h2>Keep exploring</h2>
      ${go("lesson/" + lesson.slug, icon(BookOpen) + lesson.title, "entry")}
      ${[...new Set(f.scenes.map((s) => s.lab).filter(Boolean))].map((id) => go("lab/" + id, icon(FlaskConical) + labs[id - 1].name, "entry")).join("")}
-     ${go("path/" + p.id, "Open path" + icon(ArrowRight, 17))}
+     ${cap ? go("capstone/" + cap.id, "Open capstone" + icon(ArrowRight, 17), "btn primary") : go("path/" + p.id, "Open path" + icon(ArrowRight, 17))}
      ${next ? `<h2>Next film</h2>${featureLink(next.id, api)}` : go("videos", "Browse films")}
    </div>
   </div>
@@ -278,11 +291,12 @@ export function mountFilm(p, api) {
       else b.removeAttribute("aria-current");
     });
     const scene = f.scenes[i];
-    follow.innerHTML = scene.lab
-      ? toShot(scene, api, "btn small")
-      : scene.steps
-        ? '<button class="link" id="jump-calc">Explore the calculation ↓</button>'
-        : "<small>Choose a chapter to start there.</small>";
+    follow.innerHTML =
+      scene.lab || scene.settings
+        ? toShot(scene, api, "btn small", capstones[f.capstone - 1])
+        : scene.steps
+          ? '<button class="link" id="jump-calc">Explore the calculation ↓</button>'
+          : "<small>Choose a chapter to start there.</small>";
     if (scene.steps)
       $("#jump-calc").onclick = () => {
         player.pause();

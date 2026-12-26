@@ -1,3 +1,13 @@
+import { capstones } from "./capstones/catalog.js";
+import { designProgress } from "./capstones/records.js";
+import {
+  designRecords,
+  designList,
+  designBanner,
+  designPage,
+  designTitle,
+} from "./capstones/projects.js";
+import { mountDesign } from "./capstones/mount.js";
 import { handbook, handbookRecords, setupHandbook } from "./study/handbook.js";
 import { workbooks } from "./study/workbooks.js";
 import {
@@ -9,6 +19,7 @@ import {
 import { mountExamples, jumpLinks, listenText } from "./study/examples.js";
 import {
   filmRecords,
+  filmPath,
   library,
   loadLibrary,
   filmView,
@@ -146,7 +157,7 @@ const records = studyPaths
       i: FolderCode,
     },
   ])
-  .concat(filmRecords, handbookRecords, [
+  .concat(filmRecords, handbookRecords, designRecords, [
     {
       url: "workbooks",
       title: "Workbooks",
@@ -283,7 +294,7 @@ function catalogue(mode) {
     mode === "path"
       ? ""
       : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
-  return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}
+  return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}${mode === "project" ? designBanner(mediaAPI()) : ""}
  <div class="row catalogue">${mode === "path" ? `<h2>${title}</h2>` : "<h2>All topics</h2>"}
  <div class="actions filters">
  ${mode === "lab" ? `<select aria-label="Lab dimensions" id="dimension">${["all", "2D", "3D"].map((d) => `<option value="${d}" ${dimension === d ? "selected" : ""}>${d === "all" ? "2D & 3D" : d}</option>`).join("")}</select>` : ""}
@@ -307,7 +318,7 @@ const rowFor = (url, done) =>
     done,
   );
 function mediaAPI() {
-  return { go, icon, back, save, notify, persist, state };
+  return { go, icon, back, save, notify, persist, state, ext };
 }
 function lessonList(p, current) {
   return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), p.items.length)}${completed(p)}/${p.items.length}</div>
@@ -453,7 +464,15 @@ function learning() {
  <div class="metrics">${[
    [state.done.length, lessons.length, "Lessons completed"],
    [state.practice.length, lessons.length, "Lessons with a correct answer"],
-   [state.projects.length, paths.length, "Projects completed"],
+   [state.concepts.length, lessons.length, "Concept checks passed"],
+   [state.challenges.length, labs.length, "Lab challenges solved"],
+   [state.projects.length, paths.length, "Path projects completed"],
+   [
+     capstones.filter((c) => designProgress(c, state.designs[c.id]).done)
+       .length,
+     capstones.length,
+     "Capstone projects completed",
+   ],
  ]
    .map(
      ([n, t, label]) =>
@@ -463,7 +482,7 @@ function learning() {
  <div class="columns"><div><h2>${state.last ? "Continue learning" : "Start learning"}</h2>
  ${rowFor("lesson/" + next.slug)}
  <h2>Your four-year study plan</h2>
- <p>Work at your own pace. Each year has five paths. Each path includes eight lessons, two labs and a programming project.</p>
+ <p>Work at your own pace. Each year has five paths. Each path includes eight lessons, two labs and a programming project. Each year ends with a design challenge.</p>
  ${[1, 2, 3, 4]
    .map(
      (
@@ -478,7 +497,8 @@ function learning() {
        "entry",
      ),
    )
-   .join("")}`,
+   .join("")}
+   ${go("capstone/" + y, `<img src="./art/${20 + y}.webp" alt=""><span><strong>Capstone · ${capstones[y - 1].title}</strong><small>${designTitle(capstones[y - 1], state)}</small></span>${icon(ChevronRight)}`, "entry")}`,
    )
    .join("")}
  </div><div>
@@ -489,7 +509,7 @@ function learning() {
  <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
- <h2>Video progress</h2><p>${state.watched.length} of ${paths.length} films watched</p>
+ <h2>Video progress</h2><p>${state.watched.length} of ${filmRecords.length} films watched</p>
  ${filmRecords
    .filter((record) => state.videoTime[record.url.split("/")[1]])
    .map((record) => listRow({ ...record, type: "Resume film" }))
@@ -537,15 +557,25 @@ function render(stay = false) {
   stopSpeech();
   const [locationPath, params] = location.hash.slice(2).split("?");
   const [route, id] = locationPath.split("/");
+  const cap =
+    route === "capstone" ? capstones.find((c) => String(c.id) === id) : null;
   const lab = route === "lab" ? labs.find((l) => String(l.id) === id) : null;
   mode = route || "path";
-  unit = lab ? paths[lab.path - 1] : paths.find((p) => String(p.id) === id);
+  unit =
+    route === "film"
+      ? filmPath(id)
+      : lab
+        ? paths[lab.path - 1]
+        : paths.find((p) => String(p.id) === id);
   current = lessons.find((l) => l.slug === id);
   let view,
     active = route;
   if (!route || route === "labs" || route === "projects") {
     mode = route === "labs" ? "lab" : route === "projects" ? "project" : "path";
     view = catalogue(mode);
+  } else if (route === "capstones" || cap) {
+    view = cap ? designPage(cap, mediaAPI()) : designList(mediaAPI());
+    active = "projects";
   } else if (route === "videos") {
     view = library(mediaAPI(), params);
   } else if (unit && route === "film") {
@@ -593,6 +623,7 @@ function render(stay = false) {
       "</section>";
   header(active);
   main.innerHTML = view;
+  if (cap) dispose = mountDesign($("#design"), cap, params, mediaAPI());
   if ($("#reference")) setupHandbook($("#reference"), mediaAPI(), params);
   if ($("#make-set")) setupLobby($("#make-set"));
   if ($("#round"))
