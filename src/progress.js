@@ -7,6 +7,7 @@ const saveKeys = [
   ...lessonKeys.map((k) => "lesson/" + k),
   ...projectKeys,
   ...paths.map((p) => "path/" + p.id),
+  ...paths.map((p) => "film/" + p.id),
   ...labs.map((l) => "lab/" + l.id),
 ];
 export const key = "physics-atlas.v1";
@@ -26,8 +27,25 @@ export function clean(raw) {
       .filter((k) => typeof raw.notes?.[k] === "string")
       .map((k) => [k, raw.notes[k].slice(0, 6000)]),
   );
+  const watched = select(
+    Array.isArray(raw.watched) ? raw.watched : [],
+    paths.map((p) => p.id),
+  );
+  const videoTime = Object.fromEntries(
+    paths.flatMap((p) => {
+      const t = raw.videoTime?.[p.id];
+      return Number.isInteger(t) &&
+        t > 0 &&
+        t < 86400 &&
+        !watched.includes(p.id)
+        ? [[p.id, t]]
+        : [];
+    }),
+  );
   return {
     version: 1,
+    watched,
+    videoTime,
     saved: select(raw.saved, saveKeys),
     done: select(raw.done, lessonKeys),
     projects: select(raw.projects, projectKeys),

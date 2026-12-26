@@ -1,3 +1,4 @@
+import { filmTour } from "./films.js";
 import { notebook } from "./notebook.js";
 // Test the built site, or pass ATLAS_URL for a public deployment smoke test.
 import { chromium } from "playwright";
@@ -169,9 +170,10 @@ try {
   await visit("bookmarks", "Bookmarks");
   assert.equal(await $(".bookmark [href='#/lab/31']").count(), 1);
   await notebook(page, visit);
+  await filmTour(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 7} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `All ${lessons.length + paths.length * 2 + labs.length + 8 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();

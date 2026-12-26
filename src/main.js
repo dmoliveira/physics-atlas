@@ -1,3 +1,11 @@
+import {
+  filmRecords,
+  library,
+  loadLibrary,
+  filmView,
+  mountFilm,
+  featureLink,
+} from "./film/library.js";
 import { readingLinks } from "./content/reading.js";
 import { tutorial } from "./tutorial.js";
 import "./style.css";
@@ -93,36 +101,38 @@ function toggle(key, value) {
   else list.push(value);
   persist();
 }
-const records = studyPaths.flatMap((p) => [
-  {
-    url: "path/" + p.id,
-    title: p.title,
-    type: "Learning path",
-    words: p.description,
-    i: Map,
-  },
-  ...p.items.map((l) => ({
-    url: "lesson/" + l.slug,
-    title: l.title,
-    type: p.title,
-    words: [l.idea, l.apply, l.formula, l.unit].join(" "),
-    i: BookOpen,
-  })),
-  ...labsFor(p.id).map((l) => ({
-    url: "lab/" + l.id,
-    title: l.name,
-    type: (l.spatial ? "3D" : "2D") + " interactive lab",
-    words: p.title + " " + l.description + " " + l.formula,
-    i: FlaskConical,
-  })),
-  {
-    url: "project/" + p.id,
-    title: p.project,
-    type: "Project",
-    words: p.milestones.join(" "),
-    i: FolderCode,
-  },
-]);
+const records = studyPaths
+  .flatMap((p) => [
+    {
+      url: "path/" + p.id,
+      title: p.title,
+      type: "Learning path",
+      words: p.description,
+      i: Map,
+    },
+    ...p.items.map((l) => ({
+      url: "lesson/" + l.slug,
+      title: l.title,
+      type: p.title,
+      words: [l.idea, l.apply, l.formula, l.unit].join(" "),
+      i: BookOpen,
+    })),
+    ...labsFor(p.id).map((l) => ({
+      url: "lab/" + l.id,
+      title: l.name,
+      type: (l.spatial ? "3D" : "2D") + " interactive lab",
+      words: p.title + " " + l.description + " " + l.formula,
+      i: FlaskConical,
+    })),
+    {
+      url: "project/" + p.id,
+      title: p.project,
+      type: "Project",
+      words: p.milestones.join(" "),
+      i: FolderCode,
+    },
+  ])
+  .concat(filmRecords);
 const back = (url = "", text = "Explore") =>
   go(url, icon(ArrowLeft, 16) + text, "back");
 function save(url) {
@@ -147,6 +157,7 @@ function header(active) {
   const navs = [
     ["", "Explore"],
     ["labs", "Labs"],
+    ["videos", "Videos"],
     ["projects", "Projects"],
     ["learning", "My learning"],
   ];
@@ -250,10 +261,13 @@ const rowFor = (url, done) =>
     records.find((r) => r.url === url),
     done,
   );
+function mediaAPI() {
+  return { go, icon, back, save, notify, persist, state };
+}
 function lessonList(p, current) {
   return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), p.items.length)}${completed(p)}/${p.items.length}</div>
  ${p.items.map((l) => go("lesson/" + l.slug, `<span>${state.done.includes(l.slug) ? icon(CircleCheck, 18) : pad(l.number)}</span>${l.title}`, "chapter " + (current === l.slug ? "here" : ""))).join("")}
- ${labsFor(p.id)
+ ${rowFor("film/" + p.id, state.watched.includes(p.id))}${labsFor(p.id)
    .map((l) => rowFor("lab/" + l.id, state.challenges.includes(l.id)))
    .join(
      "",
@@ -266,6 +280,7 @@ function pathView(p) {
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
+ ${featureLink(p.id, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
  <h2>Further reading</h2>${readingLinks(ext, p.id)}
@@ -347,10 +362,10 @@ function labView(l) {
   return `<section class="wrap section">${back("labs", "Interactive labs")}<div class="columns">
  <article class="reading lab"><div class="row">${pathHeader(p)}${save("lab/" + l.id)}</div><h1>${l.name}</h1>
  <div id="player"></div>${labTools(l, icon, state)}<h2>How it works</h2><p>${l.description}</p><div class="equation">${l.formula}</div>
- <h2>Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
+ <h2 id="clip">Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
  <video controls playsinline preload="none" poster="./posters/${l.id}.webp" aria-label="${l.name} demonstration" src="./clips/${l.id}.mp4"></video>
  <details><summary>Video transcript</summary>${l.shots.map(([a, b, line], j) => `<p><b>0:${pad(j * 6)}</b> · ${l.controls.map(([name, unit], k) => name + " " + [a, b][k] + unit).join(", ")}<br>${line}</p>`).join("")}</details>
- ${ext(forum + "/new?category=q-a", "Ask about this experiment")}</article>${lessonList(p)}</div></section>`;
+ ${ext(forum + "/new?category=q-a", "Ask about this experiment")}${featureLink(l.path, mediaAPI())}</article>${lessonList(p)}</div></section>`;
 }
 
 function savedView() {
@@ -365,7 +380,7 @@ function savedView() {
              `<div class="row bookmark">${rowFor(url)}${save(url)}</div>`,
          )
          .join("")
-     : `<div class="panel empty">${icon(Bookmark, 32)}<h2>Save a place to come back to</h2><p>Use the bookmark icon on a lesson, path, lab or project.</p>${go("", "Browse paths" + icon(ArrowRight), "btn primary")}</div>`
+     : `<div class="panel empty">${icon(Bookmark, 32)}<h2>Save a place to come back to</h2><p>Use the bookmark icon on a lesson, path, film, lab or project.</p>${go("", "Browse paths" + icon(ArrowRight), "btn primary")}</div>`
  }</section>`;
 }
 function review() {
@@ -426,6 +441,12 @@ function learning() {
  <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
+ <h2>Video progress</h2><p>${state.watched.length} of ${paths.length} films watched</p>
+ ${filmRecords
+   .filter((record) => state.videoTime[record.url.split("/")[1]])
+   .map((record) => listRow({ ...record, type: "Resume film" }))
+   .join("")}
+ ${go("videos", "Open videos and audio" + icon(ArrowRight, 16))}
  <h2>Lab notebooks</h2><p>${state.challenges.length} of ${labs.length} challenges completed</p>
  ${
    labs
@@ -464,6 +485,7 @@ function render(stay = false) {
   dispose?.();
   dispose = null;
   $("audio")?.pause();
+  $("video")?.pause();
   window.speechSynthesis?.cancel();
   const [locationPath, params] = location.hash.slice(2).split("?");
   const [route, id] = locationPath.split("/");
@@ -476,6 +498,11 @@ function render(stay = false) {
   if (!route || route === "labs" || route === "projects") {
     mode = route === "labs" ? "lab" : route === "projects" ? "project" : "path";
     view = catalogue(mode);
+  } else if (route === "videos") {
+    view = library(mediaAPI(), params);
+  } else if (unit && route === "film") {
+    view = filmView(unit, mediaAPI());
+    active = "videos";
   } else if (current && route === "lesson") {
     state.last = current.slug;
     persist();
@@ -504,6 +531,8 @@ function render(stay = false) {
       "</section>";
   header(active);
   main.innerHTML = view;
+  if ($("#shelf")) loadLibrary(mediaAPI());
+  if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
   if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
   if (temporary)
     main.insertAdjacentHTML(
@@ -552,6 +581,14 @@ function render(stay = false) {
   if (!stay) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
+    const requested = new URLSearchParams(params);
+    if ($("#clip") && requested.get("clip") === "1")
+      $("#clip").scrollIntoView();
+    if ($("#narration") && requested.get("listen") === "1") {
+      $("#narration").hidden = false;
+      $('[data-action="listen"]').setAttribute("aria-expanded", "true");
+      $("audio").focus({ preventScroll: true });
+    }
   }
 }
 function search() {
