@@ -65,6 +65,14 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 |  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
 |  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
 
+## 📐 Explore a worked diagram
+
+| [![Projectile arc](docs/examples/projectiles.svg)](https://dmoliveira.github.io/physics-atlas/#/lesson/projectiles?example=77) | [![Robot links](docs/examples/arm.svg)](https://dmoliveira.github.io/physics-atlas/#/lesson/arm?example=64) | [![Two optical sources](docs/examples/rayleigh.svg)](https://dmoliveira.github.io/physics-atlas/#/lesson/rayleigh?example=64) |
+| --- | --- | --- |
+| Launch with equal horizontal and vertical speeds. | Trace the horizontal reach of two robot links. | Resolve two stars at the Rayleigh limit. |
+
+Every lesson has its own interactive illustration. Change the inputs and switch between **Diagram**, **Graph** and **Table**. Enlarge the view, download the drawing as an SVG, or copy a link to that exact calculation. Only the settings travel with the link.
+
 ## 💡 Four questions to investigate
 
 - [What does a camera measure?](https://dmoliveira.github.io/physics-atlas/#/lesson/units) Calibrate a conveyor image, then estimate a box’s speed.

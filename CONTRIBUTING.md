@@ -11,6 +11,7 @@ npm ci
 npm test
 npm run build
 npx playwright install chromium
+npm run test:figures
 npm run test:browser
 ```
 
@@ -23,12 +24,19 @@ The browser test opens its own preview server and uses an isolated browser profi
 | Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Change the recommended order in the sequence list. Bookmarks and backups depend on them. |
 | Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
 | Lesson guides | [study/guides](src/study/guides), [model](src/study/model.js), [checks](tests/guides.test.js) | Match each path ID and lesson slug. Label variables in question order. Give a derivation, a second application with three steps, three distinct choices and feedback. Check the zero case and both ends of the graph. |
+| Lesson diagrams | [figures](src/figures), [layout check](tests/figures.js) | Return SVG shapes and an explanatory caption for every setting. The arguments are the two labelled inputs, in question order, and the computed answer. A single input leaves the second slot undefined. Use the course coordinate system of 600 × 280. |
 | Experiments | [labs.js](src/labs.js), [experiments](src/experiments), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
 | Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
 | Study records | [progress.js](src/progress.js) | Preserve old exports, validate imports and use plain text for learner notes. Avoid collecting personal information. |
 | Navigation and visuals | [main.js](src/main.js), [style.css](src/style.css) | Test relative links under a Pages subdirectory, keyboard focus, reduced motion and long headings. |
 
 For deeper reading, consult the [course references](https://dmoliveira.github.io/physics-atlas/#/resources). Write original explanations, figures and questions. Use names, diagrams and units consistently between text and simulation.
+
+## Check diagrams
+
+Run `npm run test:figures -- 19` to check only the imaging path or omit the ID for all 10,240 settings. Chromium measures the labels in the course font. Inspect the geometry and physics by eye as well. If you change a diagram on the front page of the repository, run `node scripts/figures.js` to refresh the three README examples.
+
+The circular-pupil diagrams use the [Fraunhofer intensity profile](https://www.sjsu.edu/faculty/beyersdorf/Archive/Phys158F06/12-5%20Fraunhofer%20Diffraction.pdf#page=15) with the first-order Bessel function evaluated by quadrature using [NIST DLMF 10.9.2](https://dlmf.nist.gov/10.9.E2). The Airy disk image compresses brightness to reveal the faint rings. Its caption describes the scale.
 
 ## Rebuild media only when needed
 
