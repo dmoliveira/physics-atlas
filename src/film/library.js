@@ -1,3 +1,5 @@
+import { questionPanel, mountQuestions } from "./questions.js";
+import { filmQuestions } from "./prompts.js";
 import { capstones } from "../capstones/catalog.js";
 import { designURL } from "../capstones/records.js";
 import {
@@ -136,11 +138,16 @@ export function loadLibrary({ go, icon, save, state }) {
           const path = film ? item.path : paths[item.path - 1];
           const url = (film ? "film/" : "lab/") + item.id;
           const resume = state.videoTime[item.id] || 0;
+          const solved = film
+            ? filmQuestions(item.id).filter((q) =>
+                state.filmChecks.includes(q.key),
+              ).length
+            : 0;
           return `<article class="card film-card ${film ? "" : "clip"}">
        <div class="art"><img src="./${film ? "art" : "posters"}/${item.id}.webp" alt="" loading="lazy"><span class="playtime">${icon(Play, 14)}${film ? clock(item.duration) : "0:18"}</span>${save(url)}</div>
        <div class="body"><div class="category ${path.level.toLowerCase()}">Year ${path.year}<i></i>${item.capstone ? "Capstone · " : ""}${path.title}</div>
        <h2>${go(url + (film ? "" : "?clip=1"), film ? item.title : item.name, "stretch")}</h2>
-       ${film ? `<p>${item.question}</p>${state.watched.includes(item.id) ? `<div class="success">${icon(CircleCheck, 16)} Watched</div>` : resume ? `<div class="meter"><progress value="${resume}" max="${item.duration}" aria-label="Film progress"></progress>${clock(resume)}</div>` : ""}` : `<small>${item.spatial ? "3D" : "2D"} experiment · Open clip and lab</small>`}</div></article>`;
+       ${film ? `<p>${item.question}</p>${solved ? `<small>${solved} / 2 questions solved</small>` : ""}${state.watched.includes(item.id) ? `<div class="success">${icon(CircleCheck, 16)} Watched</div>` : resume ? `<div class="meter"><progress value="${resume}" max="${item.duration}" aria-label="Film progress"></progress>${clock(resume)}</div>` : ""}` : `<small>${item.spatial ? "3D" : "2D"} experiment · Open clip and lab</small>`}</div></article>`;
         })
         .join("") || "<p>No matches. Try another topic or year.</p>";
   }
@@ -202,6 +209,7 @@ export function filmView(p, api) {
      <button class="link" data-jump="film-text">${icon(BookOpen, 16)}Transcript</button>
      <a download class="link" href="${base}.mp4">${icon(Download, 16)}MP4</a><a download class="link" href="${base}.vtt">Captions</a>
     </div>
+    ${questionPanel(f, api, clock)}
    </div>
    <aside class="panel chapters"><h2>Chapters</h2>${f.scenes.map(jump).join("")}
     <div id="follow-along"></div>
@@ -350,6 +358,13 @@ export function mountFilm(p, api) {
       player.scrollIntoView({ block: "start" });
   }
   if (resume) resume.onclick = () => jumpTo(savedTime);
+  const disposeQuestions = mountQuestions(
+    $("#film-questions"),
+    f,
+    player,
+    api,
+    jumpTo,
+  );
   document
     .querySelectorAll("[data-seek]")
     .forEach(
@@ -389,6 +404,7 @@ export function mountFilm(p, api) {
   };
   refresh();
   return () => {
+    disposeQuestions();
     remember();
     player.ontimeupdate = null;
     clearWait();

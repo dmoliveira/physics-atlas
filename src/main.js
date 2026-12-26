@@ -1,3 +1,4 @@
+import { validCheckpoints } from "./film/prompts.js";
 import { workshops, comparisons } from "./workshops/catalog.js";
 import { solved } from "./workshops/model.js";
 import {
@@ -560,7 +561,7 @@ function learning() {
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
  <div class="panel"><h3>Study offline</h3><p>Save the course to use without an internet connection. Choose media and workbooks separately.</p>${go("offline", icon(Download, 16) + "Offline downloads", "btn small")}</div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
- <h2>Video progress</h2><p>${state.watched.length} of ${filmRecords.length} films watched</p>
+ <h2>Video progress</h2><p>${state.watched.length} of ${filmRecords.length} films watched · ${state.filmChecks.length} of ${validCheckpoints.length} questions solved</p>
  ${filmRecords
    .filter((record) => state.videoTime[record.url.split("/")[1]])
    .map((record) => listRow({ ...record, type: "Resume film" }))

@@ -1,0 +1,145 @@
+.feature #film-questions {
+  background: linear-gradient(105deg, #122636, #101b2b);
+  margin: 18px 0 0;
+  padding: 18px 20px;
+}
+#film-questions [hidden] {
+  display: none;
+}
+#film-questions .row {
+  flex-wrap: wrap;
+}
+#film-questions h2,
+#film-questions h3 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+}
+#film-questions h2 svg,
+.solved-film svg {
+  color: var(--mint);
+}
+#film-questions .question-buttons {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+}
+.question-buttons .btn {
+  padding: 9px 12px;
+  font-size: 14px;
+  gap: 8px;
+}
+.question-buttons .btn[aria-expanded="true"] {
+  border-color: var(--mint);
+  background: #173b42;
+}
+.question-buttons .btn span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.question-buttons .btn small {
+  font-size: 13px;
+  font-weight: 500;
+}
+.question-buttons label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 15px;
+}
+#pause-checks {
+  flex: 0 0 18px;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+#film-problem {
+  border-top: 1px solid var(--stroke);
+  padding-top: 16px;
+  margin-top: 14px;
+}
+#film-problem p {
+  font-size: 16px;
+  margin: 8px 0 14px;
+}
+#film-problem .picks {
+  display: grid;
+  gap: 8px;
+}
+#film-problem .picks button {
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 570;
+  line-height: 1.45;
+  white-space: normal;
+  padding: 11px 14px;
+  background: #0b182a;
+}
+#film-problem .picks [data-result="right"] {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+#film-problem .picks [data-result="retry"] {
+  border-color: #ffb68c;
+  color: #ffc7aa;
+}
+#film-problem .picks button:hover {
+  border-color: var(--soft);
+}
+#film-problem .picks span {
+  font-size: 13px;
+  color: var(--soft);
+  margin-right: 5px;
+}
+#film-problem .actions {
+  margin-top: 16px;
+  justify-content: space-between;
+  width: 100%;
+}
+#film-problem .actions button {
+  font-size: 14px;
+}
+#film-response p {
+  margin: 14px 0 0;
+}
+#film-count {
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .feature #film-questions {
+    padding: 15px;
+  }
+  #film-questions .question-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .question-buttons .btn {
+    padding: 9px 5px;
+    font-size: 14px;
+    gap: 3px 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .question-buttons label {
+    grid-column: 1/-1;
+    padding-left: 0;
+  }
+  #film-questions h2 {
+    font-size: 17px;
+  }
+  #film-problem .picks button {
+    padding: 11px;
+    font-size: 14px;
+  }
+}
