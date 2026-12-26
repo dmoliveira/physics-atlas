@@ -1327,3 +1327,99 @@ select:hover {
     flex-basis: 100%;
   }
 }
+
+/* Course and study navigation */
+.path-practice {
+  display: flex;
+  gap: 12px 24px;
+  margin-top: 20px;
+}
+.study-menu {
+  display: inline-flex;
+  margin: 0;
+  position: relative;
+  height: 100%;
+  align-items: center;
+}
+.study-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #c3cede;
+  font-size: 15px;
+  font-weight: 550;
+  list-style: none;
+  user-select: none;
+  height: 100%;
+}
+.study-menu summary::-webkit-details-marker {
+  display: none;
+}
+.study-menu[open] summary svg {
+  transform: rotate(180deg);
+}
+.study-menu .study-active,
+.study-menu[open] summary,
+.study-menu summary:hover {
+  color: var(--mint);
+}
+.study-menu > div {
+  position: absolute;
+  top: calc(100% - 5px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  width: 244px;
+  padding: 9px;
+  border-radius: 14px;
+  background: #101c2c;
+  border: 1px solid #34475e;
+  box-shadow: 0 16px 45px #03091699;
+  z-index: 4;
+}
+.study-menu > div a {
+  display: flex;
+  min-height: 44px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  gap: 12px;
+  line-height: 1.25;
+}
+.study-menu > div a:hover {
+  background: #173345;
+}
+.study-menu > div a svg {
+  color: var(--mint);
+}
+@media (min-width: 961px) and (max-width: 1310px) {
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 960px) {
+  nav.open {
+    max-height: calc(100dvh - 67px);
+    overflow: auto;
+  }
+  .study-menu {
+    display: block;
+    height: auto;
+  }
+  .study-menu summary {
+    height: auto;
+    width: 100%;
+    padding: 14px 0;
+    justify-content: space-between;
+  }
+  .study-menu > div {
+    position: static;
+    transform: none;
+    box-shadow: none;
+    width: 100%;
+    background: var(--bg);
+    padding: 0 14px;
+  }
+  nav.open .study-menu a {
+    padding: 10px 0;
+  }
+}

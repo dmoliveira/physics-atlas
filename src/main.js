@@ -1,3 +1,9 @@
+import {
+  practiceLobby,
+  setupLobby,
+  roundPage,
+  loadRound,
+} from "./study/practice.js";
 import { mountExamples, jumpLinks, listenText } from "./study/examples.js";
 import {
   filmRecords,
@@ -20,6 +26,10 @@ import {
   ArrowLeft,
   ArrowUpRight,
   ChevronRight,
+  ChevronDown,
+  Target,
+  TimerReset,
+  Library,
   FlaskConical,
   BookOpen,
   Box,
@@ -133,7 +143,29 @@ const records = studyPaths
       i: FolderCode,
     },
   ])
-  .concat(filmRecords);
+  .concat(filmRecords, [
+    {
+      url: "practice",
+      title: "Practice sets",
+      type: "Study tools",
+      words: "quiz exercises worksheet print questions",
+      i: Target,
+    },
+    {
+      url: "review",
+      title: "Spaced practice",
+      type: "Study tools",
+      words: "review due",
+      i: TimerReset,
+    },
+    {
+      url: "resources",
+      title: "Reading list",
+      type: "Study tools",
+      words: "Textbooks references",
+      i: Library,
+    },
+  ]);
 const back = (url = "", text = "Explore") =>
   go(url, icon(ArrowLeft, 16) + text, "back");
 function save(url) {
@@ -160,16 +192,18 @@ function header(active) {
     ["labs", "Labs"],
     ["videos", "Videos"],
     ["projects", "Projects"],
-    ["learning", "My learning"],
   ];
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
+ <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
+ <div>${go("practice", icon(Target, 17) + "Practice sets") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
+ <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
  ${ext(forum, "Community", "external")}</nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
  <button class="icon mobile" aria-label="Menu" data-action="menu" aria-expanded="false">${icon(Menu, 24)}</button></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap row">${logo}<div class="actions">${go("resources", "Reading list") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
+  `<div class="wrap row">${logo}<div class="actions">${go("practice", "Practice") + go("resources", "Reading list") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
 function hero() {
   const started = state.last || state.done.length;
   return `<section class="hero"><div class="wrap">
@@ -272,7 +306,8 @@ function lessonList(p, current) {
    .map((l) => rowFor("lab/" + l.id, state.challenges.includes(l.id)))
    .join(
      "",
-   )}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}</div>`;
+   )}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}
+ ${go("practice?scope=p" + p.id, icon(Target, 22) + "<span><strong>Practise this path</strong><small>Quiz or printable worksheet</small></span>" + icon(ChevronRight), "entry")}</div>`;
 }
 function pathView(p) {
   const next = p.items.find((l) => !state.done.includes(l.slug)) || p.items[0];
@@ -281,6 +316,7 @@ function pathView(p) {
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
+ <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}</div>
  ${featureLink(p.id, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
@@ -436,6 +472,7 @@ function learning() {
    )
    .join("")}
  </div><div>
+ <div class="panel"><h3>Practice sets</h3><p>${Object.values(state.scores).reduce((n, row) => n + row.count, 0)} completed · ${state.sets.filter((row) => row.answers.includes(null)).length} in progress</p>${go("practice", "Choose a set" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Spaced practice</h3>
  <p>Revisit lessons with fresh numbers and longer intervals as you improve.</p>
  ${go("review", "Review queue (" + queue(state).due.length + " due)" + icon(ArrowRight, 16), "btn small")}</div>
@@ -520,18 +557,29 @@ function render(stay = false) {
   } else if (route === "learning") view = learning();
   else if (route === "review") {
     view = review();
-    active = "learning";
+    active = "study";
   } else if (route === "bookmarks") {
     view = savedView();
     active = "learning";
-  } else if (route === "resources") view = resources();
-  else
+  } else if (route === "practice") {
+    view = practiceLobby(mediaAPI(), params);
+    active = "study";
+  } else if (route === "set" || route === "worksheet") {
+    view = roundPage(mediaAPI(), params, route === "worksheet");
+    active = "study";
+  } else if (route === "resources") {
+    view = resources();
+    active = "study";
+  } else
     view =
       '<section class="wrap section"><h1>Page not found</h1>' +
       back() +
       "</section>";
   header(active);
   main.innerHTML = view;
+  if ($("#make-set")) setupLobby($("#make-set"));
+  if ($("#round"))
+    loadRound($("#round"), mediaAPI(), params, route === "worksheet");
   if ($("#shelf")) loadLibrary(mediaAPI());
   if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
   if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
@@ -670,12 +718,19 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     openSearch();
   }
+  if (e.key === "Escape" && $(".study-menu[open]")) {
+    $(".study-menu").open = false;
+    $(".study-menu summary").focus();
+    return;
+  }
   if (e.key === "Escape") {
     $("nav").classList.remove("open");
     $(".mobile").setAttribute("aria-expanded", "false");
   }
 });
 document.addEventListener("click", (e) => {
+  if (!e.target.closest(".study-menu summary") && $(".study-menu[open]"))
+    $(".study-menu").open = false;
   const a = e.target.closest("a");
   if (a) {
     dialog.close();
