@@ -1,0 +1,23 @@
+{
+ "id":"./",
+ "name":"Physics Atlas",
+ "short_name":"Physics Atlas",
+ "description":"Explore physics through worked examples, simulations and engineering design.",
+ "lang":"en",
+ "scope":"./",
+ "start_url":"./",
+ "display":"standalone",
+ "background_color":"#080f1c",
+ "theme_color":"#081320",
+ "icons":[
+ {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+ {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+ {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "shortcuts":[
+ {"name":"My learning","url":"./#/learning"},
+ {"name":"Labs","url":"./#/labs"},
+ {"name":"Practice","url":"./#/practice"},
+ {"name":"Offline downloads","url":"./#/offline"}
+ ]
+}
