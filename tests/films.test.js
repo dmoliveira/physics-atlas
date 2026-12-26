@@ -1,3 +1,4 @@
+import { filmQuestions, validCheckpoints } from "../src/film/prompts.js";
 import { capstones } from "../src/capstones/catalog.js";
 import {
   designURL,
@@ -101,4 +102,41 @@ test("watch state only imports known film IDs and valid playheads", () => {
   assert.deepEqual(checked.watched, [3, 6]);
   assert.deepEqual(checked.saved, ["film/3"]);
   assert.deepEqual(checked.videoTime, { 4: 15 });
+});
+test("all film questions have distinct options, an explanation and a live experiment chapter", () => {
+  const ids = [];
+  for (const f of stories) {
+    const items = filmQuestions(f.id);
+    assert.equal(items.length, 2);
+    for (const q of items) {
+      assert.equal(new Set(q.options).size, 3);
+      assert.equal(q.options[q.correct], q.answer);
+      assert.ok(q.prompt.endsWith("?"), q.prompt);
+      assert.ok(q.why.length > 40, q.why);
+      const shot = f.scenes[q.chapter];
+      assert.ok(shot.lab || shot.settings, f.title);
+      ids.push(q.key);
+    }
+  }
+  assert.equal(new Set(ids).size, 48);
+  assert.deepEqual(ids.sort(), validCheckpoints.slice().sort());
+});
+test("legacy backups default to uninterrupted playback and ignore foreign checkpoint keys", () => {
+  const legacy = {
+    version: 1,
+    saved: [],
+    done: [],
+    practice: [],
+    projects: [],
+  };
+  assert.equal(clean(legacy).pauseChecks, false);
+  assert.deepEqual(clean(legacy).filmChecks, []);
+  const state = clean({
+    ...legacy,
+    pauseChecks: true,
+    filmChecks: ["1-2", "1-2", "3-5", "24-1", 24, "25-2"],
+  });
+  assert.deepEqual(state.filmChecks, ["1-2", "3-5"]);
+  assert.equal(clean(state).pauseChecks, true);
+  assert.equal(clean({ ...state, pauseChecks: "true" }).pauseChecks, false);
 });

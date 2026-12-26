@@ -1,3 +1,4 @@
+import { validCheckpoints } from "./film/prompts.js";
 import { workshops } from "./workshops/catalog.js";
 import { capstones } from "./capstones/catalog.js";
 import { cleanDesigns } from "./capstones/records.js";
@@ -49,6 +50,11 @@ export function clean(raw) {
   );
   return {
     version: 1,
+    filmChecks: select(
+      Array.isArray(raw.filmChecks) ? raw.filmChecks : [],
+      validCheckpoints,
+    ),
+    pauseChecks: raw.pauseChecks === true,
     ...cleanSets(raw),
     designs: cleanDesigns(raw.designs),
     predictions: select(
