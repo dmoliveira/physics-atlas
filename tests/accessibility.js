@@ -55,9 +55,23 @@ try {
       reducedMotion: "reduce",
     });
     await p.addInitScript({ content: axe.source });
+    // Exercise the Control shortcut as well as the Mac label, even on
+    // machines where a single platform is available.
+    if (width > 1000)
+      await p.addInitScript(() =>
+        Object.defineProperty(navigator, "platform", { value: "Linux x86_64" }),
+      );
     for (const route of pages) {
       await p.goto(base + route, { waitUntil: "domcontentloaded" });
       await p.locator("main h1").waitFor();
+      if (!route) {
+        await p
+          .getByRole("button", {
+            name: width > 1000 ? "Search Ctrl K" : "Search",
+            exact: true,
+          })
+          .waitFor();
+      }
       assert.notEqual(
         await p.locator("main h1").textContent(),
         "Page not found",

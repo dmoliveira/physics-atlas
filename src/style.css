@@ -910,7 +910,16 @@ footer img {
     padding: 0;
     justify-content: center;
   }
-  .search span,
+  .search span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
   kbd {
     display: none;
   }

@@ -239,7 +239,7 @@ function resume() {
 const searchKeys = /Mac|iPhone|iPad/.test(navigator.platform)
   ? "⌘ K"
   : "Ctrl K";
-const logoSearch = `<button class="search" data-action="search" aria-label="Search ${searchKeys}" aria-keyshortcuts="Control+k Meta+k">${icon(Search, 18)} <span>Search</span><kbd>${searchKeys}</kbd></button>`;
+const logoSearch = `<button class="search" data-action="search" aria-keyshortcuts="Control+k Meta+k">${icon(Search, 18)} <span>Search</span> <kbd>${searchKeys}</kbd></button>`;
 function header(active) {
   const navs = [
     ["", "Explore"],
