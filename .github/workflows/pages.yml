@@ -27,6 +27,7 @@ jobs:
       - run: npx playwright install --with-deps chromium --only-shell
       - run: npm run test:figures
       - run: npm run test:browser
+      - run: npm run test:offline
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:

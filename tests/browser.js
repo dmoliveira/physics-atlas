@@ -20,7 +20,7 @@ try {
   const page = await browser.newPage({
     viewport: { width: 1360, height: 900 },
   });
-  page.setDefaultTimeout(15000);
+  page.setDefaultTimeout(process.env.ATLAS_URL ? 90000 : 15000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(page.url() + " " + e.stack));
   page.on("response", (r) => {
@@ -166,6 +166,7 @@ try {
     learning: "My learning",
     resources: "Reading list",
     review: "Spaced practice",
+    offline: "Offline downloads",
     bookmarks: "Bookmarks",
   }))
     await visit(path, title);
@@ -183,7 +184,7 @@ try {
   await capstoneTour(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 24 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `All ${lessons.length + paths.length * 2 + labs.length + 25 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();
