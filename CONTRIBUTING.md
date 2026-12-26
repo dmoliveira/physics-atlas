@@ -52,6 +52,28 @@ gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx \
 
 Pass one or more lesson slugs, use `--missing` for new lessons, or omit the arguments to render every introduction. Listen for mispronounced units or symbols. Keep the introductory paragraph as the text equivalent. Avoid committing model weights, logs, browser profiles or study backups.
 
+### Narrated films and captions
+
+The four [story collections](src/film) supply both the spoken text and the site transcript. Each film has a question, five shots in two labs and a calculation with a matching curve. Keep shot values on the slider grids. Treat the film numbers as permanent path IDs.
+
+Use the same Kokoro environment as above. For one film, run the following from the repository root.
+
+```sh
+.work/voice/bin/python scripts/film-voice.py 1
+npm run films -- --proofs 1
+npm run films -- 1
+python3 scripts/check-media.py
+npm run build
+npx playwright install chromium webkit
+npm run test:media
+```
+
+Check the seven PNG proofs in `.work/films/` before encoding. The speech script caches takes locally, sets WebVTT cues and emits frame offsets. Keep the matching [timings](src/film/times) and [media](public/films) together. Omit film numbers to render the whole course. Use an FFmpeg build with H.264 and AAC. The media test uses browsers with those codecs. It checks playback, captions, resuming and links to the live model. With `ATLAS_URL` it samples five films on each engine to limit network use.
+
+### Experiments and private data
+
+The [lab challenges](src/experiments/challenges.js) fix one control and check the displayed outcome. Provide a reachable reference solution, a hint and a different default setup. Preserve input order and stored units. [Setup links](src/experiments/settings.js) accept only validated control values. Keep notes, saved runs and other student data out of these links.
+
 ## Publishing
 
 The [Pages workflow](.github/workflows/pages.yml) tests pull requests. A passing push to `main` uploads only `dist/` and deploys it through GitHub Pages. For a fork, enable GitHub Actions as the Pages source and update the repository, site and support links before publishing.

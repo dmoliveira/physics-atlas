@@ -6,11 +6,13 @@
   <a href="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml"><img alt="Test and publish" src="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/lessons-160-64ebcc?labelColor=122035"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/#/labs"><img alt="40 interactive labs" src="https://img.shields.io/badge/interactive_labs-40-aecfff?labelColor=122035"></a>
+  <a href="https://dmoliveira.github.io/physics-atlas/#/videos"><img alt="20 narrated films" src="https://img.shields.io/badge/narrated_films-20-f6b885?labelColor=122035"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ffd585?labelColor=122035"></a>
   <a href="https://buy.stripe.com/8x200i8bSgVe3Vl3g8bfO00"><img alt="Donate with Stripe" src="https://img.shields.io/badge/Support-Stripe-635bff?logo=stripe&logoColor=white"></a>
 </p>
 <p align="center">
   <a href="https://dmoliveira.github.io/physics-atlas/"><strong>Explore Physics Atlas</strong></a> ·
+  <a href="https://dmoliveira.github.io/physics-atlas/#/videos">Videos &amp; audio</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/learning">My learning</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/projects">Projects</a> ·
   <a href="https://github.com/dmoliveira/physics-atlas/discussions">Community</a>
@@ -25,9 +27,20 @@ Set the [projectile lab](https://dmoliveira.github.io/physics-atlas/#/lab/1) to 
 | :-- | :-- | :-- |
 | **[Start with the basics](https://dmoliveira.github.io/physics-atlas/#/lesson/units)** · Convert a robot’s motion from pixels to centimetres. | **[Hear interference](https://dmoliveira.github.io/physics-atlas/#/lab/3)** · Mix two tones, then listen for beats. | **[Rotate an orbit](https://dmoliveira.github.io/physics-atlas/#/lab/9)** · Drag a 3D scene and test what controls a satellite’s period. |
 
+## 🎬 Watch, calculate, try
+
+The [media library](https://dmoliveira.github.io/physics-atlas/#/videos) has 20 original films, 40 short experiment previews and 160 spoken introductions. Each film includes seven chapters, English captions, a transcript, a draggable calculation and links that reproduce the settings on screen. You can download the MP4 and captions separately.
+
+| Start with a question | Watch | Try it yourself |
+| --- | --- | --- |
+| Which throw clears the wall? | [Two arcs, one landing](https://dmoliveira.github.io/physics-atlas/#/film/1) | [Compare launches at 25 m/s](https://dmoliveira.github.io/physics-atlas/#/lab/1?a=25&b=30) |
+| Why does a logger mistake 13 Hz for 3 Hz? | [The signal that changed its pitch](https://dmoliveira.github.io/physics-atlas/#/film/15) | [Sample at 16 Hz](https://dmoliveira.github.io/physics-atlas/#/lab/15?a=13&b=16) |
+| Can simulated energy grow without an energy source? | [The spring that makes energy](https://dmoliveira.github.io/physics-atlas/#/film/10) | [Compare two Euler updates](https://dmoliveira.github.io/physics-atlas/#/lab/30?a=0.25&b=10) |
+| How large is an unseen planet? | [A planet in a dip of light](https://dmoliveira.github.io/physics-atlas/#/film/20) | [Change the transit depth](https://dmoliveira.github.io/physics-atlas/#/lab/20?a=10&b=4) |
+
 ## 🧭 A suggested four-year route
 
-Each path has eight narrated lessons, two interactive labs with 18-second captioned demonstrations and a three-part programming project. Start anywhere. Each path lists its prerequisites.
+Each path has eight narrated lessons, a short film, two interactive labs with 18-second captioned demonstrations and a three-part programming project. Start anywhere. Each path lists its prerequisites.
 
 | Year | Learning path | Project |
 | --- | --- | --- |
@@ -62,13 +75,15 @@ Each path has eight narrated lessons, two interactive labs with 18-second captio
 
 1. **Read or listen.** Every lesson starts with a short downloadable MP3. Use the optional device voice for the longer reading. Follow the written equation for precise notation.
 2. **Work a fresh problem.** Try before revealing the steps. Change the numbers as often as you like. Correct answers and lesson completion are tracked separately.
-3. **Run an experiment.** Predict the result before moving a slider. Each simulation states its assumptions. Video guides are silent and include written transcripts.
+3. **Run an experiment.** Predict the result, select a preset or enter exact numbers, then take the lab challenge. Use slow motion, step through the animation or rotate one of the eight spatial models. Save labelled PNGs for a report.
 4. **Build something.** Download a project’s `.mjs` file with your chosen input, run it in Node.js and extend it through three milestones.
 5. **Come back.** [Spaced practice](https://dmoliveira.github.io/physics-atlas/#/review) schedules reviews from one day to a year apart. A missed problem returns to the current queue.
 
-Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
+Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
+
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, challenge progress, playback positions and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 💬 Learn with others
 
