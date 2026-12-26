@@ -38,6 +38,14 @@ Run `npm run test:figures -- 19` to check only the imaging path or omit the ID f
 
 The circular-pupil diagrams use the [Fraunhofer intensity profile](https://www.sjsu.edu/faculty/beyersdorf/Archive/Phys158F06/12-5%20Fraunhofer%20Diffraction.pdf#page=15) with the first-order Bessel function evaluated by quadrature using [NIST DLMF 10.9.2](https://dlmf.nist.gov/10.9.E2). The Airy disk image compresses brightness to reveal the faint rings. Its caption describes the scale.
 
+## Practice and print editions
+
+The [practice generator](src/study/sets.js) uses topic, question type, length and a set number to reproduce a quiz. Order, answer choices and input pairs must stay stable across browsers. Existing saves refer to question indices. A change to the selection method requires an edition and backup migration.
+
+[Workbook editions](src/study/books.js) use the same code and the original permanent path IDs. Each set of eight becomes two printed question pages. The third page compares two lab settings and points to a programming project.
+
+After editing the source questions, diagrams, lab targets or starter functions, use `npm run books` with Playwright Chromium installed. Inspect the affected A4 pages in [the workbook directory](public/workbooks) before committing them. The [renderer](scripts/workbooks.js) checks the diagrams, lab targets, text bounds and page count. Use `npm test` to check that student and teacher files link to the expected material and keep the lab solutions separate. For a fork, change the public URL in the renderer and link test before regenerating the PDFs.
+
 ## Rebuild media only when needed
 
 Runtime audio and video are checked in. The ordinary build needs no media generation tools.

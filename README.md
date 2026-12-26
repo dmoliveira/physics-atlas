@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://dmoliveira.github.io/physics-atlas/"><strong>Explore Physics Atlas</strong></a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/videos">Videos &amp; audio</a> ·
+  <a href="https://dmoliveira.github.io/physics-atlas/#/practice">Practice</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/learning">My learning</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/projects">Projects</a> ·
   <a href="https://github.com/dmoliveira/physics-atlas/discussions">Community</a>
@@ -86,6 +87,19 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 | :-- | :-- | :-- |
 | **[Reach a target](https://dmoliveira.github.io/physics-atlas/#/lab/18)** · Rotate the arm, then the camera. Which changes the actual coordinates? | **[Fool a sampler](https://dmoliveira.github.io/physics-atlas/#/lab/15)** · Find two waves that leave exactly the same samples. | **[Find a planet](https://dmoliveira.github.io/physics-atlas/#/lab/20)** · Double a planet’s radius and predict the change in starlight. |
 
+## ✍️ Practise on screen or on paper
+
+[Build a practice set](https://dmoliveira.github.io/physics-atlas/#/practice) by topic, year or across the whole course. Mix conceptual questions and calculations or focus on one type. Pause, resume and retry missed problems. Your first score stays on record. Copy a link to give a friend the same questions without sharing your answers.
+
+**For a class**, open a [sample worksheet](https://dmoliveira.github.io/physics-atlas/#/worksheet?scope=p1&kind=mix&count=8&seed=1001) or choose a [yearly workbook](https://dmoliveira.github.io/physics-atlas/#/workbooks). Each book has 40 questions, 10 lab challenges and five coding tasks. The links open the matching sets, lessons and experiments. The keys include diagrams, trial measurements and starter outputs.
+
+| Year | Student PDF | Worked solutions | Try the first set |
+| --- | --- | --- | --- |
+| 1 | [Motion, maths & waves](public/workbooks/year-1.pdf) | [Year 1 key](public/workbooks/year-1-key.pdf) | [Motion & forces](https://dmoliveira.github.io/physics-atlas/#/set?scope=p1&kind=mix&count=8&seed=1001) |
+| 2 | [Fields, signals & light](public/workbooks/year-2.pdf) | [Year 2 key](public/workbooks/year-2-key.pdf) | [Electricity & circuits](https://dmoliveira.github.io/physics-atlas/#/set?scope=p4&kind=mix&count=8&seed=1006) |
+| 3 | [Engineering systems](public/workbooks/year-3.pdf) | [Year 3 key](public/workbooks/year-3-key.pdf) | [Heat & matter](https://dmoliveira.github.io/physics-atlas/#/set?scope=p7&kind=mix&count=8&seed=1011) |
+| 4 | [Models & modern physics](public/workbooks/year-4.pdf) | [Year 4 key](public/workbooks/year-4-key.pdf) | [Computational physics](https://dmoliveira.github.io/physics-atlas/#/set?scope=p10&kind=mix&count=8&seed=1016) |
+
 ## 📚 How to study
 
 1. **Read or listen.** Every lesson starts with a short downloadable MP3. Use the optional device voice for the longer reading. Follow the written equation for precise notation.
@@ -99,7 +113,7 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, challenge progress, playback positions and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 💬 Learn with others
 
