@@ -542,7 +542,8 @@ function render(stay = false) {
     );
   document.title = ($("h1")?.textContent || "Explore") + " · Physics Atlas";
   if ($("#exercise")) exercise(current);
-  if ($("#extra")) mountExamples($("#extra"), current, mediaAPI());
+  if ($("#extra"))
+    mountExamples($("#extra"), current, { ...mediaAPI(), params });
   if ($("#notes")) {
     $("#notes").value = state.notes[current.slug] || "";
     $("#notes").oninput = (e) => {
