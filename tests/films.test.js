@@ -1,3 +1,9 @@
+import { capstones } from "../src/capstones/catalog.js";
+import {
+  designURL,
+  designValues,
+  validDesign,
+} from "../src/capstones/records.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
@@ -12,7 +18,7 @@ const sec = (time) => time.split(":").reduce((a, x) => a * 60 + Number(x), 0);
 test("all film chapters align with full transcripts and valid live experiment settings", () => {
   assert.deepEqual(
     stories.map((f) => f.id),
-    studyPaths.map((p) => p.id),
+    [...studyPaths.map((p) => p.id), ...capstones.map((c) => c.film)],
   );
   for (const f of stories) {
     const id = f.id;
@@ -27,7 +33,9 @@ test("all film chapters align with full transcripts and valid live experiment se
     assert.equal(frames[0], 0);
     assert.equal(frames.length, 8);
     assert.equal(f.scenes.length, 7);
-    assert.equal(lessons.find((l) => l.slug === f.lesson).path, f.id);
+    const cap = f.capstone ? capstones[f.capstone - 1] : null;
+    if (cap) assert.ok(cap.lessons.includes(f.lesson));
+    else assert.equal(lessons.find((l) => l.slug === f.lesson).path, f.id);
     const ends = frames.slice(1).map((n) => n / fps);
     assert.ok(ends.at(-1) > 60);
     const words = f.scenes.map(() => []);
@@ -45,6 +53,13 @@ test("all film chapters align with full transcripts and valid live experiment se
     }
     for (const [k, scene] of f.scenes.entries()) {
       assert.equal(words[k].join(" "), scene.speech);
+      if (scene.settings) {
+        assert.ok(validDesign(cap, scene.settings));
+        assert.deepEqual(
+          designValues(cap, designURL(cap, scene.settings).split("?")[1]),
+          scene.settings,
+        );
+      }
       if (!scene.lab) continue;
       const lab = labs[scene.lab - 1];
       assert.equal(lab.path, f.id);
@@ -57,13 +72,15 @@ test("all film chapters align with full transcripts and valid live experiment se
         inputs,
       );
     }
-    assert.equal(new Set(f.scenes.map((s) => s.lab).filter(Boolean)).size, 2);
+    if (cap) assert.equal(f.scenes.filter((s) => s.settings).length, 5);
+    else
+      assert.equal(new Set(f.scenes.map((s) => s.lab).filter(Boolean)).size, 2);
   }
 });
 test("film plot domains and numerical focus values", () => {
   const examples = [
     55.174911, 3, 0.5, 0.5, 0.628319, 15, 30, 4, 400.561, 3, 50, 1.25, 2.1,
-    2.837, 3, 4095, 0.0914, -0.4, 2, 1,
+    2.837, 3, 4095, 0.0914, -0.4, 2, 1, 36.04012, 3.136, 8.748, 0.1225,
   ];
   assert.equal(Object.keys(curves).length, examples.length);
   for (const [i, expected] of examples.entries()) {

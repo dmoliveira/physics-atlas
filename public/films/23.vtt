@@ -1,0 +1,129 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.701
+A compute node heats up in two bursts.
+
+00:00:02.751 --> 00:00:04.775
+Each burst lasts a hundred seconds,
+
+00:00:04.775 --> 00:00:07.435
+with fifty seconds of lighter work
+afterwards.
+
+00:00:07.485 --> 00:00:10.369
+Can the fan keep the model below sixty
+degrees,
+
+00:00:10.369 --> 00:00:12.332
+switch modes at most four times,
+
+00:00:12.332 --> 00:00:15.092
+and use less than four tenths of a watt
+hour?
+
+00:00:15.850 --> 00:00:20.065
+This first controller waits until sixty
+two degrees to start the fan.
+
+00:00:20.115 --> 00:00:23.625
+The temperature limit is already broken
+before the first switch.
+
+00:00:23.675 --> 00:00:25.245
+Watch the second burst.
+
+00:00:25.295 --> 00:00:27.599
+The fan changes mode several times as
+
+00:00:27.599 --> 00:00:30.277
+the board crosses the two switching
+points.
+
+00:00:31.000 --> 00:00:33.452
+Start the boost at forty eight degrees
+instead.
+
+00:00:33.502 --> 00:00:35.924
+The controller returns to its lower duty
+
+00:00:35.924 --> 00:00:38.165
+once the board cools by four degrees.
+
+00:00:38.215 --> 00:00:40.167
+This gap is called hysteresis.
+
+00:00:40.217 --> 00:00:41.733
+The peak is now lower.
+
+00:00:41.783 --> 00:00:44.931
+The energy used by the fan is far above
+our budget.
+
+00:00:45.700 --> 00:00:50.341
+In our simplified fan model, power grows
+with the cube of the duty fraction.
+
+00:00:50.391 --> 00:00:52.259
+Set the duty to ninety percent.
+
+00:00:52.309 --> 00:00:55.628
+The fan now uses less than nine watts
+instead of twelve.
+
+00:00:55.678 --> 00:00:59.743
+The cooling conductance changes more
+gently, so this is worth trying.
+
+00:01:00.500 --> 00:01:04.885
+With ninety percent boost and no fan
+between boosts, all three checks pass.
+
+00:01:04.935 --> 00:01:07.176
+Notice that the board keeps getting hotter
+
+00:01:07.176 --> 00:01:09.043
+for a while after the first switch.
+
+00:01:09.093 --> 00:01:11.287
+The fan changes the slope of the curve.
+
+00:01:11.337 --> 00:01:13.712
+It cannot instantly change the
+temperature.
+
+00:01:14.450 --> 00:01:17.171
+Now run the fan at forty percent between
+boosts.
+
+00:01:17.221 --> 00:01:20.966
+That uses a little extra power, yet saves
+energy overall.
+
+00:01:21.016 --> 00:01:24.527
+The cooler board reaches the first switch
+later and spends fewer
+
+00:01:24.527 --> 00:01:25.679
+seconds at high duty.
+
+00:01:25.729 --> 00:01:28.386
+Compare the two areas under the fan power
+curve.
+
+00:01:29.150 --> 00:01:31.466
+Reduce the boost to eighty five percent.
+
+00:01:31.516 --> 00:01:34.685
+Energy falls again, but now the board gets
+too hot.
+
+00:01:34.735 --> 00:01:36.183
+Download both runs.
+
+00:01:36.233 --> 00:01:40.209
+Use the one second samples to find the
+moment the designs diverge,
+
+00:01:40.209 --> 00:01:44.245
+and explain why the lower power choice
+misses the temperature goal.

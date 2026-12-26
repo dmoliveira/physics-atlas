@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.085
+Imagine building a light receiver for a
+robot.
+
+00:00:03.135 --> 00:00:05.942
+A beacon flashes twenty seven times a
+second.
+
+00:00:05.992 --> 00:00:09.139
+A photodiode converts the changing light
+into current,
+
+00:00:09.139 --> 00:00:13.044
+and a digital recorder sends the
+measurements across a narrow link.
+
+00:00:13.094 --> 00:00:16.108
+There are three ways to lose information
+along the way.
+
+00:00:16.850 --> 00:00:19.515
+The continuous wave is the real voltage.
+
+00:00:19.565 --> 00:00:22.052
+The dots represent the recorded values.
+
+00:00:22.102 --> 00:00:25.879
+With thirty six samples per second the
+dots fit a much slower
+
+00:00:25.879 --> 00:00:27.490
+oscillation at nine hertz.
+
+00:00:27.540 --> 00:00:29.598
+A different phase hides the difference.
+
+00:00:29.648 --> 00:00:33.265
+Extra voltage precision cannot repair this
+sampling error.
+
+00:00:34.000 --> 00:00:36.098
+Triple the sample rate and raise
+
+00:00:36.098 --> 00:00:38.983
+the amplifier resistance to seventy
+kilohms.
+
+00:00:39.033 --> 00:00:41.487
+The digital recorder follows each cycle.
+
+00:00:41.537 --> 00:00:44.599
+Notice how the highest dots fall short of
+the true peaks.
+
+00:00:44.649 --> 00:00:48.459
+Several input voltages now produce the
+same highest code.
+
+00:00:48.509 --> 00:00:49.626
+That is clipping.
+
+00:00:50.350 --> 00:00:53.519
+The strongest light produces fifty six
+microamps.
+
+00:00:53.569 --> 00:00:56.376
+Multiply by resistance to get voltage.
+
+00:00:56.426 --> 00:00:58.938
+A resistance of fifty six kilohms gives
+
+00:00:58.938 --> 00:01:01.515
+a peak just above three point one volts.
+
+00:01:01.565 --> 00:01:04.841
+We use most of the available range with a
+little headroom.
+
+00:01:05.600 --> 00:01:09.239
+The waveform now looks excellent, yet the
+link cannot carry it.
+
+00:01:09.289 --> 00:01:13.476
+A hundred and eight samples per second
+times twelve bits per sample is
+
+00:01:13.476 --> 00:01:14.911
+almost twice our budget.
+
+00:01:14.961 --> 00:01:17.427
+We need to trade some detail for fewer
+bits.
+
+00:01:18.150 --> 00:01:21.149
+Try eighty four samples per second and six
+bits.
+
+00:01:21.199 --> 00:01:23.579
+The recorder fits the link with room to
+spare.
+
+00:01:23.629 --> 00:01:27.203
+But six bits divide the rail into only
+sixty four steps.
+
+00:01:27.253 --> 00:01:29.408
+The reconstructed midpoints can be more
+
+00:01:29.408 --> 00:01:31.895
+than twenty millivolts from the true
+voltage.
+
+00:01:32.650 --> 00:01:33.828
+Add two bits.
+
+00:01:33.878 --> 00:01:36.174
+Each extra bit halves the voltage step,
+
+00:01:36.174 --> 00:01:40.354
+and the data rate stays under seven
+hundred and twenty bits per second.
+
+00:01:40.404 --> 00:01:43.829
+Open this setup and find another sample
+rate that works.
+
+00:01:43.879 --> 00:01:47.202
+What happens if you include a ninth bit
+for error detection?

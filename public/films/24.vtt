@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.765
+A small planet passes in front of a star.
+
+00:00:02.815 --> 00:00:04.424
+Its shadow lasts an hour.
+
+00:00:04.474 --> 00:00:08.625
+You have two hours of measurements,
+including a baseline before and after.
+
+00:00:08.675 --> 00:00:12.634
+How do you decide whether a dip in the
+data is large enough to measure?
+
+00:00:13.400 --> 00:00:15.524
+The smooth curve shows the model star.
+
+00:00:15.574 --> 00:00:18.082
+The points show one simulated observation.
+
+00:00:18.132 --> 00:00:21.301
+A small aperture collects relatively few
+photons.
+
+00:00:21.351 --> 00:00:24.099
+Photon counts fluctuate, so even a
+constant
+
+00:00:24.099 --> 00:00:27.038
+light source can produce a very uneven
+record.
+
+00:00:27.800 --> 00:00:32.143
+Increase the telescope diameter from
+twelve to thirty six centimetres.
+
+00:00:32.193 --> 00:00:35.121
+The collecting area grows by a factor of
+nine.
+
+00:00:35.171 --> 00:00:38.241
+The signal to noise ratio grows by about
+three.
+
+00:00:38.291 --> 00:00:42.186
+That follows from the square root relation
+for photon counting noise.
+
+00:00:42.950 --> 00:00:47.335
+Assume the star is uniformly bright and
+the planet moves across its centre.
+
+00:00:47.385 --> 00:00:50.619
+The fractional dip is the ratio of their
+disc areas.
+
+00:00:50.669 --> 00:00:54.548
+A planet with three and a half percent of
+the star's radius blocks
+
+00:00:54.548 --> 00:00:57.251
+just over one part in a thousand of its
+light.
+
+00:00:58.000 --> 00:01:01.255
+Keep the same aperture but expose for
+eighty seconds.
+
+00:01:01.305 --> 00:01:04.005
+The points are quieter, yet we get fewer
+of them.
+
+00:01:04.055 --> 00:01:07.160
+The camera also takes five seconds to read
+each image.
+
+00:01:07.210 --> 00:01:09.108
+The planet can move most of the way
+
+00:01:09.108 --> 00:01:11.766
+across the edge of the star between
+measurements.
+
+00:01:12.500 --> 00:01:14.791
+A larger telescope, short exposures,
+
+00:01:14.791 --> 00:01:18.101
+and four visits give us a beautifully
+sampled curve.
+
+00:01:18.151 --> 00:01:20.784
+But now we have almost two thousand
+images.
+
+00:01:20.834 --> 00:01:25.006
+The cost of the telescope time is also too
+high for this project.
+
+00:01:25.750 --> 00:01:27.743
+Return to thirty six centimetres.
+
+00:01:27.793 --> 00:01:31.581
+Use twenty second exposures and combine
+two aligned visits.
+
+00:01:31.631 --> 00:01:33.236
+We meet all four limits.
+
+00:01:33.286 --> 00:01:37.288
+Divide the average brightness inside the
+transit by the baseline.
+
+00:01:37.338 --> 00:01:40.720
+Subtract that ratio from one, then take
+the square root.
+
+00:01:40.770 --> 00:01:44.366
+The measured radius is close to the value
+we put into the model.
