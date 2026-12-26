@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.064
+A camera lens forms an upside down image.
+
+00:00:03.114 --> 00:00:06.463
+To find its location without tracing a
+thousand rays,
+
+00:00:06.463 --> 00:00:10.507
+we first need to know why light changes
+direction at a boundary.
+
+00:00:11.250 --> 00:00:13.993
+The dashed line is perpendicular to the
+surface.
+
+00:00:14.043 --> 00:00:16.423
+Measure the incoming angle from this
+normal.
+
+00:00:16.473 --> 00:00:20.879
+With equal refractive indices, light keeps
+both its speed and direction.
+
+00:00:21.600 --> 00:00:23.916
+Increase the lower index to one and a
+half.
+
+00:00:23.966 --> 00:00:26.686
+Light slows to two thirds of its vacuum
+speed.
+
+00:00:26.736 --> 00:00:29.212
+The transmitted ray turns toward the
+normal.
+
+00:00:29.950 --> 00:00:35.061
+A thin lens summarises refraction at
+curved surfaces using a focal length.
+
+00:00:35.111 --> 00:00:39.174
+For a ten centimetre lens and an object
+thirty centimetres away,
+
+00:00:39.174 --> 00:00:41.587
+subtract the reciprocals, then invert.
+
+00:00:42.350 --> 00:00:46.991
+One incoming ray runs parallel to the
+axis, then through the far focus.
+
+00:00:47.041 --> 00:00:49.012
+A second passes through the centre.
+
+00:00:49.062 --> 00:00:51.797
+Their crossing marks the image of the
+arrow tip.
+
+00:00:52.550 --> 00:00:54.768
+Bring the object to twenty centimetres.
+
+00:00:54.818 --> 00:00:57.966
+The real image moves out to twenty
+centimetres too.
+
+00:00:58.016 --> 00:01:01.442
+Its height matches the object, but the
+sign is reversed.
+
+00:01:02.200 --> 00:01:05.540
+Use a longer focal length without moving
+the object.
+
+00:01:05.590 --> 00:01:07.949
+The image now forms much farther back.
+
+00:01:07.999 --> 00:01:11.061
+Where should the sensor go, and how large
+must it be?

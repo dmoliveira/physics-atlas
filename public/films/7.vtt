@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.723
+A chip runs a longer computation.
+
+00:00:02.773 --> 00:00:06.134
+Its temperature rises quickly at first,
+then levels off.
+
+00:00:06.184 --> 00:00:07.434
+If we double its cooling,
+
+00:00:07.434 --> 00:00:10.185
+which temperature difference should we
+expect to halve?
+
+00:00:10.950 --> 00:00:12.638
+Start with a simpler model.
+
+00:00:12.688 --> 00:00:15.281
+One mole of gas occupies twenty litres.
+
+00:00:15.331 --> 00:00:17.792
+Look at pressure and absolute temperature.
+
+00:00:17.842 --> 00:00:20.499
+Each number describes an equilibrium
+state.
+
+00:00:21.250 --> 00:00:24.505
+Compress to ten litres while keeping
+temperature fixed.
+
+00:00:24.555 --> 00:00:28.065
+Pressure doubles, but pressure times
+volume stays constant.
+
+00:00:28.115 --> 00:00:31.882
+Holding one variable fixed makes the
+effect of another visible.
+
+00:00:32.650 --> 00:00:36.139
+At a steady chip temperature, every watt
+entering must leave.
+
+00:00:36.189 --> 00:00:39.017
+Divide eighteen watts by the thermal
+conductance.
+
+00:00:39.067 --> 00:00:41.173
+That gives thirty degrees above the room.
+
+00:00:41.900 --> 00:00:44.275
+With the room at twenty degrees Celsius,
+
+00:00:44.275 --> 00:00:46.413
+the final chip temperature is fifty.
+
+00:00:46.463 --> 00:00:48.370
+Early on, little heat escapes.
+
+00:00:48.420 --> 00:00:52.080
+Later, a larger temperature difference
+drives more heat out.
+
+00:00:52.800 --> 00:00:55.268
+Double conductance with the same workload.
+
+00:00:55.318 --> 00:00:57.127
+The rise above ambient halves.
+
+00:00:57.177 --> 00:01:01.754
+The time constant also halves because the
+thermal capacity stays fixed.
+
+00:01:02.500 --> 00:01:06.544
+Now lower the power to twelve watts and
+restore the original cooling.
+
+00:01:06.594 --> 00:01:09.635
+A two minute job finishes well before
+equilibrium.
+
+00:01:09.685 --> 00:01:12.300
+Compare its final reading with the steady
+limit.

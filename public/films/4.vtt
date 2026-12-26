@@ -1,0 +1,84 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.277
+A temperature sensor feeds a five volt
+input.
+
+00:00:03.327 --> 00:00:05.725
+Your meter shows the right final reading,
+
+00:00:05.725 --> 00:00:08.182
+yet your program keeps sampling too early.
+
+00:00:08.232 --> 00:00:10.463
+Which part of the circuit sets the delay?
+
+00:00:11.200 --> 00:00:13.708
+Start with two equal resistors in series.
+
+00:00:13.758 --> 00:00:15.718
+The current is the same in both.
+
+00:00:15.768 --> 00:00:17.827
+Each drops half the supply voltage,
+
+00:00:17.827 --> 00:00:20.474
+so the midpoint sits at two and a half
+volts.
+
+00:00:21.200 --> 00:00:22.855
+Halve both resistances.
+
+00:00:22.905 --> 00:00:26.309
+With no load, the midpoint still reads two
+and a half volts.
+
+00:00:26.359 --> 00:00:30.360
+The total resistance falls by half, so the
+supply current doubles.
+
+00:00:31.100 --> 00:00:35.165
+Now replace the lower resistor with a
+capacitor, initially empty.
+
+00:00:35.215 --> 00:00:39.860
+Two thousand ohms times two hundred and
+fifty microfarads gives a time
+
+00:00:39.860 --> 00:00:41.585
+constant of half a second.
+
+00:00:42.350 --> 00:00:44.397
+At the gold line, the capacitor has
+
+00:00:44.397 --> 00:00:47.205
+reached about sixty three percent of five
+volts.
+
+00:00:47.255 --> 00:00:51.427
+Current decreases as less voltage remains
+across the resistor.
+
+00:00:52.150 --> 00:00:53.591
+Double the resistance.
+
+00:00:53.641 --> 00:00:56.171
+The same fraction now takes a whole
+second.
+
+00:00:56.221 --> 00:00:58.162
+Both circuits approach five volts,
+
+00:00:58.162 --> 00:01:01.758
+but sampling them at the same instant
+gives different readings.
+
+00:01:02.500 --> 00:01:04.410
+Double the capacitance as well.
+
+00:01:04.460 --> 00:01:06.948
+Three time constants now take six seconds.
+
+00:01:06.998 --> 00:01:11.234
+Predict the voltage then, and decide
+whether that delay suits your sensor.

@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.360
+A robot arm reaches for a point.
+
+00:00:02.410 --> 00:00:04.555
+Geometry tells us where the tool is.
+
+00:00:04.605 --> 00:00:08.421
+The feedback loop decides whether the next
+command brings the tool
+
+00:00:08.421 --> 00:00:10.271
+closer or sends it farther away.
+
+00:00:11.000 --> 00:00:14.489
+With the elbow straight, both links point
+in the same direction.
+
+00:00:14.539 --> 00:00:15.714
+Their lengths add.
+
+00:00:15.764 --> 00:00:19.829
+Dragging the camera changes the view while
+the world coordinates stay fixed.
+
+00:00:20.550 --> 00:00:23.122
+Rotate just the elbow by ninety degrees.
+
+00:00:23.172 --> 00:00:25.281
+The two links make a right triangle.
+
+00:00:25.331 --> 00:00:28.927
+The distance from the shoulder to the tool
+is two and a half metres.
+
+00:00:29.650 --> 00:00:31.558
+Now control a single axis.
+
+00:00:31.608 --> 00:00:34.713
+Add a fraction of the current position
+error each update.
+
+00:00:34.763 --> 00:00:38.231
+Subtract that move from the old error to
+find what remains.
+
+00:00:39.000 --> 00:00:41.664
+At ten updates per second and a gain of
+four,
+
+00:00:41.664 --> 00:00:44.388
+sixty percent of the error survives each
+step.
+
+00:00:44.438 --> 00:00:47.501
+The position closes in without crossing
+the target.
+
+00:00:48.250 --> 00:00:50.033
+Increase the gain to fourteen.
+
+00:00:50.083 --> 00:00:51.578
+The error changes sign.
+
+00:00:51.628 --> 00:00:54.596
+This means overshoot, but its magnitude
+shrinks,
+
+00:00:54.596 --> 00:00:56.760
+so the oscillation settles quickly.
+
+00:00:57.500 --> 00:00:58.890
+At a gain of twenty one,
+
+00:00:58.890 --> 00:01:02.653
+every correction leaves a bigger error in
+the opposite direction.
+
+00:01:02.703 --> 00:01:05.638
+Keep the gain fixed and shorten the sample
+interval.
+
+00:01:05.688 --> 00:01:07.316
+Can you restore stability?

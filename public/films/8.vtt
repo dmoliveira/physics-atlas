@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.360
+Water rushes through a narrow throat.
+
+00:00:02.410 --> 00:00:04.364
+The particles move faster there,
+
+00:00:04.364 --> 00:00:07.478
+yet every second the same volume enters
+and leaves.
+
+00:00:07.528 --> 00:00:10.095
+Let’s count what actually crosses a
+section.
+
+00:00:10.850 --> 00:00:13.230
+Start with the same cross section
+throughout.
+
+00:00:13.280 --> 00:00:15.655
+The inlet speed is two metres per second.
+
+00:00:15.705 --> 00:00:19.216
+In one second a column two metres long
+enters the duct.
+
+00:00:19.950 --> 00:00:22.328
+Reduce the outlet area to one quarter.
+
+00:00:22.378 --> 00:00:25.032
+For steady flow of an incompressible
+liquid,
+
+00:00:25.032 --> 00:00:27.083
+the same volume must pass through.
+
+00:00:27.133 --> 00:00:30.173
+The outlet speed rises by a factor of
+four.
+
+00:00:30.900 --> 00:00:33.771
+Square the length conversion when
+converting area.
+
+00:00:33.821 --> 00:00:37.971
+Multiply by speed and the unit becomes
+cubic metres per second.
+
+00:00:38.021 --> 00:00:40.657
+Each cubic metre holds a thousand litres.
+
+00:00:41.400 --> 00:00:43.345
+Volume matters for floating too.
+
+00:00:43.395 --> 00:00:45.682
+This block has half the density of water.
+
+00:00:45.732 --> 00:00:50.416
+Half of its volume displaces just enough
+water to balance its entire weight.
+
+00:00:51.150 --> 00:00:55.365
+Increase the block density to nine hundred
+kilograms per cubic metre.
+
+00:00:55.415 --> 00:00:57.385
+It needs to displace more water,
+
+00:00:57.385 --> 00:01:00.525
+so nine tenths of the block lies below the
+surface.
+
+00:01:01.250 --> 00:01:03.520
+At eleven hundred, even the whole block
+
+00:01:03.520 --> 00:01:05.849
+cannot displace its own weight of water.
+
+00:01:05.899 --> 00:01:06.840
+It sinks.
+
+00:01:06.890 --> 00:01:10.379
+Try increasing the liquid density until it
+can float again.

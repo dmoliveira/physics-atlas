@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.640
+A distant star dims by one percent and
+brightens again.
+
+00:00:03.690 --> 00:00:05.746
+If an opaque planet crossed in front,
+
+00:00:05.746 --> 00:00:09.526
+what can we learn from the dip alone, and
+what else must we measure?
+
+00:00:10.250 --> 00:00:14.017
+Assume a uniformly bright star and a
+crossing through its centre.
+
+00:00:14.067 --> 00:00:16.914
+While the planet is entirely inside the
+disk,
+
+00:00:16.914 --> 00:00:20.521
+the missing fraction equals the ratio of
+projected areas.
+
+00:00:21.250 --> 00:00:24.014
+Make the planet twice as wide with the
+same star.
+
+00:00:24.064 --> 00:00:25.907
+It blocks four times the area.
+
+00:00:25.957 --> 00:00:30.023
+The light curve now falls to ninety six
+percent of its original level.
+
+00:00:30.750 --> 00:00:33.143
+Take the square root of a one percent
+
+00:00:33.143 --> 00:00:35.925
+dip to recover a radius ratio of one
+tenth.
+
+00:00:35.975 --> 00:00:39.327
+For a star seven hundred thousand
+kilometres in radius,
+
+00:00:39.327 --> 00:00:41.704
+that means seventy thousand kilometres.
+
+00:00:42.450 --> 00:00:44.360
+Double the crossing time instead.
+
+00:00:44.410 --> 00:00:47.004
+The dip widens, but its depth stays fixed.
+
+00:00:47.054 --> 00:00:50.033
+Under these assumptions, timing alone
+cannot tell
+
+00:00:50.033 --> 00:00:52.100
+you the actual size of the planet.
+
+00:00:52.850 --> 00:00:55.358
+To learn about the star, look at the
+spectrum.
+
+00:00:55.408 --> 00:00:58.129
+A cooler blackbody peaks at a longer
+wavelength.
+
+00:00:58.179 --> 00:01:01.541
+The graph normalises each curve to its own
+maximum.
+
+00:01:02.300 --> 00:01:03.720
+Double the temperature.
+
+00:01:03.770 --> 00:01:05.333
+The peak wavelength halves.
+
+00:01:05.383 --> 00:01:10.011
+Combine a temperature estimate with an
+independent luminosity to infer
+
+00:01:10.011 --> 00:01:14.441
+stellar radius, then convert your transit
+ratio into a planet size.

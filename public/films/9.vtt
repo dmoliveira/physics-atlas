@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.849
+A satellite is always falling towards
+Earth.
+
+00:00:02.899 --> 00:00:05.919
+A skater pulls her arms inward and spins
+faster.
+
+00:00:05.969 --> 00:00:10.295
+Both involve rotation, yet the reason
+speed changes is different.
+
+00:00:11.050 --> 00:00:14.881
+Take a circular orbit nine thousand
+kilometres from Earth’s centre.
+
+00:00:14.931 --> 00:00:17.375
+Gravity supplies the inward acceleration.
+
+00:00:17.425 --> 00:00:20.509
+An orbit takes about two hours and twenty
+two minutes.
+
+00:00:21.250 --> 00:00:25.642
+At twice the radius, a circular orbit
+covers twice the distance and
+
+00:00:25.642 --> 00:00:27.150
+requires a lower speed.
+
+00:00:27.200 --> 00:00:31.244
+Together these changes make the period
+almost three times as long.
+
+00:00:32.000 --> 00:00:35.873
+Square the period and it scales with the
+cube of orbital radius.
+
+00:00:35.923 --> 00:00:39.690
+Doubling the radius gives a factor of
+eight inside a square root.
+
+00:00:39.740 --> 00:00:41.778
+Both paths orbit the same body.
+
+00:00:42.500 --> 00:00:44.389
+Change only the inclination.
+
+00:00:44.439 --> 00:00:47.715
+In our spherical Earth model, there is no
+special plane.
+
+00:00:47.765 --> 00:00:52.108
+Neither the required circular speed nor
+the orbital period changes.
+
+00:00:52.850 --> 00:00:56.446
+Now take two equal masses spinning about a
+common axis.
+
+00:00:56.496 --> 00:00:59.132
+We can pull them in without an external
+torque.
+
+00:00:59.182 --> 00:01:01.327
+That keeps angular momentum fixed.
+
+00:01:02.050 --> 00:01:04.281
+Halve both distances from the axis.
+
+00:01:04.331 --> 00:01:08.631
+Rotational inertia falls to a quarter, so
+angular speed quadruples.
+
+00:01:08.681 --> 00:01:12.405
+The extra kinetic energy comes from the
+work of pulling inward.

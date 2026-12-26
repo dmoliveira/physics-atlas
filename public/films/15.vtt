@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.979
+A motor vibrates thirteen times per
+second.
+
+00:00:03.029 --> 00:00:05.942
+A logger insists it vibrates only three
+times.
+
+00:00:05.992 --> 00:00:09.567
+Before replacing the motor, check when the
+logger takes its readings.
+
+00:00:10.300 --> 00:00:12.680
+The mint curve is the continuous input.
+
+00:00:12.730 --> 00:00:14.926
+The gold dots are all the logger keeps.
+
+00:00:14.976 --> 00:00:18.466
+Five cycles per second fit below half the
+sampling rate.
+
+00:00:19.200 --> 00:00:22.263
+Increase the cosine frequency to thirteen
+hertz.
+
+00:00:22.313 --> 00:00:24.741
+At the same sixteen samples per second,
+
+00:00:24.741 --> 00:00:27.978
+a slower cosine passes through every
+measured point.
+
+00:00:28.028 --> 00:00:30.216
+The missing intervals hide the difference.
+
+00:00:30.950 --> 00:00:33.757
+The nearest multiple of the sample rate is
+sixteen.
+
+00:00:33.807 --> 00:00:35.952
+Its distance from thirteen is three.
+
+00:00:36.002 --> 00:00:38.382
+This apparent frequency is an alias.
+
+00:00:38.432 --> 00:00:42.369
+No interpolation can tell these two
+sampled cosines apart.
+
+00:00:43.100 --> 00:00:45.949
+A complex waveform can hide many
+frequencies.
+
+00:00:45.999 --> 00:00:49.467
+This partial square wave combines three
+odd harmonics.
+
+00:00:49.517 --> 00:00:52.516
+The smallest bar belongs to the fastest
+component.
+
+00:00:53.250 --> 00:00:54.768
+Add seven more terms.
+
+00:00:54.818 --> 00:00:57.326
+Corners sharpen, but notice the overshoot.
+
+00:00:57.376 --> 00:00:59.475
+Even with a one hertz fundamental,
+
+00:00:59.475 --> 00:01:03.425
+the fastest component now completes
+nineteen cycles each second.
+
+00:01:04.150 --> 00:01:08.484
+Thirty six samples per second capture our
+original thirteen hertz tone.
+
+00:01:08.534 --> 00:01:11.458
+For the nineteen hertz component, go
+higher still,
+
+00:01:11.458 --> 00:01:13.388
+or filter it out before sampling.

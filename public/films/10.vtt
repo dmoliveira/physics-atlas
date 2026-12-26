@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.813
+A virtual spring has no motor, but its
+swings grow larger every cycle.
+
+00:00:04.863 --> 00:00:09.014
+Before adding artificial friction, test
+how the code advances the state.
+
+00:00:09.750 --> 00:00:12.828
+Accelerate from rest at four metres per
+second squared.
+
+00:00:12.878 --> 00:00:16.730
+With a one second step, forward Euler uses
+the old velocity.
+
+00:00:16.780 --> 00:00:19.316
+It misses all motion in the first
+interval.
+
+00:00:20.050 --> 00:00:21.410
+Halve the time step.
+
+00:00:21.460 --> 00:00:24.906
+The position estimate moves closer to the
+exact result.
+
+00:00:24.956 --> 00:00:29.000
+For this problem, each halving also halves
+the final position error.
+
+00:00:29.750 --> 00:00:33.559
+Each update misses half the acceleration
+times the squared step.
+
+00:00:33.609 --> 00:00:36.395
+For half second steps that is half a metre
+each.
+
+00:00:36.445 --> 00:00:38.974
+Six missed pieces add up to three metres.
+
+00:00:39.700 --> 00:00:41.241
+Now integrate a spring.
+
+00:00:41.291 --> 00:00:44.802
+The gold method uses old values for both
+updates.
+
+00:00:44.852 --> 00:00:47.652
+Its energy more than doubles over ten
+seconds,
+
+00:00:47.652 --> 00:00:50.027
+even with a tenth of a second per step.
+
+00:00:50.750 --> 00:00:55.626
+The mint method updates velocity first and
+uses that new value immediately.
+
+00:00:55.676 --> 00:00:57.936
+For this step it keeps energy bounded,
+
+00:00:57.936 --> 00:01:00.552
+although the energy is not exactly
+constant.
+
+00:01:01.300 --> 00:01:02.805
+Reduce the step again.
+
+00:01:02.855 --> 00:01:05.022
+Compare each result with half a joule.
+
+00:01:05.072 --> 00:01:09.022
+Test your integrator on a quantity that
+should stay constant before
+
+00:01:09.022 --> 00:01:10.908
+trusting a convincing animation.

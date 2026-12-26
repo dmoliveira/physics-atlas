@@ -1,0 +1,84 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.418
+A thin shelf sags under a sensor.
+
+00:00:02.468 --> 00:00:05.382
+You can change its cross section or change
+the load.
+
+00:00:05.432 --> 00:00:08.793
+Which dimension offers the greatest
+leverage over bending?
+
+00:00:09.550 --> 00:00:11.283
+The shelf is fixed at one end.
+
+00:00:11.333 --> 00:00:13.155
+Apply two newtons at the tip.
+
+00:00:13.205 --> 00:00:15.646
+The visible bend is exaggerated so we can
+
+00:00:15.646 --> 00:00:18.145
+see a drop smaller than half a millimetre.
+
+00:00:18.900 --> 00:00:21.192
+Use four newtons with the same section.
+
+00:00:21.242 --> 00:00:25.712
+In this linear elastic model, twice the
+force means twice the displacement.
+
+00:00:25.762 --> 00:00:27.933
+Watch where the beam curves most sharply.
+
+00:00:28.700 --> 00:00:30.992
+Hold the width fixed and double the
+height.
+
+00:00:31.042 --> 00:00:33.141
+The area moment grows eightfold.
+
+00:00:33.191 --> 00:00:36.134
+Since the tip deflection divides by that
+moment,
+
+00:00:36.134 --> 00:00:38.771
+the same load produces one eighth the
+drop.
+
+00:00:39.500 --> 00:00:43.800
+The taller section bends much less, though
+it also uses more material.
+
+00:00:43.850 --> 00:00:46.207
+For a fair comparison at equal mass,
+
+00:00:46.207 --> 00:00:50.070
+calculate what happens if you rotate a
+rectangular section.
+
+00:00:50.800 --> 00:00:52.709
+Shape controls a gearbox too.
+
+00:00:52.759 --> 00:00:57.273
+The larger gear needs twice as many
+passing teeth for one revolution.
+
+00:00:57.323 --> 00:01:01.025
+It turns backwards at half speed, with
+twice the ideal torque.
+
+00:01:01.750 --> 00:01:03.383
+Exchange the tooth counts.
+
+00:01:03.433 --> 00:01:06.389
+The follower now gains speed and gives up
+torque.
+
+00:01:06.439 --> 00:01:08.832
+Multiply torque by angular speed on
+
+00:01:08.832 --> 00:01:11.635
+both sides to check ideal power transfer.

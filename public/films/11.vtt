@@ -1,0 +1,87 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.101
+A detector repeatedly reports two outcomes
+
+00:00:03.101 --> 00:00:05.901
+in equal numbers, within random variation.
+
+00:00:05.951 --> 00:00:08.949
+Does that tell us everything about the
+state we prepared?
+
+00:00:08.999 --> 00:00:12.041
+First, consider a particle confined to a
+box.
+
+00:00:12.800 --> 00:00:15.991
+The gold curve shows the real part of a
+wave function.
+
+00:00:16.041 --> 00:00:18.378
+The mint curve shows probability density.
+
+00:00:18.428 --> 00:00:22.963
+For this energy eigenstate the phase
+evolves, yet the density stays still.
+
+00:00:23.700 --> 00:00:27.531
+In the second state, the amplitude changes
+sign across the middle.
+
+00:00:27.581 --> 00:00:30.212
+Its squared magnitude vanishes at that
+node.
+
+00:00:30.262 --> 00:00:33.303
+The energy is four times the ground state
+energy.
+
+00:00:34.050 --> 00:00:36.217
+A qubit has two basis outcomes.
+
+00:00:36.267 --> 00:00:39.756
+On the sphere, the polar angle determines
+their probabilities.
+
+00:00:39.806 --> 00:00:43.231
+At the equator, both outcomes have
+probability one half.
+
+00:00:44.000 --> 00:00:46.636
+Start on the positive horizontal axis.
+
+00:00:46.686 --> 00:00:49.779
+Repeated measurements in the computational
+basis
+
+00:00:49.779 --> 00:00:51.711
+give an even split on average.
+
+00:00:51.761 --> 00:00:56.381
+Measuring along the X axis instead would
+give plus one every time.
+
+00:00:57.150 --> 00:00:59.786
+Rotate the relative phase by half a turn.
+
+00:00:59.836 --> 00:01:02.228
+The original two probabilities stay put.
+
+00:01:02.278 --> 00:01:06.279
+Yet an X measurement now gives the
+opposite result with certainty.
+
+00:01:07.000 --> 00:01:08.391
+Try a quarter turn.
+
+00:01:08.441 --> 00:01:10.690
+The X expectation becomes zero.
+
+00:01:10.740 --> 00:01:14.016
+One measurement basis can conceal phase
+information.
+
+00:01:14.066 --> 00:01:18.067
+Try varying phase away from the equator
+and look for the invariant.

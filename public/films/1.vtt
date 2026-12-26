@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.042
+A robot needs to throw a ball over a wall.
+
+00:00:03.092 --> 00:00:05.366
+Two launch angles land on the target.
+
+00:00:05.416 --> 00:00:08.265
+The trick is to predict which flight
+clears the wall.
+
+00:00:09.000 --> 00:00:10.286
+With no wind or drag,
+
+00:00:10.286 --> 00:00:13.897
+launch at twenty five metres per second
+and thirty degrees.
+
+00:00:13.947 --> 00:00:18.247
+The ball lands fifty five metres away, but
+rises only eight metres.
+
+00:00:19.000 --> 00:00:20.612
+Now use sixty degrees.
+
+00:00:20.662 --> 00:00:24.962
+The ball moves more slowly across the
+field, but stays in the air longer.
+
+00:00:25.012 --> 00:00:27.337
+The landing point hardly seems to move.
+
+00:00:28.100 --> 00:00:30.880
+Double each launch angle in the range
+formula.
+
+00:00:30.930 --> 00:00:35.102
+The sine of sixty degrees equals the sine
+of one hundred and twenty.
+
+00:00:35.152 --> 00:00:38.062
+That symmetry needs equal launch and
+landing heights.
+
+00:00:38.800 --> 00:00:42.929
+At the midpoint, the high arc passes
+almost nine metres above the wall.
+
+00:00:42.979 --> 00:00:44.515
+The lower arc would hit it.
+
+00:00:44.565 --> 00:00:47.969
+A landing coordinate alone cannot choose
+your trajectory.
+
+00:00:48.700 --> 00:00:51.059
+On a ramp, rotate the axes instead.
+
+00:00:51.109 --> 00:00:53.955
+Half of gravity acts along a thirty degree
+slope.
+
+00:00:54.005 --> 00:00:56.726
+With no friction, the block speeds up
+downhill.
+
+00:00:57.450 --> 00:01:00.086
+Raise the friction coefficient to point
+seven.
+
+00:01:00.136 --> 00:01:04.457
+The available grip now exceeds the
+downhill pull, so the block stays put.
+
+00:01:04.507 --> 00:01:06.632
+Find the smallest setting that holds it.

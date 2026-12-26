@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.235
+A position sensor sends one number at a
+time.
+
+00:00:03.285 --> 00:00:05.750
+A robot needs a velocity right now.
+
+00:00:05.800 --> 00:00:09.390
+What does a difference between two
+position readings actually tell us?
+
+00:00:10.150 --> 00:00:14.173
+For this curve, distance in metres equals
+time in seconds squared.
+
+00:00:14.223 --> 00:00:17.947
+From one second to two, distance goes from
+one metre to four.
+
+00:00:17.997 --> 00:00:19.634
+The average speed is three.
+
+00:00:20.400 --> 00:00:22.823
+Shrink the interval to a tenth of a
+second.
+
+00:00:22.873 --> 00:00:25.359
+The gold line tilts toward the mint
+tangent.
+
+00:00:25.409 --> 00:00:28.560
+Our estimate is now two point one metres
+per second.
+
+00:00:29.300 --> 00:00:32.192
+Expand the square and cancel the repeated
+term.
+
+00:00:32.242 --> 00:00:34.504
+After dividing by the step, two times
+
+00:00:34.504 --> 00:00:37.011
+the starting time remains, plus the step.
+
+00:00:37.061 --> 00:00:39.781
+That extra term is the bias in these
+units.
+
+00:00:40.550 --> 00:00:42.838
+A velocity also needs direction.
+
+00:00:42.888 --> 00:00:45.893
+Imagine a drone moving at eight metres per
+second,
+
+00:00:45.893 --> 00:00:47.636
+thirty degrees north of east.
+
+00:00:47.686 --> 00:00:50.429
+Its northward component is exactly four.
+
+00:00:51.150 --> 00:00:52.933
+Turn another ninety degrees.
+
+00:00:52.983 --> 00:00:55.405
+Now the east component becomes negative.
+
+00:00:55.455 --> 00:00:58.020
+The drone is travelling westward and
+northward,
+
+00:00:58.020 --> 00:00:59.712
+while its speed stays at eight.
+
+00:01:00.450 --> 00:01:03.363
+Back on the original track, start at two
+seconds.
+
+00:01:03.413 --> 00:01:08.268
+The derivative doubles, but the same short
+step adds the same absolute bias.
+
+00:01:08.318 --> 00:01:10.026
+Does that hold for a cubic?

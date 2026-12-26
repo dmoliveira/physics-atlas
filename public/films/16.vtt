@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:03.235
+A robot follows a line using a light
+sensor.
+
+00:00:03.285 --> 00:00:06.902
+In bright conditions several surfaces give
+the same reading.
+
+00:00:06.952 --> 00:00:10.804
+Is the light really identical, or has
+something run out of range?
+
+00:00:11.550 --> 00:00:15.336
+Fifty microwatts produce twenty microamps
+in this photodiode.
+
+00:00:15.386 --> 00:00:18.918
+A current to voltage amplifier converts
+that to one volt.
+
+00:00:18.968 --> 00:00:21.860
+The converter returns a code near twelve
+hundred.
+
+00:00:22.600 --> 00:00:26.452
+At twice the optical power, the current
+and voltage both double.
+
+00:00:26.502 --> 00:00:28.963
+The digital reading roughly doubles too,
+
+00:00:28.963 --> 00:00:31.485
+apart from rounding to an available code.
+
+00:00:32.250 --> 00:00:34.376
+Twelve bits give four thousand and
+
+00:00:34.376 --> 00:00:37.190
+ninety six possible values, starting at
+zero.
+
+00:00:37.240 --> 00:00:41.536
+A three point three volt input range
+corresponds to just sixty six
+
+00:00:41.536 --> 00:00:43.033
+microamps at this gain.
+
+00:00:43.800 --> 00:00:48.399
+At two hundred microwatts, the ideal
+amplifier would deliver four volts.
+
+00:00:48.449 --> 00:00:50.487
+The model clips to the largest code.
+
+00:00:50.537 --> 00:00:53.984
+Higher light levels cannot be
+distinguished by the converter.
+
+00:00:54.750 --> 00:00:57.002
+Compare a junction in forward bias.
+
+00:00:57.052 --> 00:01:00.947
+This graph shows current caused by
+voltage, with no light input.
+
+00:01:00.997 --> 00:01:04.998
+Equal vertical steps now mean equal
+multiplication factors.
+
+00:01:05.750 --> 00:01:07.472
+Double the forward voltage.
+
+00:01:07.522 --> 00:01:10.606
+Current rises by far more than a factor of
+two.
+
+00:01:10.656 --> 00:01:12.048
+Back in the light meter,
+
+00:01:12.048 --> 00:01:15.702
+lower the gain until bright surfaces have
+distinct codes again.

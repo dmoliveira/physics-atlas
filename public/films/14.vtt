@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.467
+A pendulum clock runs too fast.
+
+00:00:02.517 --> 00:00:04.480
+Changing the length will slow it down.
+
+00:00:04.530 --> 00:00:08.638
+But how much extra length does it take to
+double the time per swing cycle?
+
+00:00:09.400 --> 00:00:11.368
+Release the bob from ten degrees.
+
+00:00:11.418 --> 00:00:13.713
+Gravity pulls it back towards the centre.
+
+00:00:13.763 --> 00:00:17.980
+For these small angles a half metre
+pendulum takes about one point
+
+00:00:17.980 --> 00:00:19.449
+four seconds per cycle.
+
+00:00:20.200 --> 00:00:21.874
+Make it four times as long.
+
+00:00:21.924 --> 00:00:24.603
+The peaks are now twice as far apart in
+time.
+
+00:00:24.653 --> 00:00:27.780
+You can measure the period between two
+successive crests.
+
+00:00:28.500 --> 00:00:31.093
+The period depends on the square root of
+length.
+
+00:00:31.143 --> 00:00:35.470
+Dividing one period by another removes the
+common factors and makes
+
+00:00:35.470 --> 00:00:37.214
+the change easy to predict.
+
+00:00:37.950 --> 00:00:40.707
+Now drive a spring at its natural
+frequency.
+
+00:00:40.757 --> 00:00:43.308
+Each cycle adds energy at the right
+moment.
+
+00:00:43.358 --> 00:00:45.886
+With light damping, the steady
+displacement
+
+00:00:45.886 --> 00:00:48.298
+reaches five times the static deflection.
+
+00:00:49.050 --> 00:00:52.689
+Increase the damping while keeping the
+driving frequency fixed.
+
+00:00:52.739 --> 00:00:54.434
+Energy leaves more quickly.
+
+00:00:54.484 --> 00:00:58.528
+The response falls and the peak shifts
+toward a lower driving frequency.
+
+00:00:59.250 --> 00:01:02.974
+Restore light damping and move the drive
+well below resonance.
+
+00:01:03.024 --> 00:01:05.255
+The mass follows the force more closely.
+
+00:01:05.305 --> 00:01:08.069
+Use the lab to locate the actual maximum.
