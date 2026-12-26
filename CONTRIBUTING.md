@@ -1,0 +1,61 @@
+# Contributing to Physics Atlas
+
+Start with one focused change. For a physics correction, include the assumptions, units, a source and a worked value that would have exposed the problem. For a UI change, describe how to reproduce the issue on a phone and a desktop.
+
+## Check a change
+
+Use Node.js 24 or newer. Run the commands at the repository root.
+
+```sh
+npm ci
+npm test
+npm run build
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
+
+## Where to edit
+
+| Area | Files | Review notes |
+| --- | --- | --- |
+| Lessons and project briefs | [course.js](src/course.js) | Keep existing slugs and path order stable. Bookmarks and backups depend on them. |
+| Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
+| Experiments | [labs.js](src/labs.js), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
+| Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
+| Study records | [progress.js](src/progress.js) | Preserve old exports, validate imports and use plain text for learner notes. Avoid collecting personal information. |
+| Navigation and visuals | [main.js](src/main.js), [style.css](src/style.css) | Test relative links under a Pages subdirectory, keyboard focus, reduced motion and long headings. |
+
+For deeper reading, consult the [course references](https://dmoliveira.github.io/physics-atlas/#/resources). Write original explanations, figures and questions. Use names, diagrams and units consistently between text and simulation.
+
+## Rebuild media only when needed
+
+Runtime audio and video are checked in. The ordinary build needs no media generation tools.
+
+### Demonstrations
+
+Install FFmpeg with libx264 and Chromium through Playwright. Run `npm run videos -- 9` to render the orbit guide or `npm run videos` for the full set. Each recording uses three six-second sequences from the lab definitions. Check captions, units, parameter values and the matching text transcript.
+
+### Spoken introductions
+
+Use Python 3.12, uv, GitHub CLI and FFmpeg with libmp3lame. The following downloads the open [Kokoro ONNX model files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) to an ignored directory.
+
+```sh
+mkdir -p .work
+uv venv --python 3.12 .work/voice
+uv pip install --python .work/voice/bin/python kokoro-onnx==0.6.1
+gh release download model-files-v1.0 --repo thewh1teagle/kokoro-onnx \
+  --pattern kokoro-v1.0.int8.onnx --pattern voices-v1.0.bin --dir .work
+.work/voice/bin/python scripts/narrate.py units
+```
+
+Pass one or more lesson slugs, or omit them to render every introduction. Listen for mispronounced units or symbols. Keep the introductory paragraph as the text equivalent. Avoid committing model weights, logs, browser profiles or study backups.
+
+## Publishing
+
+The [Pages workflow](.github/workflows/pages.yml) tests pull requests. A passing push to `main` uploads only `dist/` and deploys it through GitHub Pages. For a fork, enable GitHub Actions as the Pages source and update the repository, site and support links before publishing.
+
+## Community
+
+Use [Q&A](https://github.com/dmoliveira/physics-atlas/discussions/categories/q-a) for questions and [Show and tell](https://github.com/dmoliveira/physics-atlas/discussions/categories/show-and-tell) for experiments. Explain your assumptions, credit collaborators, and offer a reproducible check when disagreeing. Keep private notes and personal data out of public posts.
