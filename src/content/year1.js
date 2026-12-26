@@ -1,5 +1,5 @@
-import { lesson as L, path, deg } from "./shared.js";
-const { cos, PI, sqrt, exp } = Math;
+import { lesson as L, path, deg, cosDegrees } from "./shared.js";
+const { PI, sqrt, exp } = Math;
 
 export const maths = path(
   "Maths for physics",
@@ -52,7 +52,7 @@ export const maths = path(
       "Fₓ = F cos θ",
       "A force of {A}0 N points {B}0° counterclockwise from positive x. What is its x component?",
       "N",
-      (a, b) => 10 * a * cos(10 * b * deg),
+      (a, b) => 10 * a * cosDegrees(10 * b),
       "Convert {B}0° to radians if required. Multiply the cosine by {A}0 N. At a right angle the component vanishes.",
       "A motor can pull along one rail. Estimate how much useful pull remains if a cable is misaligned.",
     ),
@@ -142,7 +142,7 @@ export const vibration = path(
       "x = A cos(ωt + φ)",
       "An oscillator of amplitude {A} cm starts at its positive extreme. Find its displacement when the phase has advanced by {B}0°.",
       "cm",
-      (a, b) => a * cos(10 * b * deg),
+      (a, b) => a * cosDegrees(10 * b),
       "Take the cosine of {B}0° and multiply by the amplitude {A} cm.",
       "Draw a circular animation and its shadow side by side. Which coordinate gives a sine instead of a cosine?",
     ),

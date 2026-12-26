@@ -1,4 +1,4 @@
-import { lesson as L, deg } from "./shared.js";
+import { lesson as L, deg, cosDegrees } from "./shared.js";
 const { sqrt, sin, exp } = Math;
 // Supplements keep every original slug and its position within the first six.
 export const extensions = [
@@ -141,7 +141,7 @@ export const extensions = [
       "I = I₀ cos² θ",
       "Linearly polarised light of intensity {A}0 W/m² meets an ideal filter at angle {B}0° to its polarisation. Find transmitted intensity.",
       "W/m²",
-      (a, b) => 10 * a * Math.cos(10 * b * deg) ** 2,
+      (a, b) => 10 * a * cosDegrees(10 * b) ** 2,
       "Evaluate cos({B}0°) in degrees, square it and multiply by {A}0. The incident light is already polarised.",
       "Model two crossed filters in a renderer. Predict what happens if a third filter at 45° is inserted between them.",
     ),

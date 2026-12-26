@@ -16,3 +16,8 @@ export function path(title, description, requires, project, milestones, items) {
   return { title, description, requires, project, milestones, items };
 }
 export const deg = Math.PI / 180;
+
+// The course sweeps integer angles. Keep a perpendicular projection exactly
+// zero so that a graph of floating point residue cannot suggest a trend.
+export const cosDegrees = (angle) =>
+  Math.abs(angle % 180) === 90 ? 0 : Math.cos(angle * deg);
