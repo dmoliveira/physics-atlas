@@ -15,6 +15,9 @@ const pages = [
   "labs",
   "projects",
   "project/14",
+  "debug",
+  "debug/1",
+  "debug/20",
   "capstones",
   "capstone/2",
   "workshops",
@@ -84,6 +87,8 @@ try {
         await p.waitForSelector("#tutorial pre");
       if (route.startsWith("set?")) await p.waitForSelector("#set-question");
       if (route === "film/24") await p.locator('[data-checkpoint="0"]').click();
+      if (route === "debug") await p.waitForSelector(".debug-tile");
+      if (route.startsWith("debug/")) await p.waitForSelector("#db-editor");
       if (route === "offline") await p.waitForSelector(".pack");
       await p.evaluate(() => document.fonts.ready);
       const result = await p.evaluate(async (tags) => {

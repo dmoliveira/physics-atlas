@@ -1,3 +1,4 @@
+import { debugTour } from "./debug.js";
 import { workshopTour } from "./workshops.js";
 import { capstoneTour } from "./capstones.js";
 import { checkHandbook } from "./handbook.js";
@@ -139,6 +140,14 @@ try {
     "Navigation, filtering, answers, notes, resume, transfer, bookmarks, search, 3D and audio controls passed",
   );
   await page.setViewportSize({ width: 360, height: 780 });
+  const routes = new Set();
+  const checked = () => {
+    const url = new URL(page.url());
+    if (url.hash.startsWith("#/")) routes.add(url.hash.split("?")[0]);
+  };
+  page.on("framenavigated", (frame) => {
+    if (frame === page.mainFrame()) checked();
+  });
   await click(".mobile");
   await click('nav [href="#/projects"]');
   await $(".cards").waitFor();
@@ -191,9 +200,10 @@ try {
   await checkHandbook(page, visit);
   await capstoneTour(page, visit);
   await workshopTour(page, visit);
+  await debugTour(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 77 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `Visited ${routes.size} routes at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();

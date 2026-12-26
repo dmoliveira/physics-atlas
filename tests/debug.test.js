@@ -160,3 +160,28 @@ test("the editor interprets only a bounded subset of mathematical expressions", 
     assert.doesNotMatch(compareChart(p, runChecks(p, s), 1, 3), /NaN|Infinity/);
   }
 });
+
+import { clean, empty } from "../src/progress.js";
+test("legacy and imported drafts preserve only valid code paths and bounded text", () => {
+  const old = clean({
+    version: 1,
+    done: [],
+    projects: [],
+    practice: [],
+    saved: [],
+  });
+  assert.deepEqual(old.programs, {});
+  assert.deepEqual(old.repairs, []);
+  const x = clean({
+    ...empty(),
+    repairs: [1, 2, 1, 21, "3"],
+    saved: ["debug/1", "debug", "debug/21"],
+    programs: { 1: "speed * speed", 2: 42, 3: "a".repeat(800), 21: "noise" },
+  });
+  assert.deepEqual(x.repairs, [1, 2]);
+  assert.deepEqual(x.saved, ["debug/1"]);
+  assert.deepEqual(x.programs, {
+    1: "speed * speed",
+    3: "a".repeat(maxLength),
+  });
+});

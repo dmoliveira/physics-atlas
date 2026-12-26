@@ -134,6 +134,10 @@ try {
       await visit("capstone/4", "#d-scrub");
       await click("#d-record");
       await visit("practice", "#make-set");
+      await visit("debug/3", "#db-editor");
+      await $("#db-editor").fill("Math.abs(tone - tuning)");
+      await click("#db-run");
+      assert.equal(await $("#db-count").textContent(), "25 / 25 passed");
       await visit("lesson/redshift", "#model-figure svg");
       await visit("handbook/constants", "h1");
       if (!remote) {
