@@ -1,3 +1,18 @@
+import { workshops, comparisons } from "./workshops/catalog.js";
+import { solved } from "./workshops/model.js";
+import {
+  workshopList,
+  workshopPage,
+  comparisonPage,
+  activityRecords,
+} from "./workshops/views.js";
+import { mountComparison } from "./workshops/player.js";
+import {
+  community,
+  communityRecord,
+  mountCommunity,
+} from "./workshops/community.js";
+import { GraduationCap } from "lucide";
 import { offlinePage, mountOffline } from "./offline/page.js";
 import { capstones } from "./capstones/catalog.js";
 import { designProgress } from "./capstones/records.js";
@@ -158,43 +173,50 @@ const records = studyPaths
       i: FolderCode,
     },
   ])
-  .concat(filmRecords, handbookRecords, designRecords, [
-    {
-      url: "workbooks",
-      title: "Workbooks",
-      type: "Study tools",
-      words: "pdf printable teaching classroom handouts answer keys",
-      i: BookOpen,
-    },
-    {
-      url: "practice",
-      title: "Practice sets",
-      type: "Study tools",
-      words: "quiz exercises worksheet print questions",
-      i: Target,
-    },
-    {
-      url: "review",
-      title: "Spaced practice",
-      type: "Study tools",
-      words: "review due",
-      i: TimerReset,
-    },
-    {
-      url: "offline",
-      title: "Offline downloads",
-      type: "Study tools",
-      words: "install travel cache downloads offline storage internet",
-      i: Download,
-    },
-    {
-      url: "resources",
-      title: "Reading list",
-      type: "Study tools",
-      words: "Textbooks references",
-      i: Library,
-    },
-  ]);
+  .concat(
+    filmRecords,
+    handbookRecords,
+    designRecords,
+    activityRecords,
+    communityRecord,
+    [
+      {
+        url: "workbooks",
+        title: "Workbooks",
+        type: "Study tools",
+        words: "pdf printable teaching classroom handouts answer keys",
+        i: BookOpen,
+      },
+      {
+        url: "practice",
+        title: "Practice sets",
+        type: "Study tools",
+        words: "quiz exercises worksheet print questions",
+        i: Target,
+      },
+      {
+        url: "review",
+        title: "Spaced practice",
+        type: "Study tools",
+        words: "review due",
+        i: TimerReset,
+      },
+      {
+        url: "offline",
+        title: "Offline downloads",
+        type: "Study tools",
+        words: "install travel cache downloads offline storage internet",
+        i: Download,
+      },
+      {
+        url: "resources",
+        title: "Reading list",
+        type: "Study tools",
+        words: "Textbooks references",
+        i: Library,
+      },
+    ],
+  );
 const back = (url = "", text = "Explore") =>
   go(url, icon(ArrowLeft, 16) + text, "back");
 function save(url) {
@@ -225,14 +247,14 @@ function header(active) {
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
  <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
- <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list") + go("offline", icon(Download, 17) + "Offline downloads")}</div></details>
+ <div>${go("workshops", icon(GraduationCap, 17) + "Guided workshops") + go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list") + go("offline", icon(Download, 17) + "Offline downloads")}</div></details>
  <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
- ${ext(forum, "Community", "external")}</nav>
+ <a href="#/community" ${active === "community" ? 'aria-current="page"' : ""}>Community</a></nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
  <button class="icon mobile" aria-label="Menu" data-action="menu" aria-expanded="false">${icon(Menu, 24)}</button></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap row">${logo}<div class="actions">${go("practice", "Practice") + go("resources", "Reading list") + go("offline", "Offline") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
+  `<div class="wrap row">${logo}<div class="actions">${go("practice", "Practice") + go("resources", "Reading list") + go("offline", "Offline") + ext(repo, "GitHub") + go("community", "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
 function hero() {
   const started = state.last || state.done.length;
   return `<section class="hero"><div class="wrap">
@@ -303,7 +325,7 @@ function catalogue(mode) {
       ? ""
       : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
   return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}${mode === "project" ? designBanner(mediaAPI()) : ""}
- <div class="row catalogue">${mode === "path" ? `<h2>${title}</h2>` : "<h2>All topics</h2>"}
+ <div class="row catalogue">${mode === "path" ? `<div class="route-choice"><h2>${title}</h2>${go("workshops", icon(GraduationCap, 17) + "Guided workshops " + icon(ArrowRight, 15))}</div>` : "<h2>All topics</h2>"}
  <div class="actions filters">
  ${mode === "lab" ? `<select aria-label="Lab dimensions" id="dimension">${["all", "2D", "3D"].map((d) => `<option value="${d}" ${dimension === d ? "selected" : ""}>${d === "all" ? "2D & 3D" : d}</option>`).join("")}</select>` : ""}
  <select aria-label="Study year" id="year">${[0, 1, 2, 3, 4].map((n) => `<option value="${n}" ${n === year ? "selected" : ""}>${n ? "Year " + n : "All years"}</option>`).join("")}</select>
@@ -511,6 +533,23 @@ function learning() {
    .join("")}
  </div><div>
  <div class="panel"><h3>Practice sets</h3><p>${Object.values(state.scores).reduce((n, row) => n + row.count, 0)} completed · ${state.sets.filter((row) => row.answers.includes(null)).length} in progress</p>${go("practice", "Choose a set" + icon(ArrowRight, 16), "btn small")}</div>
+ <div class="panel"><h3>Guided workshops</h3>
+ <p>${state.predictions.length} of 40 predictions solved. Compare two experiments side by side.</p>
+ ${workshops
+   .filter((w) => solved(w, state) > 0)
+   .map((w) =>
+     go(
+       "workshop/" + w.slug,
+       icon(solved(w, state) === 4 ? CircleCheck : GraduationCap, 18) +
+         w.title +
+         " · " +
+         solved(w, state) +
+         "/4",
+       "entry",
+     ),
+   )
+   .join("")}
+ ${go("workshops", "Choose a workshop " + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Spaced practice</h3>
  <p>Revisit lessons with fresh numbers and longer intervals as you improve.</p>
  ${go("review", "Review queue (" + queue(state).due.length + " due)" + icon(ArrowRight, 16), "btn small")}</div>
@@ -551,7 +590,7 @@ function learning() {
    go("labs", "Record your first experiment " + icon(ArrowRight, 16))
  }
  <h2>Study together</h2><p>Ask about a tricky calculation or compare your results with other learners. Posting requires a GitHub account.</p>
- ${ext(forum, "Community discussions")}</div></div></section>`;
+ ${go("community", "Community and partner activities")}</div></div></section>`;
 }
 function resources() {
   return `<section class="wrap section narrow">${back()}<h1>Reading list</h1><p>Go deeper with an open textbook, a lecture or a programming guide.</p>
@@ -579,6 +618,9 @@ function render(stay = false) {
   stopSpeech();
   const [locationPath, params] = location.hash.slice(2).split("?");
   const [route, id] = locationPath.split("/");
+  const workshop = route === "workshop" && workshops.find((w) => w.slug === id);
+  const pair =
+    route === "compare" && comparisons.find((t) => String(t.id) === id);
   const cap =
     route === "capstone" ? capstones.find((c) => String(c.id) === id) : null;
   const lab = route === "lab" ? labs.find((l) => String(l.id) === id) : null;
@@ -595,6 +637,15 @@ function render(stay = false) {
   if (!route || route === "labs" || route === "projects") {
     mode = route === "labs" ? "lab" : route === "projects" ? "project" : "path";
     view = catalogue(mode);
+  } else if (route === "workshops" || workshop || pair) {
+    view = workshop
+      ? workshopPage(workshop, mediaAPI())
+      : pair
+        ? comparisonPage(pair, mediaAPI(), params)
+        : workshopList(mediaAPI(), params);
+    active = "study";
+  } else if (route === "community") {
+    view = community(mediaAPI(), params);
   } else if (route === "capstones" || cap) {
     view = cap ? designPage(cap, mediaAPI()) : designList(mediaAPI());
     active = "projects";
@@ -649,6 +700,8 @@ function render(stay = false) {
   header(active);
   main.innerHTML = view;
   updateConnection();
+  if (pair) dispose = mountComparison($("#compare"), pair, params, mediaAPI());
+  if ($("#community")) mountCommunity($("#community"), mediaAPI());
   if ($("#downloads")) dispose = mountOffline($("#downloads"), mediaAPI());
   if (cap) dispose = mountDesign($("#design"), cap, params, mediaAPI());
   if ($("#reference")) setupHandbook($("#reference"), mediaAPI(), params);

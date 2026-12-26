@@ -1,3 +1,5 @@
+import { fromLab } from "../workshops/model.js";
+import { Columns2 } from "lucide";
 import {
   ArrowUpFromLine,
   Check,
@@ -18,6 +20,7 @@ export function labTools(lab, icon, state) {
   return `<div class="lab-tools">
  <div class="actions">
  <button id="record" class="btn primary small">${icon(Plus, 17)} Record run</button>
+ <a class="btn small" id="compare-lab">${icon(Columns2, 16)} Compare setups</a>
  <button class="btn small" id="share">${icon(Link, 16)} Copy setup link</button>
  </div><small id="record-status" role="status"></small>
  <input hidden aria-label="Setup link" readonly type="text" id="copy-url">
@@ -216,9 +219,14 @@ export function bindTools(lab, api) {
     else delete state.labNotes[lab.id];
     persist();
   };
+  const compareLink = () => {
+    $("#compare-lab").href = "#/" + fromLab(lab.id, get());
+  };
   render();
+  compareLink();
   return () => {
     if (!root.isConnected) return;
+    compareLink();
     test.textContent = "";
     $("#copy-url").hidden = true;
     speak("");
