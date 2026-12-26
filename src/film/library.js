@@ -199,6 +199,7 @@ export function filmView(p, api) {
     <div class="actions under-film">
      ${!watched && time > 1 ? `<button id="resume-film" class="btn primary small">${icon(Play, 15)}Resume at ${clock(time)}</button>` : ""}
      <button id="watched" class="btn small" aria-pressed="${watched}">${watchedLabel(watched, icon)}</button>
+     <button class="link" data-jump="film-text">${icon(BookOpen, 16)}Transcript</button>
      <a download class="link" href="${base}.mp4">${icon(Download, 16)}MP4</a><a download class="link" href="${base}.vtt">Captions</a>
     </div>
    </div>
