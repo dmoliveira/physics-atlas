@@ -99,6 +99,12 @@ Each [model](src/capstones/models) exports a standalone function of three number
 
 The [lab challenges](src/experiments/challenges.js) fix one control and check the displayed outcome. Provide a reachable reference solution, a hint and a different default setup. Preserve input order and stored units. [Setup links](src/experiments/settings.js) accept only validated control values. Keep notes, saved runs and other student data out of these links.
 
+## Workshop comparisons
+
+Each [workshop](src/workshops/catalog.js) contains four lab IDs, one question and extension per lab, an original pair and one highlighted reading. Change exactly one physical control between the original setups. Anchor questions to their stated inputs so students can run other trials without changing the answer. The [player](src/workshops/player.js) uses the existing lab renderer and calculations. Camera angles affect both drawings and never enter the table.
+
+Check both values against a separate calculation in the [reference tests](tests/workshops.test.js). Preserve lab IDs used in links and progress exports. The [partner activity](src/workshops/community.js) builds a template from public prompts. Never insert private notes, scores or backup data into it.
+
 ## Offline editions
 
 Use `npm run build` followed by `npm run preview` for the real [offline manager](src/offline). The development server deliberately skips registration. The [inventory builder](scripts/offline.js) groups every output file, checks the allowlist and records byte sizes and SHA-256 digests. Keep paths relative to the deployed base URL. After changing the app mark, regenerate the PNG icons with `node scripts/app-icons.js`.

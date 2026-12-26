@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://dmoliveira.github.io/physics-atlas/"><strong>Explore Physics Atlas</strong></a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/videos">Videos &amp; audio</a> ·
+  <a href="https://dmoliveira.github.io/physics-atlas/#/workshops">Workshops</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/practice">Practice</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/learning">My learning</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/projects">Projects</a> ·
@@ -27,6 +28,22 @@ Set the [projectile lab](https://dmoliveira.github.io/physics-atlas/#/lab/1) to 
 | [![Rocket launch](public/art/1.webp)](https://dmoliveira.github.io/physics-atlas/#/lesson/units) | [![Curling waves and two tones](public/art/3.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/3) | [![Satellite in orbit](public/art/9.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/9) |
 | :-- | :-- | :-- |
 | **[Start with the basics](https://dmoliveira.github.io/physics-atlas/#/lesson/units)** · Convert a robot’s motion from pixels to centimetres. | **[Hear interference](https://dmoliveira.github.io/physics-atlas/#/lab/3)** · Mix two tones, then listen for beats. | **[Rotate an orbit](https://dmoliveira.github.io/physics-atlas/#/lab/9)** · Drag a 3D scene and test what controls a satellite’s period. |
+
+## 🧑‍🔬 Ten guided workshops
+
+[![Two learners testing a robotic arm at a mountain observatory](public/art/workshops.webp)](https://dmoliveira.github.io/physics-atlas/#/workshops)
+
+Each workshop has four questions, two linked simulations per question and a project to take away. **[Compare the launches](https://dmoliveira.github.io/physics-atlas/#/compare/1)** from the opening example. Predict the change in peak height, play the scenes together, then compare A, B and B − A in the table. Try a new angle and share the resulting settings. Add the pair to your lab notebook, or download a labelled PNG and CSV.
+
+| Start here | Compare | Keep exploring |
+| --- | --- | --- |
+| [Your first motion model](https://dmoliveira.github.io/physics-atlas/#/workshop/first-model) | [A robot turns north](https://dmoliveira.github.io/physics-atlas/#/compare/13) | [Game engine physics](https://dmoliveira.github.io/physics-atlas/#/workshop/game-physics) |
+| [Tame a vibrating machine](https://dmoliveira.github.io/physics-atlas/#/workshop/vibration) | [Step size and artificial energy](https://dmoliveira.github.io/physics-atlas/#/compare/30) | [From strings to samples](https://dmoliveira.github.io/physics-atlas/#/workshop/audio) |
+| [Prototype sensor electronics](https://dmoliveira.github.io/physics-atlas/#/workshop/electronics) | [Change a charging time](https://dmoliveira.github.io/physics-atlas/#/compare/4) | [Build a robot arm](https://dmoliveira.github.io/physics-atlas/#/workshop/robotics) |
+| [Design a pocket spectrometer](https://dmoliveira.github.io/physics-atlas/#/workshop/optics) | [Change the line density](https://dmoliveira.github.io/physics-atlas/#/compare/39) | [Plan a planet search](https://dmoliveira.github.io/physics-atlas/#/workshop/night-sky) |
+| [From clocks to qubits](https://dmoliveira.github.io/physics-atlas/#/workshop/modern) | [Change a relative phase](https://dmoliveira.github.io/physics-atlas/#/compare/31) | [Run a research station](https://dmoliveira.github.io/physics-atlas/#/workshop/station) |
+
+On a small screen, choose **Hide inputs** to see both animations together. A 3D comparison lets you rotate both views at once. Use **Original pair** to return to the prediction or **Open full lab** to investigate a single setup.
 
 ## 🎬 Watch, calculate, try
 
@@ -134,7 +151,7 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, capstone trials and tasks, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 📥 Take a course offline
 
@@ -145,6 +162,8 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 Downloads are optional. Use a recent browser with site storage enabled over HTTPS or localhost. Your browser can reclaim space. Keep a separate JSON backup of your progress. External references and discussions require a connection.
 
 ## 💬 Learn with others
+
+Try the [partner activity](https://dmoliveira.github.io/physics-atlas/#/community?topic=robotics&lab=18). Choose any of 40 experiments, copy a discussion starter and fill in your observations. The template includes a reproducible comparison link. Posting is always a separate choice on GitHub.
 
 - [Ask a question](https://github.com/dmoliveira/physics-atlas/discussions/categories/q-a) with the lesson link, assumptions and the step where you got stuck.
 - [Show your project](https://github.com/dmoliveira/physics-atlas/discussions/categories/show-and-tell) with a plot, a result and one limitation.
