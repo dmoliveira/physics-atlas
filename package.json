@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=./",
+    "build": "vite build --base=./ && node scripts/offline.js",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
     "test:figures": "node tests/figures.js",
@@ -14,7 +14,8 @@
     "test:media": "node tests/playback.js",
     "films": "node scripts/films.js",
     "posters": "node scripts/posters.js",
-    "books": "node scripts/workbooks.js"
+    "books": "node scripts/workbooks.js",
+    "test:offline": "node tests/offline.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
