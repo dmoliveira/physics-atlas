@@ -29,6 +29,16 @@ def video(file, narrated=False):
         assert (track['width'], track['height']) == (1280, 720), file
         assert any(t['codec_name'] == 'aac' for t in info), file
         assert abs(seconds - sound(file)) < 0.25, file
+        timing = json.loads((Path('src/film/times') / (file.stem + '.json')).read_text())
+        frames = timing['frames']
+        segments = json.loads(check_output([
+            'ffprobe','-v','error','-show_chapters','-of','json',str(file)
+        ]))['chapters']
+        assert len(segments) == 7 and len(frames) == 8, file
+        for i, chapter in enumerate(segments):
+            assert abs(float(chapter['start_time']) - frames[i] / timing['fps']) < .01, file
+            assert abs(float(chapter['end_time']) - frames[i+1] / timing['fps']) < .01, file
+        assert abs(seconds - frames[-1] / timing['fps']) < .01, file
     else:
         assert seconds == 18 and len(info) == 1, file
     run(['ffmpeg', '-v', 'error', '-xerror', '-threads', '2', '-i', str(file),
