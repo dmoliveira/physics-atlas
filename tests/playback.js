@@ -1,3 +1,4 @@
+import { filmQuestions } from "../src/film/prompts.js";
 import { capstones } from "../src/capstones/catalog.js";
 import { designURL } from "../src/capstones/records.js";
 // Separate from the navigation test so CI runners can use a browser
@@ -36,7 +37,21 @@ try {
           v.muted = true;
           v.textTracks[0].mode = "showing";
         });
+        if (f.id === 24) await page.locator("#pause-checks").check();
         await page.locator('.chapters [data-seek="2"]').click();
+        if (f.id === 24) {
+          await page.locator("#film-problem h3").waitFor();
+          assert.ok(await video.evaluate((v) => v.paused));
+          await page
+            .locator(
+              '[data-film-choice="' + filmQuestions(f.id)[0].correct + '"]',
+            )
+            .click();
+          await page.locator("#film-response .success").waitFor();
+          await page.locator("#pause-checks").uncheck();
+          await page.locator("#film-continue").click();
+          await page.locator("#film-problem").waitFor({ state: "hidden" });
+        }
         await page.waitForFunction(() => {
           const v = document.querySelector("#feature");
           return (
@@ -114,7 +129,7 @@ try {
       console.log(
         engine.name(),
         items.length,
-        "films and caption tracks, playback, resume, lab settings and seven lab clips passed",
+        "films and caption tracks, playback, question pauses, resume, lab settings and seven lab clips passed",
       );
     } finally {
       await browser.close();

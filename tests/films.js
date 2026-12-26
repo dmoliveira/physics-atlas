@@ -1,3 +1,4 @@
+import { filmQuestions } from "../src/film/prompts.js";
 import assert from "node:assert/strict";
 import { stories } from "../src/film/stories.js";
 
@@ -36,6 +37,27 @@ export async function filmTour(page, visit) {
         await $("#film-text").evaluate((el) => el === document.activeElement),
       );
     }
+    for (const [i, q] of filmQuestions(f.id).entries()) {
+      const button = '[data-checkpoint="' + i + '"]';
+      await click(button);
+      assert.equal(await $(button).getAttribute("aria-expanded"), "true");
+      assert.equal(await $("#film-problem > p").textContent(), q.prompt);
+      await click('[data-film-choice="' + ((q.correct + 1) % 3) + '"]');
+      await $("#film-response .retry").waitFor();
+      await click("#film-hint");
+      assert.ok((await $("#film-response").textContent()).includes(q.why));
+      assert.equal(await $("#film-count").textContent(), i + " / 2 solved");
+      await click('[data-film-choice="' + q.correct + '"]');
+      await $("#film-response .success").waitFor();
+      assert.equal(await $("#film-count").textContent(), i + 1 + " / 2 solved");
+      assert.ok(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= innerWidth,
+        ),
+      );
+      await click("#film-continue");
+      assert.equal(await $(button).getAttribute("aria-expanded"), "false");
+    }
     const initial = await $("#film-x").textContent();
     await $("#film-input").press("Home");
     if ((await $("#film-x").textContent()) === initial)
@@ -46,12 +68,23 @@ export async function filmTour(page, visit) {
   }
   await click('[data-save="film/24"]');
   await click("#watched");
+  await $("#pause-checks").check();
   await page.reload();
   await $("#watched").waitFor();
   assert.equal(await $("#watched").getAttribute("aria-pressed"), "true");
+  assert.ok(await $("#pause-checks").isChecked());
+  assert.equal(await $("#film-count").textContent(), "2 / 2 solved");
+  assert.equal(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem("physics-atlas.v1")).filmChecks.length,
+    ),
+    48,
+  );
+  await $("#pause-checks").uncheck();
   await visit("bookmarks", "Bookmarks");
   assert.equal(await $(".bookmark [href='#/film/24']").count(), 1);
   console.log(
-    "All 24 films, 168 chapters, captions, linked labs, interactive plots and watch state passed",
+    "All 24 films, 168 chapters, 48 questions with retry, captions, linked labs, interactive plots and watch state passed",
   );
 }

@@ -78,6 +78,8 @@ Pass one or more lesson slugs, use `--missing` for new lessons, or omit the argu
 
 The [story collections](src/film) supply both the spoken text and the site transcript. Films 1–20 follow the permanent path IDs and alternate between two labs. Films 21–24 each follow one capstone. Each film has a question, five experiments and a calculation with a matching curve. Keep the five sets of inputs on the control grids.
 
+Write [two prediction questions](src/film/prompts.js) for each film. They appear before the third and sixth scenes, with progress stored under the film ID and zero-based scene number. Use distinct plausible alternatives, explain the physics, and supply all numbers needed for a student using just the transcript. The browser suite checks every option group and the media suite checks pausing and resuming on a real chapter boundary.
+
 Use the same Kokoro environment as above. For one film, run the following from the repository root.
 
 ```sh

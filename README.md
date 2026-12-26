@@ -49,6 +49,8 @@ On a small screen, choose **Hide inputs** to see both animations together. A 3D 
 
 The [media library](https://dmoliveira.github.io/physics-atlas/#/videos) has 24 original films in 168 chapters, 40 short experiment previews and 160 spoken introductions. Each film includes seven chapters, English captions, a transcript, a draggable calculation and links that reproduce the settings on screen. You can download the MP4 and captions separately.
 
+**Make a prediction before the next scene.** Open either question under the player, or turn on **Pause for unanswered questions** while watching in the page. The 48 questions work with the transcript alone. For example, [watch a simulated planet cross a star](https://dmoliveira.github.io/physics-atlas/#/film/24), predict how tripling the telescope diameter changes the signal-to-noise ratio, then [test the prediction](https://dmoliveira.github.io/physics-atlas/#/capstone/4). Answers include an explanation. Watching a film and solving its questions earn separate progress.
+
 | Start with a question | Watch | Try it yourself |
 | --- | --- | --- |
 | Which throw clears the wall? | [Two arcs, one landing](https://dmoliveira.github.io/physics-atlas/#/film/1) | [Compare launches at 25 m/s](https://dmoliveira.github.io/physics-atlas/#/lab/1?a=25&b=30) |
@@ -151,7 +153,7 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or p
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, film questions and pause preference, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 📥 Take a course offline
 

@@ -83,6 +83,7 @@ try {
       if (route.startsWith("project/"))
         await p.waitForSelector("#tutorial pre");
       if (route.startsWith("set?")) await p.waitForSelector("#set-question");
+      if (route === "film/24") await p.locator('[data-checkpoint="0"]').click();
       if (route === "offline") await p.waitForSelector(".pack");
       await p.evaluate(() => document.fonts.ready);
       const result = await p.evaluate(async (tags) => {
