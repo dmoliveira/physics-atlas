@@ -1,3 +1,4 @@
+import { cleanSets } from "./study/sets.js";
 import { cleanRuns } from "./experiments/settings.js";
 import { lessons, paths } from "./course.js";
 import { labs } from "./labs.js";
@@ -44,6 +45,7 @@ export function clean(raw) {
   );
   return {
     version: 1,
+    ...cleanSets(raw),
     watched,
     videoTime,
     saved: select(raw.saved, saveKeys),
