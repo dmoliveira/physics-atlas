@@ -300,9 +300,15 @@ export function scene(c, id, a, b, t, yaw, pitch) {
         circle(187 + 104 * d(u), 182, r * 104, "#051323"),
       );
       text("Sky view", 185, 367, dim, 19, "center");
-      frame(410, 82, 340, 208, fmt(duration) + " h", "Relative flux");
+      frame(410, 82, 340, 208, "+7 h", "Relative flux");
+      text("−7 h", 410, 318, dim, 18);
+      text("Midpoint", 580, 318, dim, 17, "center");
+      // All crossings use a common 14-hour plot, so a longer transit visibly broadens.
+      const timeAt = (s) => 580 + (340 * (s - 0.5) * b) / 10;
+      line(410, 94, timeAt(0), 94, mint, 3);
+      line(timeAt(1), 94, 750, 94, mint, 3);
       const span = r < 0.1 ? 0.012 : 0.1;
-      const at = (s) => [410 + 340 * s, 94 + (M.eclipse(r, d(s)) * 196) / span];
+      const at = (s) => [timeAt(s), 94 + (M.eclipse(r, d(s)) * 196) / span];
       series(at, mint, 3, 500);
       const [x, y] = at(u);
       line(x, 76, x, 293, "#ffce7280");

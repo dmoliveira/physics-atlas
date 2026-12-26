@@ -469,7 +469,7 @@ export function newExperiments(lab) {
     ),
     lab(
       "Fourier synthesis",
-      "s(t) = 4/π Σ sin(2πnt) / n  for odd n",
+      "s(t) = 4/π Σ sin(2πnf₀t) / n  for odd n",
       [
         ["Odd terms", "", 1, 12, 1, 4],
         ["Fundamental", "Hz", 1, 4, 1, 1],
@@ -484,7 +484,7 @@ export function newExperiments(lab) {
         [3, 1, "Add the third and fifth harmonics at smaller amplitudes."],
         [10, 1, "More terms sharpen the jump but a local overshoot remains."],
       ],
-      "The mint sum uses a one-second time window. Each odd harmonic has amplitude inversely proportional to its index. The dashed target is a symmetric square wave. Gold bars show the individual component amplitudes.",
+      "The mint sum uses a one-second time window. The fundamental frequency is f₀. Each odd harmonic has amplitude inversely proportional to its index. The dashed target is a symmetric square wave. Gold bars show the individual component amplitudes.",
     ),
     lab(
       "Junction current",
