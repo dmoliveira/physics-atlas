@@ -1,3 +1,4 @@
+import { workshops } from "./workshops/catalog.js";
 import { capstones } from "./capstones/catalog.js";
 import { cleanDesigns } from "./capstones/records.js";
 import { cleanSets } from "./study/sets.js";
@@ -8,6 +9,8 @@ const filmIds = [...paths.map((p) => p.id), ...capstones.map((c) => c.film)];
 const lessonKeys = lessons.map((l) => l.slug);
 const projectKeys = paths.map((p) => "project/" + p.id);
 const saveKeys = [
+  ...workshops.map((w) => "workshop/" + w.slug),
+  ...labs.map((l) => "compare/" + l.id),
   ...lessonKeys.map((k) => "lesson/" + k),
   ...projectKeys,
   ...paths.map((p) => "path/" + p.id),
@@ -48,6 +51,10 @@ export function clean(raw) {
     version: 1,
     ...cleanSets(raw),
     designs: cleanDesigns(raw.designs),
+    predictions: select(
+      Array.isArray(raw.predictions) ? raw.predictions : [],
+      labs.map((l) => l.id),
+    ),
     watched,
     videoTime,
     saved: select(raw.saved, saveKeys),
