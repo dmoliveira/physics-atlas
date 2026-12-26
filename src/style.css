@@ -1383,6 +1383,8 @@ select:hover {
   transform: translateX(-50%);
   display: grid;
   width: 244px;
+  max-height: calc(100dvh - 92px);
+  overflow: auto;
   padding: 9px;
   border-radius: 14px;
   background: #101c2c;
@@ -1425,6 +1427,8 @@ select:hover {
     justify-content: space-between;
   }
   .study-menu > div {
+    max-height: none;
+    overflow: visible;
     position: static;
     transform: none;
     box-shadow: none;

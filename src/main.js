@@ -1,3 +1,4 @@
+import { titles as debugTitles } from "./debug/titles.js";
 import { validCheckpoints } from "./film/prompts.js";
 import { workshops, comparisons } from "./workshops/catalog.js";
 import { solved } from "./workshops/model.js";
@@ -13,7 +14,7 @@ import {
   communityRecord,
   mountCommunity,
 } from "./workshops/community.js";
-import { GraduationCap } from "lucide";
+import { GraduationCap, CodeXml } from "lucide";
 import { offlinePage, mountOffline } from "./offline/page.js";
 import { capstones } from "./capstones/catalog.js";
 import { designProgress } from "./capstones/records.js";
@@ -168,6 +169,13 @@ const records = studyPaths
       i: FlaskConical,
     })),
     {
+      url: "debug/" + p.id,
+      title: debugTitles[p.id],
+      type: "Debug the model",
+      words: p.title + " JavaScript repair code programming",
+      i: CodeXml,
+    },
+    {
       url: "project/" + p.id,
       title: p.project,
       type: "Project",
@@ -177,6 +185,15 @@ const records = studyPaths
   ])
   .concat(
     filmRecords,
+    [
+      {
+        url: "debug",
+        title: "Debug the model",
+        type: "Programming exercises",
+        words: "repair JavaScript tests code",
+        i: CodeXml,
+      },
+    ],
     handbookRecords,
     designRecords,
     activityRecords,
@@ -252,7 +269,7 @@ function header(active) {
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
  <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
- <div>${go("workshops", icon(GraduationCap, 17) + "Guided workshops") + go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list") + go("offline", icon(Download, 17) + "Offline downloads")}</div></details>
+ <div>${go("workshops", icon(GraduationCap, 17) + "Guided workshops") + go("debug", icon(CodeXml, 17) + "Debug the model") + go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list") + go("offline", icon(Download, 17) + "Offline downloads")}</div></details>
  <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
  <a href="#/community" ${active === "community" ? 'aria-current="page"' : ""}>Community</a></nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
@@ -330,7 +347,7 @@ function catalogue(mode) {
       ? ""
       : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
   return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}${mode === "project" ? designBanner(mediaAPI()) : ""}
- <div class="row catalogue">${mode === "path" ? `<div class="route-choice"><h2>${title}</h2>${go("workshops", icon(GraduationCap, 17) + "Guided workshops " + icon(ArrowRight, 15))}</div>` : "<h2>All topics</h2>"}
+ <div class="row catalogue">${mode === "path" ? `<div class="route-choice"><h2>${title}</h2>${go("workshops", icon(GraduationCap, 17) + "Guided workshops " + icon(ArrowRight, 15))}</div>` : mode === "project" ? `<div class="route-choice"><h2>All topics</h2>${go("debug", icon(CodeXml, 17) + "Debug the model " + icon(ArrowRight, 15))}</div>` : "<h2>All topics</h2>"}
  <div class="actions filters">
  ${mode === "lab" ? `<select aria-label="Lab dimensions" id="dimension">${["all", "2D", "3D"].map((d) => `<option value="${d}" ${dimension === d ? "selected" : ""}>${d === "all" ? "2D & 3D" : d}</option>`).join("")}</select>` : ""}
  <select aria-label="Study year" id="year">${[0, 1, 2, 3, 4].map((n) => `<option value="${n}" ${n === year ? "selected" : ""}>${n ? "Year " + n : "All years"}</option>`).join("")}</select>
@@ -362,7 +379,7 @@ function lessonList(p, current) {
    .map((l) => rowFor("lab/" + l.id, state.challenges.includes(l.id)))
    .join(
      "",
-   )}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}
+   )}${rowFor("debug/" + p.id, state.repairs.includes(p.id))}${rowFor("project/" + p.id, state.projects.includes("project/" + p.id))}
  ${go("practice?scope=p" + p.id, icon(Target, 22) + "<span><strong>Practise this path</strong><small>Quiz or printable worksheet</small></span>" + icon(ChevronRight), "entry")}</div>`;
 }
 function pathView(p) {
@@ -448,6 +465,9 @@ function projectView(p) {
  <div class="row">${pathHeader(p)}${save(url)}</div><h1>${p.project}</h1>
  <ol class="steps">${p.milestones.map((m, j) => `<li><b>${["Predict", "Build & test", "Explain"][j]}</b><p>${m}</p></li>`).join("")}</ol>
  <section class="panel" id="tutorial"></section>
+ <h2>Debug the model</h2>
+ <p>Repair one expression, compare the curves and test 25 input pairs.</p>
+ ${rowFor("debug/" + p.id, state.repairs.includes(p.id))}
  <div class="callout"><h3>Share your findings</h3><p>Post your assumptions, a graph or a short code sample, and one result that surprised you. Remove any private data before sharing.</p>
  ${ext(forum + "/new?category=show-and-tell", "Show and tell")}</div>
  <button class="btn primary" data-action="project">${icon(Check)}${state.projects.includes(url) ? "Completed · Undo" : "Mark project complete"}</button>
@@ -558,6 +578,16 @@ function learning() {
    )
    .join("")}
  ${go("workshops", "Choose a workshop " + icon(ArrowRight, 16), "btn small")}</div>
+ <div class="panel"><h3>Debug the model</h3>
+ <p>${state.repairs.length} of ${paths.length} programs repaired. Resume an expression or start a new challenge.</p>
+ ${studyPaths
+   .filter(
+     (p) =>
+       Object.hasOwn(state.programs, p.id) && !state.repairs.includes(p.id),
+   )
+   .map((p) => rowFor("debug/" + p.id))
+   .join("")}
+ ${go("debug", "Programming exercises " + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Spaced practice</h3>
  <p>Revisit lessons with fresh numbers and longer intervals as you improve.</p>
  ${go("review", "Review queue (" + queue(state).due.length + " due)" + icon(ArrowRight, 16), "btn small")}</div>
@@ -645,6 +675,13 @@ function render(stay = false) {
   if (!route || route === "labs" || route === "projects") {
     mode = route === "labs" ? "lab" : route === "projects" ? "project" : "path";
     view = catalogue(mode);
+  } else if (route === "debug" && (!id || unit)) {
+    active = "study";
+    view = `<section class="wrap section debug">
+      ${unit ? back("debug", "Debug the model") + pathHeader(unit) : back("projects", "Projects")}
+      <div class="row"><h1>${unit ? debugTitles[unit.id] : "Debug the model"}</h1>${unit ? save("debug/" + unit.id) : ""}</div>
+      <div id="debug-page"><p role="status">Loading exercises…</p></div>
+    </section>`;
   } else if (route === "workshops" || workshop || pair) {
     view = workshop
       ? workshopPage(workshop, mediaAPI())
@@ -719,6 +756,19 @@ function render(stay = false) {
   if ($("#shelf")) loadLibrary(mediaAPI());
   if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
   if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
+  const editor = $("#debug-page");
+  if (editor) {
+    const pathId = unit?.id;
+    import("./debug/view.js")
+      .then(({ mountDebug }) => {
+        if (editor.isConnected) mountDebug(editor, pathId, mediaAPI(), params);
+      })
+      .catch(() => {
+        if (editor.isConnected)
+          editor.textContent =
+            "The editor could not load. Reload when connected or check your offline download.";
+      });
+  }
   const media = $("main audio,main video:not(#feature)");
   if (media)
     media.addEventListener("error", () => {

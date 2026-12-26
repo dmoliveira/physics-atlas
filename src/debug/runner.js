@@ -39,7 +39,9 @@ export function sweep(p, run, iy) {
   const [start] = p.x.values,
     end = p.x.values.at(-1);
   const xs = new Set(p.x.values);
-  for (let i = 1; i < 160; i++) xs.add(start + ((end - start) * i) / 160);
+  // The launch exercise begins with a rapidly oscillating degree/radian error.
+  const steps = p.id === 1 ? 640 : 160;
+  for (let i = 1; i < steps; i++) xs.add(start + ((end - start) * i) / steps);
   return [...xs]
     .sort((a, b) => a - b)
     .map((x) => measure(p, run.program, x, p.y.values[iy]));

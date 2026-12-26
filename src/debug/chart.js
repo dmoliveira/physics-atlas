@@ -28,8 +28,12 @@ export function compareChart(problem, run, iy, ix) {
     r.target,
     ...(visible(r.value) ? [r.value] : []),
   ]);
-  const max = Math.max(...span, 0),
+  let max = Math.max(...span, 0),
     min = Math.min(...span, 0);
+  if (max === min) {
+    max += 1;
+    min -= 1;
+  }
   const gap = Math.max(1e-9, (max - min) * 0.065),
     high = max + gap,
     low = min - gap;
@@ -41,7 +45,8 @@ export function compareChart(problem, run, iy, ix) {
     shown = marks[ix];
   let grid = "";
   for (let i = 0; i <= 4; i++) {
-    const n = max + ((min - max) * i) / 4;
+    const raw = max + ((min - max) * i) / 4;
+    const n = Math.abs(raw) < (max - min) * 0.001 ? 0 : raw;
     grid += `<path class="gridline" d="M${left} ${Y(n)} H${right}" />
    <text x="${left - 12}" y="${Y(n) + 6}" text-anchor="end">${tick(n)}</text>`;
   }

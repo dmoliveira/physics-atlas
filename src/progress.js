@@ -1,3 +1,4 @@
+import { maxLength } from "./debug/titles.js";
 import { validCheckpoints } from "./film/prompts.js";
 import { workshops } from "./workshops/catalog.js";
 import { capstones } from "./capstones/catalog.js";
@@ -9,7 +10,9 @@ import { labs } from "./labs.js";
 const filmIds = [...paths.map((p) => p.id), ...capstones.map((c) => c.film)];
 const lessonKeys = lessons.map((l) => l.slug);
 const projectKeys = paths.map((p) => "project/" + p.id);
+const codeIDs = paths.map((p) => p.id);
 const saveKeys = [
+  ...codeIDs.map((id) => "debug/" + id),
   ...workshops.map((w) => "workshop/" + w.slug),
   ...labs.map((l) => "compare/" + l.id),
   ...lessonKeys.map((k) => "lesson/" + k),
@@ -50,6 +53,12 @@ export function clean(raw) {
   );
   return {
     version: 1,
+    repairs: select(Array.isArray(raw.repairs) ? raw.repairs : [], codeIDs),
+    programs: Object.fromEntries(
+      codeIDs
+        .filter((id) => typeof raw.programs?.[id] === "string")
+        .map((id) => [id, raw.programs[id].slice(0, maxLength)]),
+    ),
     filmChecks: select(
       Array.isArray(raw.filmChecks) ? raw.filmChecks : [],
       validCheckpoints,
