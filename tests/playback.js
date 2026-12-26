@@ -1,3 +1,5 @@
+import { capstones } from "../src/capstones/catalog.js";
+import { designURL } from "../src/capstones/records.js";
 // Separate from the navigation test so CI runners can use a browser
 // without licensed H.264/AAC codecs. This script requires both codecs.
 import { chromium, webkit } from "playwright";
@@ -20,7 +22,9 @@ try {
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.stack));
       const items = process.env.ATLAS_URL
-        ? stories.filter((f) => [1, 3, 13, 18, 20].includes(f.id))
+        ? stories.filter((f) =>
+            [1, 3, 13, 18, 20, 21, 22, 23, 24].includes(f.id),
+          )
         : stories;
       for (const f of items) {
         await page.goto(base + "#/film/" + f.id);
@@ -61,7 +65,9 @@ try {
         const target = f.scenes[2];
         assert.equal(
           await page.locator("#follow-along .btn").getAttribute("href"),
-          "#/lab/" + target.lab + "?a=" + target.a + "&b=" + target.b,
+          target.settings
+            ? "#/" + designURL(capstones[f.capstone - 1], target.settings)
+            : "#/lab/" + target.lab + "?a=" + target.a + "&b=" + target.b,
         );
         if (f.id === 1) {
           await page.reload();

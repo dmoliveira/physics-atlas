@@ -1,3 +1,4 @@
+import { capstoneTour } from "./capstones.js";
 import { checkHandbook } from "./handbook.js";
 import { checkPractice } from "./practice.js";
 import { exampleTour, exampleOnPhone } from "./examples.js";
@@ -179,9 +180,10 @@ try {
   await filmTour(page, visit);
   await checkPractice(page, visit);
   await checkHandbook(page, visit);
+  await capstoneTour(page, visit);
   assert.deepEqual(errors, []);
   console.log(
-    `All ${lessons.length + paths.length * 2 + labs.length + 15 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
+    `All ${lessons.length + paths.length * 2 + labs.length + 24 + paths.length} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();

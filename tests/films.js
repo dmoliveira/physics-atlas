@@ -7,7 +7,7 @@ export async function filmTour(page, visit) {
   await visit("videos", "Videos & audio");
   assert.equal(await $("#shelf .card").count(), stories.length);
   await $("#media-year").selectOption("2");
-  assert.equal(await $("#shelf .card").count(), 5);
+  assert.equal(await $("#shelf .card").count(), 6);
   await click('[data-kind="clips"]');
   assert.equal(await $("#shelf .card").count(), 10);
   await click('[data-kind="audio"]');
@@ -36,14 +36,14 @@ export async function filmTour(page, visit) {
     await click("#film-reset");
     assert.equal(await $("#film-x").textContent(), initial);
   }
-  await click('[data-save="film/20"]');
+  await click('[data-save="film/24"]');
   await click("#watched");
   await page.reload();
   await $("#watched").waitFor();
   assert.equal(await $("#watched").getAttribute("aria-pressed"), "true");
   await visit("bookmarks", "Bookmarks");
-  assert.equal(await $(".bookmark [href='#/film/20']").count(), 1);
+  assert.equal(await $(".bookmark [href='#/film/24']").count(), 1);
   console.log(
-    "All 20 films, 140 chapters, captions, linked labs, interactive plots and watch state passed",
+    "All 24 films, 168 chapters, captions, linked labs, interactive plots and watch state passed",
   );
 }
