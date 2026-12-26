@@ -32,7 +32,7 @@ try {
         plot,
         i + 1,
         [a, b],
-        (n % 90) / 15,
+        ((n % 90) / 15) * (l.id === 20 ? (b * 1.4) / 6 : 1),
         0.4 + (l.spatial ? n * 0.004 : 0),
       );
       c.fillStyle = "#081625";
@@ -40,7 +40,7 @@ try {
       c.drawImage(plot.canvas, 0, 66);
       c.fillStyle = "#63efcd";
       c.font = "bold 25px sans-serif";
-      c.fillText(l.name, 26, 44);
+      c.fillText(l.name, 26, 44, 355);
       c.textAlign = "right";
       c.fillStyle = "white";
       c.font = "20px sans-serif";
@@ -50,6 +50,7 @@ try {
           .join("     "),
         932,
         44,
+        525,
       );
       c.textAlign = "center";
       c.fillStyle = "#ffbf70";
@@ -59,6 +60,7 @@ try {
           .join("      "),
         480,
         571,
+        904,
       );
       c.fillStyle = "white";
       c.font = "bold 24px sans-serif";
@@ -68,7 +70,11 @@ try {
     };
   });
   for (const i of labs.keys()) {
-    if (process.argv[2] && i + 1 !== Number(process.argv[2])) continue;
+    if (
+      process.argv.length > 2 &&
+      !process.argv.slice(2).includes(String(i + 1))
+    )
+      continue;
     const cmd = spawn(
       "ffmpeg",
       [

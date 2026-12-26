@@ -1,3 +1,4 @@
+import { newExperiments } from "./experiments/catalogue.js";
 // A lab is a physical model, a renderer and a three-shot experiment.
 // Controls are [label, unit, minimum, maximum, step, initial value].
 const { PI, sin, cos, sqrt, exp, asin } = Math;
@@ -241,4 +242,10 @@ export const labs = [
     ],
     "The mirrors move together to the right. The proper interval is one crossing measured in their frame. The lab observer sees the gold diagonal. The animation fits each crossing to the screen.",
   ),
+  ...newExperiments(lab),
 ];
+labs.forEach((l, i) => {
+  l.id = i + 1;
+  l.path = (i % 20) + 1;
+});
+export const labsFor = (id) => labs.filter((l) => l.path === id);
