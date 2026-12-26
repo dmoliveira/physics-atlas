@@ -30,6 +30,20 @@ export function clean(raw) {
     projects: select(raw.projects, projectKeys),
     practice: select(raw.practice, lessonKeys),
     notes,
+    reviews: Object.fromEntries(
+      lessonKeys.flatMap((k) => {
+        const r = raw.reviews?.[k];
+        return r &&
+          Number.isInteger(r.stage) &&
+          r.stage >= -1 &&
+          r.stage < gaps.length &&
+          Number.isSafeInteger(r.due) &&
+          r.due >= 0 &&
+          r.due <= 8640000000000000
+          ? [[k, { stage: r.stage, due: r.due }]]
+          : [];
+      }),
+    ),
     last: lessonKeys.includes(raw.last) ? raw.last : null,
     list: !!raw.list,
   };
@@ -40,4 +54,31 @@ export function empty() {
 export function read() {
   const value = localStorage.getItem(key);
   return value ? clean(JSON.parse(value)) : empty();
+}
+
+// Completing the first successful problem starts the schedule. Solving
+// extra variants on the same day never skips a review interval.
+const gaps = [1, 3, 7, 14, 30, 90, 180, 365];
+const day = 86400000;
+export function schedule(state, slug, correct, now = Date.now()) {
+  const last = state.reviews[slug];
+  if (!correct) {
+    state.reviews[slug] = { due: now, stage: -1 };
+    return;
+  }
+  if (!state.practice.includes(slug)) state.practice.push(slug);
+  if (last?.due > now) return;
+  const stage = Math.min((last?.stage ?? -1) + 1, gaps.length - 1);
+  state.reviews[slug] = { due: now + day * gaps[stage], stage };
+}
+export function queue(state, now = Date.now()) {
+  const started = lessons.filter(
+    (l) =>
+      state.reviews[l.slug] ||
+      state.practice.includes(l.slug) ||
+      state.done.includes(l.slug),
+  );
+  const due = (l) => state.reviews[l.slug]?.due ?? 0;
+  const sorted = started.sort((a, b) => due(a) - due(b));
+  return { started: sorted, due: sorted.filter((l) => due(l) <= now) };
 }

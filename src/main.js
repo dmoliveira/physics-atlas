@@ -34,7 +34,7 @@ import {
 import { lessons, paths, problem, accepts } from "./course.js";
 import { labs } from "./labs.js";
 import { format } from "./draw.js";
-import { clean, empty, read, key } from "./progress.js";
+import { clean, empty, read, key, queue, schedule } from "./progress.js";
 import { mountLab } from "./player.js";
 const $ = (s) => document.querySelector(s);
 const main = $("main"),
@@ -289,9 +289,10 @@ function exercise(l) {
   $("#check").onsubmit = (e) => {
     e.preventDefault();
     const right = accepts($("#check input").value, q.answer);
-    if (right && !state.practice.includes(l.slug)) toggle("practice", l.slug);
+    schedule(state, l.slug, right);
+    persist();
     $("#feedback").innerHTML = right
-      ? `<p class="success">Correct! ${q.steps}</p><button class="link" data-action="another">Try another ${icon(RefreshCw, 16)}</button>`
+      ? `<p class="success">Correct! ${q.steps}</p>${mode === "review" ? '<button class="link" data-action="advance">Continue review ' + icon(ArrowRight, 16) + "</button>" : '<button class="link" data-action="another">Try another ' + icon(RefreshCw, 16) + "</button>"}`
       : '<p class="retry">Try again. Check the units and order of operations, or open the steps below.</p>';
   };
 }
@@ -332,6 +333,22 @@ function savedView() {
      : `<div class="panel empty">${icon(Bookmark, 32)}<h2>Save a place to come back to</h2><p>Use the bookmark icon on a lesson, path, lab or project.</p>${go("", "Browse paths" + icon(ArrowRight), "btn primary")}</div>`
  }</section>`;
 }
+function review() {
+  const { due, started } = queue(state);
+  current = due[0];
+  return `<section class="wrap section narrow">${back("learning", "My learning")}
+  <h1>Spaced practice</h1>
+  ${
+    current
+      ? `<p>${due.length} due · Retrieve the idea before checking your notes.</p>
+  <div class="panel practice"><h2>${current.title}</h2><div id="exercise"></div></div>
+  <div class="finish actions">${go("lesson/" + current.slug, icon(BookOpen) + "Read the lesson")}${go("learning", "Finish for now")}</div>`
+      : `<div class="panel"><h2>${started.length ? "You’re all caught up" : "Start your first review"}</h2>
+    <p>${started.length ? "Next review on " + new Date(state.reviews[started[0].slug].due).toLocaleString() + "." : "Complete a lesson or attempt a practice question to add it to your review queue."}</p>
+    ${go("lesson/" + resume().slug, "Continue learning" + icon(ArrowRight), "btn primary")}</div>`
+  }
+  <h2>How reviews work</h2><p>After a correct answer, you’ll see this topic again in 1, 3, 7, 14, 30, 90, 180 and then 365 days. A missed answer returns the topic to today’s queue. Extra correct answers between reviews keep your next date.</p></section>`;
+}
 function learning() {
   const next = resume(),
     notes = Object.keys(state.notes).filter((k) => state.notes[k]);
@@ -368,6 +385,9 @@ function learning() {
    )
    .join("")}
  </div><div>
+ <div class="panel"><h3>Spaced practice</h3>
+ <p>Revisit lessons with fresh numbers and longer intervals as you improve.</p>
+ ${go("review", "Review queue (" + queue(state).due.length + " due)" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
@@ -446,7 +466,10 @@ function render(stay = false) {
           : projectView(unit);
     active = route === "path" ? "" : route + "s";
   } else if (route === "learning") view = learning();
-  else if (route === "bookmarks") {
+  else if (route === "review") {
+    view = review();
+    active = "learning";
+  } else if (route === "bookmarks") {
     view = savedView();
     active = "learning";
   } else if (route === "resources") view = resources();
@@ -463,8 +486,8 @@ function render(stay = false) {
       '<div class="warning">Storage unavailable. Export your work from My learning before leaving.</div>',
     );
   document.title = ($("h1")?.textContent || "Explore") + " · Physics Atlas";
-  if ($("#exercise")) {
-    exercise(current);
+  if ($("#exercise")) exercise(current);
+  if ($("#notes")) {
     $("#notes").value = state.notes[current.slug] || "";
     $("#notes").oninput = (e) => {
       state.notes[current.slug] = e.target.value;
@@ -612,6 +635,7 @@ document.addEventListener("click", (e) => {
     button.setAttribute("aria-expanded", $("nav").classList.toggle("open"));
   if (action === "search") openSearch();
   if (action === "listen") speak(button);
+  if (action === "advance") render();
   if (action === "another") {
     exercise(current);
     $("#check input").focus();

@@ -1217,3 +1217,6 @@ footer img {
     transition: none !important;
   }
 }
+.columns .panel + .panel {
+  margin-top: 20px;
+}

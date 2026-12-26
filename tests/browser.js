@@ -139,12 +139,13 @@ try {
     projects: "Projects",
     learning: "My learning",
     resources: "Reading list",
+    review: "Spaced practice",
     bookmarks: "Bookmarks",
   }))
     await visit(path, title);
   assert.deepEqual(errors, []);
   console.log(
-    "All 114 routes fit at 360px, all 12 live readouts update and reset",
+    "All 115 routes fit at 360px, all 12 live readouts update and reset",
   );
 } finally {
   await browser.close();
