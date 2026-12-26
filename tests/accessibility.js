@@ -1,0 +1,105 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import axe from "axe-core";
+import { preview } from "vite";
+const server = await preview({ preview: { host: "127.0.0.1", port: 4571 } });
+const base = server.resolvedUrls.local[0] + "#/";
+const pages = [
+  "",
+  "path/1",
+  "lesson/units",
+  "lesson/stellar-radius",
+  "lesson/snell",
+  "lab/9",
+  "lab/1",
+  "labs",
+  "projects",
+  "project/14",
+  "capstones",
+  "capstone/2",
+  "workshops",
+  "workshop/audio",
+  "compare/18",
+  "compare/19?a=500&b=0.2&c=510&d=0.2",
+  "videos",
+  "videos?type=audio",
+  "film/24",
+  "practice",
+  "set?scope=p2&kind=mix&count=4&seed=13",
+  "worksheet?scope=p4&seed=3",
+  "workbooks",
+  "handbook",
+  "handbook/units",
+  "handbook/constants",
+  "learning",
+  "bookmarks",
+  "review",
+  "offline",
+  "community",
+  "resources",
+];
+const keys = [
+  "wcag2a",
+  "wcag2aa",
+  "wcag21a",
+  "wcag21aa",
+  "wcag22aa",
+  "best-practice",
+];
+const browser = await chromium.launch();
+try {
+  const issues = [];
+  for (const width of [1366, 360]) {
+    const p = await browser.newPage({
+      viewport: { width, height: 900 },
+      reducedMotion: "reduce",
+    });
+    await p.addInitScript({ content: axe.source });
+    for (const route of pages) {
+      await p.goto(base + route, { waitUntil: "domcontentloaded" });
+      await p.locator("main h1").waitFor();
+      assert.notEqual(
+        await p.locator("main h1").textContent(),
+        "Page not found",
+        route,
+      );
+      if (route.startsWith("lesson"))
+        await p.waitForSelector("#model-figure svg");
+      if (route.startsWith("worksheet?")) await p.waitForSelector(".paper ol");
+      if (route.startsWith("project/"))
+        await p.waitForSelector("#tutorial pre");
+      if (route.startsWith("set?")) await p.waitForSelector("#set-question");
+      if (route === "offline") await p.waitForSelector(".pack");
+      await p.evaluate(() => document.fonts.ready);
+      const result = await p.evaluate(async (tags) => {
+        const output = await window.axe.run(document, {
+          runOnly: { type: "tag", values: tags },
+          resultTypes: ["violations"],
+        });
+        return output.violations.map(({ id, impact, help, nodes }) => ({
+          id,
+          impact,
+          help,
+          count: nodes.length,
+          nodes: nodes.slice(0, 8).map((n) => ({
+            element: n.target,
+            issue: n.failureSummary,
+            source: n.html.slice(0, 160),
+          })),
+        }));
+      }, keys);
+      if (result.length) {
+        issues.push({ width, route, result });
+        console.error(width, route || "/", JSON.stringify(result));
+      }
+    }
+    console.log(
+      width + "px · " + pages.length + " accessibility scans complete",
+    );
+    await p.close();
+  }
+  assert.equal(issues.length, 0, "Review the accessibility findings above");
+} finally {
+  await browser.close();
+  await server.close();
+}

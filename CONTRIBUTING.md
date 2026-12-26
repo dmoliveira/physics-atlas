@@ -14,9 +14,12 @@ npx playwright install chromium
 npm run test:figures
 npm run test:browser
 npm run test:offline
+npm run test:accessibility
 ```
 
 The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
+
+The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 32 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
 
 ## Where to edit
 

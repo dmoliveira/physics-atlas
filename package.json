@@ -15,7 +15,8 @@
     "films": "node scripts/films.js",
     "posters": "node scripts/posters.js",
     "books": "node scripts/workbooks.js",
-    "test:offline": "node tests/offline.js"
+    "test:offline": "node tests/offline.js",
+    "test:accessibility": "node tests/accessibility.js"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^6.0.0",
@@ -23,6 +24,7 @@
     "lucide": "^1.96.0"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "vite": "^8.4.6"
