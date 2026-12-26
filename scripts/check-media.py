@@ -23,7 +23,7 @@ def sound(file):
 def video(file, narrated=False):
     info = probe(file)
     track = next(track for track in info if track['codec_type'] == 'video')
-    assert track['codec_name'] == 'h264' and track['pix_fmt'] == 'yuv420p', file
+    assert track['codec_name'] == 'h264' and track['pix_fmt'] in ('yuv420p', 'yuvj420p'), file
     seconds = float(track['duration'])
     if narrated:
         assert (track['width'], track['height']) == (1280, 720), file

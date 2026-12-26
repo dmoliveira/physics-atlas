@@ -16,7 +16,7 @@ try {
   });
   page.setDefaultTimeout(7000);
   const errors = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
+  page.on("pageerror", (e) => errors.push(page.url() + " " + e.stack));
   page.on("response", (r) => {
     if (r.status() >= 400) errors.push(r.status() + " " + r.url());
   });
@@ -35,13 +35,17 @@ try {
     );
   }
   await visit("", "Physics in motion.");
-  assert.equal(await $(".cards .card").count(), 12);
+  assert.equal(await $(".cards .card").count(), paths.length);
   await click('[data-filter="Advanced"]');
-  assert.equal(await $(".cards .card").count(), 6);
+  assert.equal(await $(".cards .card").count(), 10);
   await click(".view");
   assert.ok(await $(".list").isVisible());
   await click(".view");
   await click('[data-filter="All"]');
+  await $("#year").selectOption("3");
+  assert.equal(await $(".cards .card").count(), 5);
+  assert.equal(await $(".card [href='#/path/18']").count(), 1);
+  await $("#year").selectOption("0");
   await click('[data-save="path/1"]');
   await click('.card a[href="#/path/1"]');
   await click(".columns .primary");
@@ -71,7 +75,7 @@ try {
   await page.reload();
   assert.equal(await $("#notes").inputValue(), "A scale of <2> & a reminder");
   await visit("learning", "My learning");
-  assert.match(await $(".metrics").innerText(), /1 \/ 72/);
+  assert.match(await $(".metrics").innerText(), /1 \/ 160/);
   assert.equal(
     await $(".columns .entry").first().getAttribute("href"),
     "#/lesson/vectors",
@@ -136,10 +140,13 @@ try {
     await $("#tutorial input").press("ArrowRight");
     assert.notEqual(await $("#tutorial output").innerText(), value);
     assert.match(await $("#tutorial a").getAttribute("href"), /console.log/);
-    await visit("lab/" + p.id, labs[p.id - 1].name);
+    assert.equal(await $(".outline [href^='#/lab/']").count(), 2);
+  }
+  for (const l of labs) {
+    await visit("lab/" + l.id, l.name);
     const old = await $(".measurements").innerText();
     await $("input[type=range]").first().press("ArrowRight");
-    assert.notEqual(await $(".measurements").innerText(), old, p.title);
+    assert.notEqual(await $(".measurements").innerText(), old, l.name);
     await click("#reset");
     assert.equal(await $(".measurements").innerText(), old);
   }
@@ -153,9 +160,16 @@ try {
     bookmarks: "Bookmarks",
   }))
     await visit(path, title);
+  await visit("labs", "Interactive labs");
+  await $("#dimension").selectOption("3D");
+  assert.equal(await $(".card").count(), labs.filter((l) => l.spatial).length);
+  await click('.card [data-save="lab/31"]');
+  await page.reload();
+  await visit("bookmarks", "Bookmarks");
+  assert.equal(await $(".bookmark [href='#/lab/31']").count(), 1);
   assert.deepEqual(errors, []);
   console.log(
-    "All 115 routes fit at 360px, all 12 live readouts update and reset",
+    `All ${lessons.length + paths.length * 2 + labs.length + 7} routes fit at 360px, all ${labs.length} live readouts update and reset`,
   );
 } finally {
   await browser.close();

@@ -1,20 +1,56 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { paths, lessons, problem, accepts } from "../src/course.js";
-import { labs, range, spring, gamma, orbit, euler } from "../src/labs.js";
+import { paths, studyPaths, lessons, problem, accepts } from "../src/course.js";
+import {
+  labs,
+  labsFor,
+  range,
+  spring,
+  gamma,
+  orbit,
+  euler,
+} from "../src/labs.js";
 import { format } from "../src/draw.js";
-test("each path includes media, lessons, one lab and a project", () => {
-  assert.equal(paths.length, 12);
-  assert.equal(labs.length, paths.length);
-  assert.equal(new Set(lessons.map((l) => l.slug)).size, 72);
+test("each path includes media, lessons, two labs and a project", () => {
+  assert.equal(paths.length, 20);
+  assert.equal(labs.length, 2 * paths.length);
+  assert.equal(new Set(lessons.map((l) => l.slug)).size, 160);
+  assert.deepEqual(
+    studyPaths.map((p) => p.order),
+    Array.from({ length: 20 }, (_, i) => i + 1),
+  );
+  assert.deepEqual(
+    studyPaths.flatMap((p) => p.items),
+    lessons,
+  );
   for (const p of paths) {
-    assert.equal(p.items.length, 6);
+    assert.equal(paths[p.id - 1], p);
+    assert.equal(p.year, Math.ceil(p.order / 5));
+    assert.equal(labsFor(p.id).length, 2);
+    assert.equal(p.items.length, 8);
     for (const l of p.items)
       assert.ok(existsSync("public/audio/" + l.slug + ".mp3"));
     assert.equal(p.milestones.length, 3);
     assert.ok(existsSync("public/art/" + p.id + ".webp"));
-    assert.ok(existsSync("public/clips/" + p.id + ".mp4"));
+    for (const lab of labsFor(p.id)) {
+      assert.equal(labs[lab.id - 1], lab);
+      assert.ok(existsSync("public/clips/" + lab.id + ".mp4"));
+      assert.ok(existsSync("public/posters/" + lab.id + ".webp"));
+      assert.equal(lab.shots.length, 3);
+      for (const shot of lab.shots) {
+        assert.ok(shot[2].length > 15);
+        lab.controls.forEach(([, , min, max, step], j) => {
+          const n = (shot[j] - min) / step;
+          assert.ok(
+            shot[j] >= min &&
+              shot[j] <= max &&
+              Math.abs(Math.round(n) - n) < 1e-7,
+            lab.name,
+          );
+        });
+      }
+    }
   }
 });
 test("every generated practice variant is complete and accepts a rounded answer", () => {
@@ -44,6 +80,14 @@ test("representative answers across all paths", () => {
     stability: -0.6,
     born: 18.49,
     dilation: 5.375,
+    prefixes: 12000,
+    restoring: -1.2,
+    digitisation: 1e4 / 43,
+    drift: 1.92,
+    density: 0.12,
+    encoders: 1.2 * Math.PI,
+    "path-phase": 1.2,
+    parallax: 1000 / 43,
   };
   for (const [slug, value] of Object.entries(examples)) {
     const l = lessons.find((l) => l.slug === slug);
@@ -78,7 +122,16 @@ test("project starter reference cases", async () => {
     [10, 0.5 * 1.01 ** 100],
     [0.5, 1],
     [0, 0],
+    [548, 26],
+    [0.2, 2.5],
+    [64, 1],
+    [100, 2507],
+    [10, 0.365714285714],
+    [12, 0.9999998976],
+    [4, 1.342],
+    [1, 70000],
   ];
+  assert.equal(samples.length, paths.length);
   for (const [i, [input, expected]] of samples.entries()) {
     const fn = (await import("../src/starters/" + (i + 1) + ".js")).default;
     assert.ok(
