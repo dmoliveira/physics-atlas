@@ -15,6 +15,7 @@
   <a href="https://dmoliveira.github.io/physics-atlas/#/videos">Videos &amp; audio</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/workshops">Workshops</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/practice">Practice</a> ·
+  <a href="https://dmoliveira.github.io/physics-atlas/#/debug">Debug a model</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/learning">My learning</a> ·
   <a href="https://dmoliveira.github.io/physics-atlas/#/projects">Projects</a> ·
   <a href="https://github.com/dmoliveira/physics-atlas/discussions">Community</a>
@@ -85,6 +86,21 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 |  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
 |  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
 
+## 🐛 Debug the model
+
+[Open the coding exercises](https://dmoliveira.github.io/physics-atlas/#/debug) to fix a small physics program in each path. The editor runs one JavaScript arithmetic expression in your browser. No installation or sign-in is required.
+
+1. **Reproduce the bug.** Try the [beat detector](https://dmoliveira.github.io/physics-atlas/#/debug/3) with tones of 220 and 222 Hz. The program returns −2 Hz. What changes if you swap the inputs?
+2. **Change the expression.** Choose **Run 25 checks** or press Ctrl + Enter. Use the graph and the first mismatched row to test your reasoning. The worked repair is optional.
+3. **Keep experimenting.** Download the 25 comparisons as CSV or take the JavaScript file with its tests. Run `node physics-beats.mjs` after editing it locally. A passing grid checks those examples. Find an extra test that might still break the model.
+
+| Year | Try a repair | A useful question |
+| --- | --- | --- |
+| 1 | [The launch that falls short](https://dmoliveira.github.io/physics-atlas/#/debug/1) | Should a 30° and a 60° throw travel equally far? |
+| 2 | [An alias above Nyquist](https://dmoliveira.github.io/physics-atlas/#/debug/15) | What does the remainder operator miss above half the sampling rate? |
+| 3 | [A beam turned on its side](https://dmoliveira.github.io/physics-atlas/#/debug/17) | Why could testing only square beams hide a mistake? |
+| 4 | [Reading a dip in starlight](https://dmoliveira.github.io/physics-atlas/#/debug/20) | How does lost light relate to a planet’s radius? |
+
 ## 🛠️ Build a portfolio
 
 [![Four engineering challenges, from a supply drone to a distant star](public/art/capstones.webp)](https://dmoliveira.github.io/physics-atlas/#/capstones)
@@ -151,11 +167,11 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 
 **Stuck on a calculation?** Choose **Get a hint** to see one starting move for the current problem. The 160 hints work in lessons, review sessions and practice sets. A missed answer can trigger a check for a unit conversion, sign, precision or a model-specific mistake. For example, [the rover problem](https://dmoliveira.github.io/physics-atlas/#/lesson/vectors) recognises a total path length and prompts you to look for displacement. Keep intermediate digits and aim for three significant figures.
 
-Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
+Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film, programming exercise, workshop or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, film questions and pause preference, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, code drafts and repairs, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, film questions and pause preference, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 📥 Take a course offline
 
@@ -196,4 +212,4 @@ Learning is free. Optional donations help maintain lessons, improve simulations 
 
 ## License & credits
 
-[MIT](LICENSE) · Diego Marinho. Illustrations were generated with GPT Image. Narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The example videos are rendered from the same code as the labs and capstones. See the bundled notices for [Manrope](public/licenses/manrope.txt), [DM Sans](public/licenses/dm-sans.txt) and [Lucide](public/licenses/lucide.txt). Linked books and lectures remain with their respective authors.
+[MIT](LICENSE) · Diego Marinho. Illustrations were generated with GPT Image. Narration uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The example videos are rendered from the same code as the labs and capstones. See the bundled notices for [Manrope](public/licenses/manrope.txt), [DM Sans](public/licenses/dm-sans.txt), [Lucide](public/licenses/lucide.txt) and [Acorn](public/licenses/acorn.txt). Linked books and lectures remain with their respective authors.

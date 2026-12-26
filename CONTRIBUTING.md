@@ -19,7 +19,7 @@ npm run test:accessibility
 
 The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
 
-The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 32 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
+The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 35 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
 
 ## Where to edit
 
@@ -40,6 +40,16 @@ For deeper reading, consult the [course references](https://dmoliveira.github.io
 ### Feedback on calculations
 
 Write one [starting hint](src/study/hints.js) per lesson that remains true across every generated problem. A student can read the hint without opening the working. For a specific misconception, add a candidate result and a suggested check to [feedback.js](src/study/feedback.js). Match the number without assuming you know the student's reasoning. Grading takes priority because a flawed method can give the correct answer for some inputs. [Tests](tests/feedback.test.js) exercise all 10,240 input pairs with three significant figures. Existing three-decimal-place submissions remain valid.
+
+Keep the [numerical references](tests/answers.test.js) independent from the lesson solver and the graphical model. When editing a question, check the printed units, any fixed constants and both endpoints. All 64 input pairs must agree for every topic.
+
+## Programming exercises
+
+Each [exercise](src/debug/problems.js) specifies two named inputs with five ordered values each, one broken expression, one repair and a reference calculation. Add an independent nonzero benchmark to the [model tests](tests/debug.test.js). Include examples where an incorrect rule passes by coincidence. The plot sweeps the first input continuously with the second held fixed, so pick a continuous quantity for the first axis. The 25 test pairs determine completion.
+
+The [interpreter](src/debug/math.js) parses one arithmetic expression with Acorn, then builds a calculation from a small set of permitted syntax nodes. Keep input and output numeric. Reject other syntax, calls and properties. Keep drafts in form values or text nodes. Generate downloadable programs from the approved nodes and trusted problem metadata. The [runner](src/debug/runner.js) exports the same test inputs and tolerance used in the browser.
+
+Run `node --test tests/debug.test.js` for the numerical and downloadable code checks. The [browser tour](tests/debug.js) exercises every repair and checks failed attempts, undo, keyboard operation, history and exports. Run `npm run test:offline` after building to check the on-demand editor with the network disconnected.
 
 ## Check diagrams
 
