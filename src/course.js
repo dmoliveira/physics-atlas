@@ -1,26 +1,13 @@
+import { lesson, path } from "./content/shared.js";
+import { extensions } from "./content/extensions.js";
+import { maths, vibration } from "./content/year1.js";
+import { signals, sensors } from "./content/year2.js";
+import { machines, control } from "./content/year3.js";
+import { imaging, astronomy } from "./content/year4.js";
 // All problem data are authored here. The same function evaluates examples and retries.
 // A and B are independent integers in [2,9]. X denotes a tenths value.
 const { PI, sqrt, asin } = Math;
 const rad = PI / 180;
-const lesson = (
-  slug,
-  title,
-  idea,
-  formula,
-  question,
-  unit,
-  solve,
-  steps,
-  apply,
-) => ({ slug, title, idea, formula, question, unit, solve, steps, apply });
-const path = (title, description, requires, project, milestones, items) => ({
-  title,
-  description,
-  requires,
-  project,
-  milestones,
-  items,
-});
 export const paths = [
   path(
     "Motion & forces",
@@ -974,16 +961,33 @@ export const paths = [
     ],
   ),
 ];
+// Keep stable link IDs and backups even as the recommended sequence evolves.
+extensions.forEach((pair, i) => paths[i].items.push(...pair));
+paths.push(
+  maths,
+  vibration,
+  signals,
+  sensors,
+  machines,
+  control,
+  imaging,
+  astronomy,
+);
+const sequence = [
+  1, 2, 3, 13, 14, 4, 5, 6, 15, 16, 7, 8, 9, 17, 18, 10, 11, 12, 19, 20,
+];
+export const studyPaths = sequence.map((id) => paths[id - 1]);
 paths.forEach((p, i) => {
   p.id = i + 1;
-  p.year = 1 + Math.floor(i / 3);
-  p.level = i < 6 ? "Core" : "Advanced";
+  p.order = sequence.indexOf(p.id) + 1;
+  p.year = 1 + Math.floor((p.order - 1) / 5);
+  p.level = p.year < 3 ? "Core" : "Advanced";
   p.items.forEach((l, j) => {
     l.path = p.id;
     l.number = j + 1;
   });
 });
-export const lessons = paths.flatMap((p) => p.items);
+export const lessons = studyPaths.flatMap((p) => p.items);
 export function problem(l, a, b) {
   const fill = (s) =>
     s
