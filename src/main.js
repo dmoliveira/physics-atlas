@@ -1,3 +1,4 @@
+import { handbook, handbookRecords, setupHandbook } from "./study/handbook.js";
 import { workbooks } from "./study/workbooks.js";
 import {
   practiceLobby,
@@ -45,6 +46,7 @@ import {
   CircleCheck,
   LayoutGrid,
   List,
+  Sigma,
   Orbit,
   FolderCode,
   Lightbulb,
@@ -144,7 +146,7 @@ const records = studyPaths
       i: FolderCode,
     },
   ])
-  .concat(filmRecords, [
+  .concat(filmRecords, handbookRecords, [
     {
       url: "workbooks",
       title: "Workbooks",
@@ -204,7 +206,7 @@ function header(active) {
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
  <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
- <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
+ <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
  <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
  ${ext(forum, "Community", "external")}</nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
@@ -324,7 +326,7 @@ function pathView(p) {
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
- <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}</div>
+ <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}${go("handbook?path=" + p.id, icon(Sigma, 17) + "Equations")}</div>
  ${featureLink(p.id, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
@@ -569,6 +571,9 @@ function render(stay = false) {
   } else if (route === "bookmarks") {
     view = savedView();
     active = "learning";
+  } else if (route === "handbook") {
+    view = handbook(mediaAPI(), id);
+    active = "study";
   } else if (route === "workbooks") {
     view = workbooks(mediaAPI());
     active = "study";
@@ -588,6 +593,7 @@ function render(stay = false) {
       "</section>";
   header(active);
   main.innerHTML = view;
+  if ($("#reference")) setupHandbook($("#reference"), mediaAPI(), params);
   if ($("#make-set")) setupLobby($("#make-set"));
   if ($("#round"))
     loadRound($("#round"), mediaAPI(), params, route === "worksheet");

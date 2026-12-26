@@ -1,0 +1,427 @@
+.handbook {
+  max-width: 1090px;
+}
+.hand-tabs,
+.hand-tools,
+.hand-sources {
+  display: flex;
+  align-items: center;
+  gap: 10px 22px;
+  flex-wrap: wrap;
+}
+.hand-tabs {
+  border-bottom: 1px solid var(--stroke);
+  margin: 8px 0 28px;
+  gap: 0 28px;
+}
+.hand-tabs a {
+  color: #bfcee0;
+  font-size: 16px;
+  font-weight: 650;
+  padding: 15px 2px;
+  border-bottom: 3px solid transparent;
+}
+.hand-tabs a:hover {
+  color: white;
+}
+.hand-tabs [aria-current] {
+  color: var(--mint);
+  border-color: currentColor;
+}
+.hand-intro {
+  max-width: 760px;
+}
+.hand-intro h2 {
+  font-size: 26px;
+  margin: 22px 0 10px;
+}
+.hand-intro p {
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+.hand-form,
+.unit-row {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin: 25px 0 18px;
+}
+.handbook label {
+  font-weight: 650;
+  font-size: 15px;
+  color: #c5d5e8;
+}
+.handbook label:is(.hand-search, .unit-row label),
+.hand-form label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.handbook :is(select, input:not([type="checkbox"])) {
+  width: 100%;
+  height: 48px;
+  font: 500 16px var(--body);
+  background: #0a1727;
+  border: 1px solid #354765;
+  min-width: 0;
+  color: var(--text);
+}
+.hand-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.hand-tools input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--mint);
+}
+.hand-tools button {
+  margin-left: auto;
+}
+#ref-count {
+  color: var(--soft);
+  font-size: 15px;
+  margin: 24px 0 12px;
+}
+#ref-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.handbook .panel {
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.ref-card > .row {
+  gap: 10px;
+  min-height: 34px;
+}
+.ref-card > .row .save {
+  flex: none;
+}
+.ref-card h3 {
+  margin: 6px 0 14px;
+}
+.ref-card .ref-eq {
+  padding: 12px;
+  min-height: 72px;
+  border: 1px solid #243747;
+  border-radius: 10px;
+  background: #0a1929;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.ref-eq span,
+.symbol,
+.ref-number {
+  font:
+    23px/1.5 Georgia,
+    serif;
+  color: var(--mint);
+  overflow-wrap: anywhere;
+}
+.ref-card details {
+  margin: 12px 0;
+  border: none;
+  border-bottom: 1px solid var(--stroke);
+  padding: 0 0 14px;
+}
+.ref-card details summary {
+  font-weight: 620;
+  font-size: 15px;
+  padding: 8px 0 0;
+}
+.ref-card p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 12px 0 14px;
+  overflow-wrap: anywhere;
+}
+.ref-answer {
+  color: var(--mint);
+  font-size: 18px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+.ref-card > .link {
+  margin-top: 4px;
+}
+.constant-card .ref-number {
+  font-size: 21px;
+}
+.ref-number span {
+  font: 500 16px var(--body);
+}
+.constant-card .row:last-child {
+  padding-top: 10px;
+  border-top: 1px solid var(--stroke);
+}
+.constant-card button {
+  flex: none;
+  background: #182e41;
+}
+#ref-clipboard {
+  position: fixed;
+  bottom: 74px;
+  left: 5vw;
+  max-width: 90vw;
+  z-index: 4;
+}
+.convert-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(270px, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin-top: 26px;
+}
+#convert-box .hand-form {
+  margin-top: 0;
+}
+.unit-row {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+}
+#unit-swap {
+  color: var(--mint);
+  height: 48px;
+}
+#unit-answer {
+  display: block;
+  background: #092132;
+  border: 1px solid #205064;
+  border-radius: 13px;
+  padding: 18px 20px;
+  overflow-wrap: anywhere;
+}
+#unit-answer strong {
+  font: 650 clamp(25px, 2.8vw, 34px)/1.32 var(--heading);
+  display: block;
+  color: var(--mint);
+  margin-top: 4px;
+}
+#unit-answer strong span {
+  font-size: 0.82em;
+}
+#unit-answer.invalid {
+  color: #ffce9b;
+  background: #2d2015;
+  border-color: #7d5838;
+}
+#convert-box .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin: 20px 0;
+}
+#unit-maths {
+  border-top: 1px solid var(--stroke);
+  padding-top: 20px;
+}
+#unit-maths ol {
+  padding-left: 1.25em;
+  color: #c2d6ec;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#unit-maths li {
+  margin-top: 6px;
+}
+#unit-maths li::marker {
+  color: var(--mint);
+}
+#unit-table dl {
+  margin: 18px 0 0;
+}
+#unit-table dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--stroke);
+  padding: 10px 6px;
+  font-variant-numeric: tabular-nums;
+}
+#unit-table dt {
+  font-weight: 600;
+}
+#unit-table dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+#unit-table .selected {
+  background: #11333f;
+  color: var(--mint);
+}
+.unit-example {
+  padding: 0 12px 0 20px;
+  border-left: 3px solid var(--mint);
+  margin-top: 30px;
+}
+.unit-example p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+.hand-sources {
+  padding-top: 24px;
+  border-top: 1px solid var(--stroke);
+  margin-top: 38px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.hand-sources .link {
+  font-size: 14px;
+}
+@media (max-width: 860px) {
+  .convert-grid {
+    grid-template-columns: 1fr;
+  }
+  .hand-form {
+    grid-template-columns: 1fr;
+  }
+  .hand-tools button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 740px) {
+  #ref-results {
+    grid-template-columns: 1fr;
+  }
+  .ref-eq span {
+    font-size: 20px;
+  }
+  .hand-tabs {
+    gap: 0 18px;
+  }
+  .hand-tabs a {
+    font-size: 15px;
+  }
+}
+@media (max-width: 500px) {
+  .hand-tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .hand-tabs a {
+    font-size: 14px;
+    gap: 3px;
+    padding: 12px 0;
+  }
+  .hand-tabs a svg {
+    display: none;
+  }
+  .hand-tools {
+    gap: 18px;
+  }
+  .hand-tools label {
+    font-size: 14px;
+  }
+  .unit-row {
+    gap: 7px;
+  }
+  #unit-answer {
+    padding: 15px;
+  }
+  .handbook select {
+    padding: 0 8px;
+  }
+  .handbook h1 {
+    font-size: clamp(29px, 7.4vw, 36px);
+  }
+}
+@media (max-width: 360px) {
+  .hand-tabs a {
+    font-size: 13px;
+  }
+  .hand-tabs {
+    gap: 0 6px;
+  }
+  .handbook select {
+    font-size: 14px;
+  }
+}
+@media print {
+  body:has(.handbook) {
+    color-scheme: light;
+    background: white;
+    color: #101825;
+  }
+  body:has(.handbook)
+    :is(
+      header,
+      footer,
+      .skip,
+      #notice,
+      .hand-tabs,
+      .hand-form,
+      .hand-tools,
+      .hand-intro p,
+      .back,
+      .ref-card a,
+      .ref-card button,
+      .ref-card details
+    ) {
+    display: none !important;
+  }
+  .handbook.wrap {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+  }
+  .handbook h1 {
+    font-size: 19pt;
+    margin: 0;
+  }
+  .handbook .hand-intro h2 {
+    font-size: 14pt;
+    margin: 0;
+  }
+  #ref-count {
+    margin: 6pt 0 14pt;
+  }
+  #ref-results {
+    display: block;
+    columns: 2;
+    column-gap: 14pt;
+  }
+  .handbook .ref-card {
+    display: block;
+    break-inside: avoid;
+    padding: 7pt;
+    margin: 0 0 8pt;
+    overflow: visible;
+    background: white;
+    border-radius: 4pt;
+    border-color: #9eabba;
+  }
+  .ref-card > .row {
+    min-height: 0;
+  }
+  .ref-card h3 {
+    font-size: 11pt;
+    margin: 4pt 0;
+  }
+  .ref-card .ref-eq {
+    background: white;
+    min-height: 26pt;
+    padding: 4pt;
+    display: block;
+    border: 1px dashed #889;
+  }
+  .handbook .ref-card :is(p, small, strong, span, .ref-number, .symbol),
+  #ref-count {
+    font-size: 10pt;
+    color: #172936;
+  }
+  .handbook .ref-eq span {
+    font-size: 12pt;
+  }
+}
