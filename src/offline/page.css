@@ -1,0 +1,159 @@
+.downloads {
+  max-width: 940px;
+}
+.downloads > .category {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mint);
+}
+.downloads > p {
+  max-width: 700px;
+  font-size: 17px;
+}
+.downloads .download-status {
+  margin: 26px 0 18px;
+  background: linear-gradient(108deg, #122e37, #101f33);
+  border-color: #275061;
+}
+.download-status strong {
+  font: 700 19px/1.35 var(--heading);
+}
+.download-status small {
+  display: block;
+  margin-top: 6px;
+}
+#pack-message {
+  font-size: 15px;
+  margin: 12px 0 0;
+}
+#pack-message:empty {
+  display: none;
+}
+#transfer progress {
+  width: 100%;
+  height: 9px;
+  margin: 22px 0 10px;
+}
+#transfer .row {
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+#transfer[hidden],
+.downloads [hidden] {
+  display: none;
+}
+#use-edition {
+  margin-top: 12px;
+}
+#pack-list {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#pack-list .pack {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+#pack-list [data-pack="core"] {
+  grid-column: 1/-1;
+}
+.pack p {
+  flex: 1;
+  margin: 16px 0 18px;
+  max-width: 630px;
+}
+.pack-heading,
+.pack-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pack-tag {
+  font-size: 14px;
+  gap: 6px;
+}
+.pack-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.pack-heading small {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.pack-icon {
+  flex: none;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  color: var(--mint);
+  background: #15343f;
+  border: 1px solid #275263;
+}
+[data-pack="audio"] .pack-icon,
+[data-pack="films"] .pack-icon {
+  color: #ffcf85;
+  background: #362c26;
+  border-color: #5c4730;
+}
+[data-pack="clips"] .pack-icon,
+[data-pack="workbooks"] .pack-icon {
+  color: #abbdfd;
+  background: #202c4c;
+  border-color: #364565;
+}
+.downloads button:disabled,
+.downloads [inert] button {
+  opacity: 0.55;
+  cursor: default;
+}
+.offline-help {
+  margin-top: 35px;
+  max-width: 740px;
+}
+@media (max-width: 740px) {
+  #pack-list {
+    grid-template-columns: 1fr;
+  }
+  #pack-list .pack {
+    padding: 20px;
+  }
+  .pack-heading h2 {
+    font-size: 19px;
+  }
+  .download-status .row {
+    gap: 9px;
+  }
+  .downloads .row {
+    flex-wrap: wrap;
+  }
+  .downloads .actions {
+    gap: 10px;
+  }
+  .pack .btn {
+    padding: 9px 14px;
+  }
+  .pack .row {
+    row-gap: 12px;
+  }
+}
+
+#connection-state {
+  padding: 9px 5%;
+  background: #142b3d;
+  text-align: center;
+  color: var(--soft);
+  font-size: 14px;
+}
+@media print {
+  #connection-state {
+    display: none;
+  }
+}

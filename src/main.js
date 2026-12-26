@@ -1,3 +1,4 @@
+import { offlinePage, mountOffline } from "./offline/page.js";
 import { capstones } from "./capstones/catalog.js";
 import { designProgress } from "./capstones/records.js";
 import {
@@ -180,6 +181,13 @@ const records = studyPaths
       i: TimerReset,
     },
     {
+      url: "offline",
+      title: "Offline downloads",
+      type: "Study tools",
+      words: "install travel cache downloads offline storage internet",
+      i: Download,
+    },
+    {
       url: "resources",
       title: "Reading list",
       type: "Study tools",
@@ -217,14 +225,14 @@ function header(active) {
   $("header").innerHTML = `<div class="wrap header">${logo}
  <nav aria-label="Main">${navs.map(([url, name]) => `<a ${url === active ? 'aria-current="page"' : ""} href="#/${url}">${name}</a>`).join("")}
  <details class="study-menu"><summary class="${active === "study" ? "study-active" : ""}">Study ${icon(ChevronDown, 15)}</summary>
- <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list")}</div></details>
+ <div>${go("practice", icon(Target, 17) + "Practice sets") + go("workbooks", icon(BookOpen, 17) + "Workbooks") + go("review", icon(TimerReset, 17) + "Spaced practice") + go("handbook", icon(Sigma, 17) + "Handbook") + go("resources", icon(Library, 17) + "Reading list") + go("offline", icon(Download, 17) + "Offline downloads")}</div></details>
  <a ${active === "learning" ? 'aria-current="page"' : ""} href="#/learning">My learning</a>
  ${ext(forum, "Community", "external")}</nav>
  <div class="tools">${logoSearch}<a class="icon" aria-label="Bookmarks" title="Bookmarks" href="#/bookmarks">${icon(Bookmark, 22)}<span id="pin" ${state.saved.length ? "" : "hidden"}></span></a>
  <button class="icon mobile" aria-label="Menu" data-action="menu" aria-expanded="false">${icon(Menu, 24)}</button></div></div>`;
 }
 $("footer").innerHTML =
-  `<div class="wrap row">${logo}<div class="actions">${go("practice", "Practice") + go("resources", "Reading list") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
+  `<div class="wrap row">${logo}<div class="actions">${go("practice", "Practice") + go("resources", "Reading list") + go("offline", "Offline") + ext(repo, "GitHub") + ext(forum, "Community") + ext(support, icon(Heart, 16) + "Support")}</div></div>`;
 function hero() {
   const started = state.last || state.done.length;
   return `<section class="hero"><div class="wrap">
@@ -508,6 +516,7 @@ function learning() {
  ${go("review", "Review queue (" + queue(state).due.length + " due)" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Progress backup</h3><p>${temporary ? "Browser storage is unavailable. Download your work before leaving." : "Notes, bookmarks and progress stay in this browser. Back up before clearing site data or switching devices."}</p>
  <div class="actions"><button class="btn small" data-action="export">${icon(Download, 16)}Export</button><button class="btn small" data-action="import">${icon(Upload, 16)}Import</button><input type="file" accept=".json" id="backup" hidden></div></div>
+ <div class="panel"><h3>Study offline</h3><p>Save the course to use without an internet connection. Choose media and workbooks separately.</p>${go("offline", icon(Download, 16) + "Offline downloads", "btn small")}</div>
  <h2>My notes</h2>${notes.length ? notes.map((k) => rowFor("lesson/" + k)).join("") : "<p>Notes you write in a lesson will appear here.</p>"}
  <h2>Video progress</h2><p>${state.watched.length} of ${filmRecords.length} films watched</p>
  ${filmRecords
@@ -549,6 +558,19 @@ function resources() {
  ${readingLinks(ext)}</section>`;
 }
 let current, unit, mode;
+function updateConnection() {
+  const tag = $("#connection-state");
+  if (navigator.onLine || $("#downloads")) {
+    tag?.remove();
+  } else if (!tag) {
+    main.insertAdjacentHTML(
+      "afterbegin",
+      `<div id="connection-state" role="status">Offline · ${go("offline", "Manage saved files")}</div>`,
+    );
+  }
+}
+window.addEventListener("offline", updateConnection);
+window.addEventListener("online", updateConnection);
 function render(stay = false) {
   dispose?.();
   dispose = null;
@@ -601,6 +623,9 @@ function render(stay = false) {
   } else if (route === "bookmarks") {
     view = savedView();
     active = "learning";
+  } else if (route === "offline") {
+    view = offlinePage(mediaAPI());
+    active = "study";
   } else if (route === "handbook") {
     view = handbook(mediaAPI(), id);
     active = "study";
@@ -623,6 +648,8 @@ function render(stay = false) {
       "</section>";
   header(active);
   main.innerHTML = view;
+  updateConnection();
+  if ($("#downloads")) dispose = mountOffline($("#downloads"), mediaAPI());
   if (cap) dispose = mountDesign($("#design"), cap, params, mediaAPI());
   if ($("#reference")) setupHandbook($("#reference"), mediaAPI(), params);
   if ($("#make-set")) setupLobby($("#make-set"));
@@ -631,6 +658,16 @@ function render(stay = false) {
   if ($("#shelf")) loadLibrary(mediaAPI());
   if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
   if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
+  const media = $("main audio,main video:not(#feature)");
+  if (media)
+    media.addEventListener("error", () => {
+      if (!media.isConnected) return;
+      notify(
+        navigator.onLine
+          ? "Could not load media. Try the download link."
+          : "Save this media in Offline downloads while connected.",
+      );
+    });
   if (temporary)
     main.insertAdjacentHTML(
       "afterbegin",
