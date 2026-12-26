@@ -22,6 +22,7 @@ The browser test opens its own preview server and uses an isolated browser profi
 | --- | --- | --- |
 | Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Change the recommended order in the sequence list. Bookmarks and backups depend on them. |
 | Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
+| Lesson guides | [study/guides](src/study/guides), [model](src/study/model.js), [checks](tests/guides.test.js) | Match each path ID and lesson slug. Label variables in question order. Give a derivation, a second application with three steps, three distinct choices and feedback. Check the zero case and both ends of the graph. |
 | Experiments | [labs.js](src/labs.js), [experiments](src/experiments), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
 | Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
 | Study records | [progress.js](src/progress.js) | Preserve old exports, validate imports and use plain text for learner notes. Avoid collecting personal information. |

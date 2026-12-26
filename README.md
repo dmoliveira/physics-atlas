@@ -65,6 +65,13 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 |  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
 |  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
 
+## 💡 Four questions to investigate
+
+- [What does a camera measure?](https://dmoliveira.github.io/physics-atlas/#/lesson/units) Calibrate a conveyor image, then estimate a box’s speed.
+- [Can a voltmeter affect the circuit?](https://dmoliveira.github.io/physics-atlas/#/lesson/divider) Compare a divider with an ideal meter and one with a finite input resistance.
+- [Why does a tracking robot overshoot?](https://dmoliveira.github.io/physics-atlas/#/lesson/loop-stability) Change the update interval and catch the moment the signed error stops shrinking.
+- [What can you learn from a dimming star?](https://dmoliveira.github.io/physics-atlas/#/lesson/transit) Translate a dip of 400 parts per million into a planet’s radius.
+
 ## 🧪 Three more experiments to try
 
 | [![Two-link robot](public/posters/18.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/18) | [![Sampled wave](public/posters/15.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/15) | [![An exoplanet transit](public/posters/20.webp)](https://dmoliveira.github.io/physics-atlas/#/lab/20) |
@@ -74,10 +81,11 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 ## 📚 How to study
 
 1. **Read or listen.** Every lesson starts with a short downloadable MP3. Use the optional device voice for the longer reading. Follow the written equation for precise notation.
-2. **Work a fresh problem.** Try before revealing the steps. Change the numbers as often as you like. Correct answers and lesson completion are tracked separately.
-3. **Run an experiment.** Predict the result, select a preset or enter exact numbers, then take the lab challenge. Use slow motion, step through the animation or rotate one of the eight spatial models. Save labelled PNGs for a report.
-4. **Build something.** Download a project’s `.mjs` file with your chosen input, run it in Node.js and extend it through three milestones.
-5. **Come back.** [Spaced practice](https://dmoliveira.github.io/physics-atlas/#/review) schedules reviews from one day to a year apart. A missed problem returns to the current queue.
+2. **Explore an example.** Use the sliders, drag the graph or choose a table row. Open **Why this works** for the reasoning. Each of the 160 lessons has one adjustable calculation and one independent application with three steps you can reveal at your own pace.
+3. **Check your understanding.** Try the conceptual question, then solve a fresh numerical problem. Each topic has 64 numerical settings. Concept checks, numerical practice and lesson completion are tracked separately.
+4. **Run an experiment.** Predict the result, select a preset or enter exact numbers, then take the lab challenge. Use slow motion, step through the animation or rotate one of the eight spatial models. Save labelled PNGs for a report.
+5. **Build something.** Download a project’s `.mjs` file with your chosen input, run it in Node.js and extend it through three milestones.
+6. **Come back.** [Spaced practice](https://dmoliveira.github.io/physics-atlas/#/review) schedules reviews from one day to a year apart. A missed problem returns to the current queue.
 
 Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film or project. Save your reasoning in lesson notes. Use the [reading list](https://dmoliveira.github.io/physics-atlas/#/resources) for textbook chapters, lectures and reference constants.
 
