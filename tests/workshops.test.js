@@ -22,7 +22,7 @@ import { lessons, paths } from "../src/course.js";
 import { clean, empty } from "../src/progress.js";
 
 test("workshops cover every lab once with a controlled comparison and a related lesson", () => {
-  assert.equal(new Set(workshops.map((w) => w.slug)).size, 10);
+  assert.equal(new Set(workshops.map((w) => w.slug)).size, 12);
   assert.equal(comparisons.length, labs.length);
   const indices = new Set();
   for (const w of workshops) {
@@ -55,7 +55,7 @@ test("workshops cover every lab once with a controlled comparison and a related 
   assert.deepEqual([...indices].sort(), [0, 1, 2]);
 });
 
-test("reference readings support all forty worked comparison answers", () => {
+test("reference readings support all 48 worked comparison answers", () => {
   // In lab order, for the highlighted metric in trial B.
   const expected = [
     23.8914,
@@ -98,6 +98,14 @@ test("reference readings support all forty worked comparison answers", () => {
     -1.1,
     23.57818,
     362.2215,
+    0.5,
+    52 / 2.2,
+    0.25,
+    10,
+    40 * Math.exp(-(Math.PI ** 2) / 10),
+    8,
+    180 ** 2 / 754,
+    1 / 3,
   ];
   for (const l of labs) {
     const t = trialFor(l.id);
@@ -155,7 +163,7 @@ test("paired links validate whole settings and discard camera or private fields"
   assert.equal(solved(w, legacy), 0);
   const state = clean({
     ...empty(),
-    predictions: [13, 13, 1, -3, 41, "2"],
+    predictions: [13, 13, 1, -3, 49, "2"],
     saved: [
       "compare/13",
       "workshop/first-model",

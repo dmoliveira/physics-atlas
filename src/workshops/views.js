@@ -56,12 +56,12 @@ export function workshopList(api, params) {
     (w) => category === "All" || w.area === category,
   );
   return `<section class="wrap section workshops">${back()}
-  <div class="workshop-banner"><div class="category">10 workshops <i></i> 40 experiments</div>
+  <div class="workshop-banner"><div class="category">${workshops.length} workshops <i></i> ${comparisons.length} experiments</div>
     <h1>Guided workshops</h1>
     <p>Start with a question, run two simulations side by side and check your prediction against the numbers.</p>
     ${go("workshop/first-model", "Try your first model " + icon(ArrowRight, 17), "btn primary")}
   </div>
-  <div class="row w-heading"><h2>Choose a workshop</h2><span>${state.predictions.length}/40 predictions solved</span></div>
+  <div class="row w-heading"><h2>Choose a workshop</h2><span>${state.predictions.length}/${comparisons.length} predictions solved</span></div>
   <div class="actions w-filters">${filters.map((f, i) => `<a href="#/workshops${i ? "?area=" + i : ""}" class="btn small" ${f === category ? 'aria-current="page"' : ""}>${f}</a>`).join("")}</div>
   <div class="w-grid">${visible
     .map(
@@ -98,12 +98,12 @@ export function workshopPage(w, api) {
      );
    })
    .join("")}</div>
- <aside class="workshop-guide"><img src="./art/${w.art}.webp" alt="">
+ <aside class="workshop-guide"><img src="./art/${paths[w.art - 1].film}.webp" alt="">
  <div class="panel"><h2>What to make</h2><p>${w.deliverable}</p>
  <h3>Work with a partner</h3><p>Choose a setup for A. Ask your partner to predict what will happen in B before you show the readings. Trade roles for the next experiment.</p>
  ${go("community?topic=" + w.slug, "Share a result " + icon(ArrowRight, 16))}</div>
  <h2>Build on this</h2>
- ${go("film/" + w.art, icon(Film) + "Watch the related film", "entry")}
+ ${go("film/" + paths[w.art - 1].film, icon(Film) + "Watch the related film", "entry")}
  ${go("project/" + w.art, icon(FolderCode) + paths[w.art - 1].project, "entry")}</aside></div>
  </section>`;
 }

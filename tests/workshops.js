@@ -24,10 +24,10 @@ export async function workshopTour(page, visit) {
     return readFile(await (await pending).path());
   }
   await visit("workshops", "Guided workshops");
-  assert.equal(await $(".w-card").count(), 10);
+  assert.equal(await $(".w-card").count(), workshops.length);
   await click('[href="#/workshops?area=2"]');
   await $('.w-filters [href="#/workshops?area=2"][aria-current]').waitFor();
-  assert.equal(await $(".w-card").count(), 3);
+  assert.equal(await $(".w-card").count(), 4);
   for (const w of workshops) {
     await visit("workshop/" + w.slug, w.title);
     assert.equal(await $(".w-step").count(), 4);
@@ -138,10 +138,10 @@ export async function workshopTour(page, visit) {
   assert.equal(await $("#topic-trial").inputValue(), "36");
   await visit("learning", "My learning");
   const data = JSON.parse(await download('[data-action="export"]'));
-  assert.equal(data.predictions.length, 40);
+  assert.equal(data.predictions.length, labs.length);
   assert.ok(data.saved.includes("workshop/robotics"));
   assert.ok(data.saved.includes("compare/13"));
   console.log(
-    "Ten workshops, all 40 comparisons, notebook transfer, PNG, CSV, private setup links and community prompts passed",
+    "Twelve workshops, all 48 comparisons, notebook transfer, PNG, CSV, private setup links and community prompts passed",
   );
 }
