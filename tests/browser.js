@@ -1,4 +1,5 @@
 import { debugTour } from "./debug.js";
+import { projectTour } from "./projects.js";
 import { workshopTour } from "./workshops.js";
 import { capstoneTour } from "./capstones.js";
 import { checkHandbook } from "./handbook.js";
@@ -92,6 +93,7 @@ try {
   assert.equal(await $("#notes").inputValue(), "A scale of <2> & a reminder");
   await visit("learning", "My learning");
   assert.match(await $(".metrics").innerText(), /1 \/ 160/);
+  assert.equal(await $('a[href="#/lesson/vectors?part=context"]').count(), 1);
   assert.equal(
     await $(".columns .entry").first().getAttribute("href"),
     "#/lesson/vectors",
@@ -168,6 +170,7 @@ try {
     await $("#tutorial input").press("ArrowRight");
     assert.notEqual(await $("#tutorial output").innerText(), value);
     assert.match(await $("#tutorial a").getAttribute("href"), /console.log/);
+    await projectTour(page, p);
     assert.equal(await $(".outline [href^='#/lab/']").count(), 2);
   }
   for (const l of labs) {

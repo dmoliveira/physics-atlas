@@ -147,6 +147,13 @@ try {
       await click("#db-run");
       assert.equal(await $("#db-count").textContent(), "25 / 25 passed");
       await visit("lesson/redshift", "#model-figure svg");
+      await visit("project/20?part=solution&run=20", "#solution-chart svg");
+      assert.equal(await $("#solution-input").inputValue(), "20");
+      await $("#solution-input").selectOption("0");
+      assert.match(await $(".solution-result").innerText(), /12.00000 days/);
+      await click("#solution-table summary");
+      await $("#solution-table tbody tr").first().waitFor();
+      assert.equal(await $("#solution-table tr").count(), 49);
       await visit("handbook/constants", "h1");
       if (!remote) {
         const report = await page.evaluate(async () => {

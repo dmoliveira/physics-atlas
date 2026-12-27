@@ -16,6 +16,7 @@ const pages = [
   "labs",
   "projects",
   "project/14",
+  "project/20?part=solution&run=20",
   "debug",
   "debug/1",
   "debug/20",
@@ -91,6 +92,12 @@ try {
       if (route.startsWith("worksheet?")) await p.waitForSelector(".paper ol");
       if (route.startsWith("project/"))
         await p.waitForSelector("#tutorial pre");
+      if (route.includes("part=solution")) {
+        await p.waitForSelector("#solution-chart svg");
+        await p.locator("#solution-table summary").click();
+        await p.locator("#solution-table tbody tr").first().waitFor();
+        await p.locator("#solution-player details summary").last().click();
+      }
       if (route.startsWith("set?")) await p.waitForSelector("#set-question");
       if (route === "film/24") await p.locator('[data-checkpoint="0"]').click();
       if (route === "debug") await p.waitForSelector(".debug-tile");
