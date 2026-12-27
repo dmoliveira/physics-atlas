@@ -13,12 +13,12 @@ import {
 } from "../src/labs.js";
 import { format } from "../src/draw.js";
 test("each path includes media, lessons, two labs and a project", () => {
-  assert.equal(paths.length, 20);
+  assert.equal(paths.length, 24);
   assert.equal(labs.length, 2 * paths.length);
-  assert.equal(new Set(lessons.map((l) => l.slug)).size, 160);
+  assert.equal(new Set(lessons.map((l) => l.slug)).size, 192);
   assert.deepEqual(
     studyPaths.map((p) => p.order),
-    Array.from({ length: 20 }, (_, i) => i + 1),
+    Array.from({ length: paths.length }, (_, i) => i + 1),
   );
   assert.deepEqual(
     studyPaths.flatMap((p) => p.items),
@@ -26,13 +26,13 @@ test("each path includes media, lessons, two labs and a project", () => {
   );
   for (const p of paths) {
     assert.equal(paths[p.id - 1], p);
-    assert.equal(p.year, Math.ceil(p.order / 5));
+    assert.equal(p.year, Math.ceil(p.order / 6));
     assert.equal(labsFor(p.id).length, 2);
     assert.equal(p.items.length, 8);
     for (const l of p.items)
       assert.ok(existsSync("public/audio/" + l.slug + ".mp3"));
     assert.equal(p.milestones.length, 3);
-    assert.ok(existsSync("public/art/" + p.id + ".webp"));
+    assert.ok(existsSync("public/art/" + p.film + ".webp"));
     for (const lab of labsFor(p.id)) {
       assert.equal(labs[lab.id - 1], lab);
       assert.ok(existsSync("public/clips/" + lab.id + ".mp4"));
@@ -130,6 +130,10 @@ test("project starter reference cases", async () => {
     [12, 0.9999998976],
     [4, 1.342],
     [1, 70000],
+    [55, 25],
+    [1, 0.25],
+    [40, 40 * Math.exp(-(Math.PI ** 2) / 10)],
+    [100, 1 / 3],
   ];
   assert.equal(samples.length, paths.length);
   for (const [i, [input, expected]] of samples.entries()) {

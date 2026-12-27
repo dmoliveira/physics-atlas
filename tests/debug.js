@@ -14,11 +14,11 @@ export async function debugTour(page, visit) {
     page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   await visit("debug", "Debug the model");
   await $(".debug-tile").first().waitFor();
-  assert.equal(await $(".debug-tile").count(), 20);
+  assert.equal(await $(".debug-tile").count(), problems.length);
   assert.ok(await fits());
   await $('.d-filters [href="#/debug?year=4"]').click();
   await $('.d-filters [aria-current="page"][href="#/debug?year=4"]').waitFor();
-  assert.equal(await $(".debug-tile").count(), 5);
+  assert.equal(await $(".debug-tile").count(), 6);
   for (const p of problems) {
     await visit("debug/" + p.id, p.title);
     await $("#db-editor").waitFor();
@@ -72,17 +72,17 @@ export async function debugTour(page, visit) {
   }
   await visit("learning", "My learning");
   const data = JSON.parse(await download('[data-action="export"]'));
-  assert.equal(data.repairs.length, 20);
+  assert.equal(data.repairs.length, problems.length);
   assert.ok(data.saved.includes("debug/1"));
-  assert.equal(data.programs[20], problems.at(-1).solution);
+  assert.equal(data.programs[problems.at(-1).id], problems.at(-1).solution);
   await visit("debug", "Debug the model");
   await $(".debug-tile").first().waitFor();
-  assert.equal(await $(".debug-tile .success").count(), 20);
+  assert.equal(await $(".debug-tile .success").count(), problems.length);
   await visit("bookmarks", "Bookmarks");
   await $('.bookmark [href="#/debug/1"]').click();
   await $("#db-editor").waitFor();
   assert.equal(await $("#db-count").textContent(), "25 / 25 passed");
   console.log(
-    "All 20 editable models, plots, 500 checks, input errors, undo, exports, persistence and bookmarks passed",
+    "All 24 editable models, plots, 600 checks, input errors, undo, exports, persistence and bookmarks passed",
   );
 }

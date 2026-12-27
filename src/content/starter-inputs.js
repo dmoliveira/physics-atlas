@@ -20,4 +20,8 @@ export const examples = [
   ["Gain (1/s)", 0, 22, 1, 12, "m"],
   ["F-number", 1, 22, 0.5, 4, "pixels"],
   ["Dip (%)", 0.01, 4, 0.01, 1, "km"],
+  ["Reading (mV)", 30, 75, 1, 55, "cm"],
+  ["Frequency / resonance", 0.25, 3, 0.05, 1, "A"],
+  ["Time (s)", 0, 120, 5, 40, "K"],
+  ["Load resistance (Ω)", 0, 150, 5, 100, "V"],
 ];

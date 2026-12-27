@@ -84,6 +84,10 @@ test("independent benchmarks include a nonzero test in each model", () => {
     [12, 0.6, 3, 3.75],
     [19, 50, 500, 12.2],
     [20, 1, 700000, 70000],
+    [21, 16, 3, 0.75],
+    [22, 10, 10, 503.292121],
+    [23, 4, 2, 4],
+    [24, 25, 50, -1 / 3],
   ];
   assert.equal(new Set(benchmarks.map(([id]) => id)).size, problems.length);
   for (const [id, x, y, result] of benchmarks) {
@@ -174,9 +178,9 @@ test("legacy and imported drafts preserve only valid code paths and bounded text
   assert.deepEqual(old.repairs, []);
   const x = clean({
     ...empty(),
-    repairs: [1, 2, 1, 21, "3"],
-    saved: ["debug/1", "debug", "debug/21"],
-    programs: { 1: "speed * speed", 2: 42, 3: "a".repeat(800), 21: "noise" },
+    repairs: [1, 2, 1, 25, "3"],
+    saved: ["debug/1", "debug", "debug/25"],
+    programs: { 1: "speed * speed", 2: 42, 3: "a".repeat(800), 25: "noise" },
   });
   assert.deepEqual(x.repairs, [1, 2]);
   assert.deepEqual(x.saved, ["debug/1"]);

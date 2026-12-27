@@ -17,6 +17,53 @@ const run = (id, setting) => models[id - 1](setting);
 const near = (a, b, epsilon = 1e-9) =>
   assert.ok(Math.abs(a - b) <= epsilon, `${a} differs from ${b}`);
 
+test("new projects recover calibration, bandwidth, thermal evolution and reflection", () => {
+  const calibrated = run(21, 0).rows;
+  assert.deepEqual(
+    calibrated.map((row) => row[3]),
+    [1, -2, 2, -2, 1],
+  );
+  for (const change of [-10, 0, 10]) {
+    const rows = run(21, change).rows;
+    near(
+      rows.reduce((sum, row) => sum + row[3], 0),
+      0,
+    );
+    near(
+      rows.reduce((sum, row) => sum + row[0] * row[3], 0),
+      0,
+    );
+    near(rows[0][2], 5 - change / 5);
+  }
+  for (const resistance of [10, 20, 40]) {
+    const rows = run(22, resistance).rows;
+    const peak = rows.find((r) => Math.abs(r[4]) < 1e-10);
+    near(peak[1], 5 / resistance);
+    near(peak[5], peak[6]);
+    near(peak[3], 25 / resistance);
+    const aboveHalf = rows.filter((r) => r[1] >= r[2]);
+    near(
+      aboveHalf.at(-1)[0] - aboveHalf[0][0],
+      resistance / (2 * Math.PI * 0.01),
+      10.1,
+    );
+  }
+  for (const step of [1, 2, 4]) {
+    const rows = run(23, step).rows;
+    const r = (4 * 0.1) / (step * step);
+    const gain = 1 - 4 * r * Math.sin((Math.PI * step) / 80) ** 2;
+    near(rows.at(-1)[1], 40 * gain ** 400);
+    near(rows.at(-1)[2], 40 * Math.exp(-(Math.PI ** 2) / 10));
+  }
+  assert.throws(() => run(23, 0.5), RangeError);
+  for (const load of [0, 25, 50, 100]) {
+    const rows = run(24, load).rows;
+    const echo = rows.find(([t]) => t === 300)[3];
+    near(50 * (1 + echo), load * (1 - echo));
+    assert.equal(rows.filter((r) => r[3]).length, load === 50 ? 0 : 4);
+  }
+});
+
 test("all project settings have a linked lesson, readable plots and complete data", () => {
   assert.deepEqual(
     Object.keys(studies).map(Number),

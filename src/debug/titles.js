@@ -20,6 +20,10 @@ export const titles = {
   18: "A controller that runs backwards",
   19: "Resolution and aperture",
   20: "Reading a dip in starlight",
+  21: "Averaging away the wrong error",
+  22: "The resonance that moved",
+  23: "A heat solver that overshoots",
+  24: "An echo with the wrong sign",
 };
 
 export const maxLength = 220;

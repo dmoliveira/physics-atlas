@@ -1,4 +1,5 @@
 import { titles } from "./titles.js";
+import { paths } from "../course.js";
 // Each grid contains five values on each axis. Keep the executable reference
 // independent of the suggested repair, including the algebraic form where possible.
 function axis(name, unit, ...values) {
@@ -344,5 +345,65 @@ export const problems = [
     "The loss of light equals the ratio of projected areas. Convert the percentage to a fraction, then take its square root to recover the radius ratio. A 1% dip corresponds to a 10% radius ratio in this idealised model.",
     "Estimate how much the inferred radius changes for a 10% relative error in the measured depth at fixed stellar radius.",
   ),
-];
+  problem(
+    21,
+    "mean-uncertainty",
+    titles[21],
+    "A sensor averages independent measurements. The random spread of a single reading is sigma in millimetres. Return the standard error of the average in millimetres.",
+    axis("count", "samples", 1, 4, 9, 16, 25),
+    axis("sigma", "mm", 0.5, 1, 2, 3, 4),
+    "Standard error (mm)",
+    "sigma / count",
+    "sigma / Math.sqrt(count)",
+    (n, s) => Math.sqrt((s * s) / n),
+    "At four readings the spread should be half the single-reading value. The variance of an average falls with sample count.",
+    "Square the single-reading spread, divide that variance by the number of independent readings and take the root. This keeps the answer in millimetres. A fixed bias would survive averaging.",
+    "Include a constant offset of 0.5 mm and calculate the RMS error at each sample count.",
+  ),
+  problem(
+    22,
+    "series-resonance",
+    titles[22],
+    "Calculate the series resonant frequency in hertz. Both components are ideal. Use the given coil inductance in millihenries and capacitance in microfarads.",
+    axis("coil", "mH", 5, 10, 20, 40, 80),
+    axis("capacitance", "µF", 2, 5, 10, 20, 50),
+    "Frequency (Hz)",
+    "1 / Math.sqrt(coil * 0.001 * capacitance * 0.000001)",
+    "1 / (2 * Math.PI * Math.sqrt(coil * 0.001 * capacitance * 0.000001))",
+    (l, c) => Math.sqrt(1e9 / (l * c)) / (2 * Math.PI),
+    "The output has the right trend but it is high by a constant factor. How many radians are in a cycle?",
+    "The reciprocal square root gives angular frequency in radians per second. Divide by 2π for cycles per second. At 10 mH and 10 µF the result is about 503.3 Hz.",
+    "Predict the change in frequency if both component values double. Check that by testing a new pair.",
+  ),
+  problem(
+    23,
+    "diffusion-step",
+    titles[23],
+    "Find the largest allowed time step for the explicit one-dimensional diffusion rule. The grid spacing is in millimetres and the diffusivity is in square millimetres per second. Require the ratio D times step over spacing squared to be at most one half.",
+    axis("spacing", "mm", 0.5, 1, 2, 3, 4),
+    axis("diffusion", "mm²/s", 0.5, 1, 2, 4, 8),
+    "Step (s)",
+    "spacing / (2 * diffusion)",
+    "spacing ** 2 / (2 * diffusion)",
+    (h, d) => (0.5 * h) / (d / h),
+    "At a spacing of 1 mm the current code happens to work. Try 2 mm and check the units of the numerator.",
+    "The second spatial difference has a denominator of spacing squared. The allowable step is half the squared grid spacing divided by diffusivity. Halving the spacing quarters the step.",
+    "Try a fixed step of 0.1 s at 4 mm²/s. Find the smallest spacing that keeps the explicit update stable.",
+  ),
+  problem(
+    24,
+    "reflection-coefficient",
+    titles[24],
+    "A pulse travels down a lossless line to a real load. Return the signed reflected voltage divided by incident voltage at the load. Both impedances are given in ohms.",
+    axis("load", "Ω", 0, 25, 50, 100, 150),
+    axis("line", "Ω", 25, 40, 50, 75, 100),
+    "Voltage ratio",
+    "(line - load) / (line + load)",
+    "(load - line) / (load + line)",
+    (r, z) => 1 - (2 * z) / (r + z),
+    "A short circuit should force the total voltage to zero. What sign must the reflected voltage have?",
+    "Subtract line impedance from load impedance. With a short circuit, the result is −1, and a matched line gives zero. A load above the line impedance returns a positive voltage.",
+    "Calculate the returned power fraction. Try different loads that produce the same fraction with opposite voltage signs.",
+  ),
+].sort((a, b) => paths[a.id - 1].order - paths[b.id - 1].order);
 export const byID = (id) => problems.find((p) => p.id === id);

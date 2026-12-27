@@ -300,4 +300,65 @@ export const studies = {
       "For a dark disk fully inside a uniformly bright star, depth is the ratio of the two areas. Taking the square root of 0.01 gives a radius ratio of 0.1, or about 70,000 km. The simulated record contains five three-hour events sampled every ten minutes. A flux threshold locates them. Estimate the period from the first and last centres, then align and average samples at the same phase. An error of 20 minutes per orbit shifts the fifth event by 80 minutes relative to the first.",
     next: "Compare the width and position of the folded dip for the three trial periods. A grazing planet covers less area and the stellar limb can be darker. How would those effects change the radius inferred from a single depth?",
   },
+  21: {
+    title: "Can one point move an entire calibration?",
+    lesson: "line-fit",
+    question:
+      "The sensor has five reference positions between 0 and 40 cm. Fit a straight line to the readings. Predict the position corresponding to 55 mV. Which part of the calibration changes when only the last voltage rises by 10 mV?",
+    label: "Change at 40 cm",
+    options: [
+      [0, "Original readings"],
+      [10, "Add 10 mV"],
+      [-10, "Subtract 10 mV"],
+    ],
+    reasoning:
+      "The original mean position is 20 cm and the mean signal is 45 mV. The centred products sum to 2000 cm·mV and the squared distances sum to 1000 cm². This gives 2 mV/cm and an intercept of 5 mV. Invert the line to obtain (55 − 5)/2 = 25 cm. Adding 10 mV at 40 cm increases the centred products by 20 × 10 and the mean voltage by 2 mV. The new line is 2.2x + 3, giving about 23.64 cm for the same signal.",
+    next: "Plot the residuals. Repeat the change at the 20 cm mark in your own program. Which reading can shift the intercept while leaving the slope fixed?",
+  },
+  22: {
+    title: "How sharp is the resonance?",
+    lesson: "series-resonance",
+    question:
+      "A resistor, coil and capacitor share a 5 V RMS supply. Predict the frequency of greatest current. At what current does the resistor dissipate exactly half of its peak power?",
+    label: "Series resistance",
+    options: [
+      [20, "20 Ω"],
+      [10, "10 Ω"],
+      [40, "40 Ω"],
+    ],
+    reasoning:
+      "For 10 mH and 10 µF, the resonance is 1/(2π√(LC)) ≈ 503.29 Hz. With 20 Ω the peak current is 0.25 A. The resistor absorbs I²R, so half power occurs at 0.25/√2 ≈ 0.177 A. At these frequencies the net reactance equals +R or −R. Solving both quadratic equations gives about 368.70 Hz and 687.01 Hz. Their difference is R/(2πL). The resonance is their geometric mean.",
+    next: "Display the coil and capacitor voltages at resonance with 10 Ω. Why can each exceed 5 V? Then compare the bandwidths at 10, 20 and 40 Ω.",
+  },
+  23: {
+    title: "Test a heat solver against a known curve",
+    lesson: "diffusion-step",
+    question:
+      "A rod starts with a half-sine temperature profile and a centre 40 K above ambient. Its ends stay at ambient. How close should the numerical centre reading be to the exact result after 40 seconds?",
+    label: "Grid spacing",
+    options: [
+      [4, "4 mm"],
+      [2, "2 mm"],
+      [1, "1 mm"],
+    ],
+    reasoning:
+      "The exact amplitude falls as 40 exp(−απ²t/L²). With L = 40 mm and α = 4 mm²/s, the centre has about 14.91 K left after 40 s. For a 0.1 s step the update ratio is 0.4/h² when h is in millimetres. At 1 mm it is 0.4, within the one-half limit. Using a second array ensures that every neighbour comes from the previous time. The time and space errors can have opposite signs, so the signed error may cross zero as the grid changes.",
+    next: "Compare the 2 mm and 1 mm runs. Halve the time step in the source file and double the number of steps to keep 40 s of simulated time. What happens to the centre error?",
+  },
+  24: {
+    title: "Locate a cable mismatch from an echo",
+    lesson: "reflection-coefficient",
+    question:
+      "A short 1 V pulse leaves a source on a lossless 50 Ω line. The source records a second pulse 300 ns later. Estimate the distance to the discontinuity and explain what the sign of the return reveals.",
+    label: "Load resistance",
+    options: [
+      [25, "25 Ω"],
+      [50, "50 Ω"],
+      [100, "100 Ω"],
+      [0, "Short circuit"],
+    ],
+    reasoning:
+      "At 2 × 10⁸ m/s a 300 ns round trip covers 60 m, so the load is 30 m away. Divide the returned amplitude by the incident amplitude to obtain Γ. For a 25 Ω load the coefficient is −1/3. For 100 Ω it is +1/3. The line carries the same fraction of the incident power back in either case. A matched load returns no pulse, leaving the distance unknown from this trace alone.",
+    next: "Try a short circuit, then change the programmed pulse duration to 320 ns. The returning pulse overlaps the outgoing one. How could you isolate the echo if you know the incident waveform?",
+  },
 };
