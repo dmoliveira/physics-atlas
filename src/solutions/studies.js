@@ -150,4 +150,154 @@ export const studies = {
       "A responsivity of 0.4 A/W and a resistance of 50 kΩ give 0.02 V per µW. The 20 mV offset therefore represents 1 µW. A 12-bit converter has 4096 bins across 3.3 V. Using the centre of each bin gives a voltage estimate with at most half a bin of rounding error inside the range. Above full scale the code stays at 4095. Subtracting an offset cannot recover the lost information.",
     next: "Plot the corrected error. Check it at 100 and 180 µW, then change the offset. How would you choose a resistance that would keep a 200 µW input below 3.3 V with a 20 mV offset?",
   },
+  7: {
+    title: "How long does a processor take to warm up?",
+    lesson: "cooling",
+    question:
+      "A 12 W device starts at room temperature. Its heat capacity is 80 J/K and its cooling coefficient is 0.6 W/K. At what temperature rise does all the input power leave as heat?",
+    label: "Integration step",
+    options: [
+      [1, "1 second"],
+      [2, "0.5 seconds"],
+      [4, "0.25 seconds"],
+    ],
+    reasoning:
+      "Initially there is no cooling, so the rise starts at 12/80 = 0.15 K/s. For a rise ΔT, cooling removes 0.6ΔT watts. Equating this to the input gives 20 K. The time constant is 80/0.6 ≈ 133 s. The exact rise is 20(1 − exp(−t/133.33)) K. One time constant gets the block about 63% of the way to equilibrium. Compare this curve with the stepwise energy balance.",
+    next: "Plot the error and halve the time step. Does the maximum error also halve? A real processor has several materials and a changing load. Which parts of the model would you change first?",
+  },
+  8: {
+    title: "Calibrate a pressure-based flow sensor",
+    lesson: "bernoulli",
+    question:
+      "Water flows through a horizontal duct that narrows from 20 to 10 cm². At 2 m/s inlet speed, estimate the flow and pressure drop. How will a loss of mechanical energy affect your estimate?",
+    label: "Loss coefficient",
+    options: [
+      [0, "0 · ideal flow"],
+      [0.3, "0.3"],
+      [0.8, "0.8"],
+    ],
+    reasoning:
+      "The inlet area is 0.002 m², so 2 m/s gives 0.004 m³/s, or 4 L/s. Continuity doubles the outlet speed to 4 m/s. The ideal pressure drop is ½ × 1000 × (4² − 2²) = 6000 Pa. A loss coefficient K adds Kρv₂²/2 to that drop. A sensor calibrated for the ideal pipe then infers a larger flow from the same true flow. The straight line against squared speed survives if K stays constant.",
+    next: "Take the 2 m/s and 4 m/s readings. What multiple relates the drops? Invert the calibration using the slope from a run with losses, and test the corrected flow at a third speed.",
+  },
+  9: {
+    title: "Measure an orbit from its projection",
+    lesson: "orbit",
+    question:
+      "A circular orbit looks elliptical when viewed at an angle. Will changing the viewing inclination alter the period you measure? Predict the slope of log period against log radius.",
+    label: "Inclination to the image plane",
+    options: [
+      [0, "0°"],
+      [45, "45°"],
+      [80, "80°"],
+    ],
+    reasoning:
+      "At radius r the speed is √(GM/r) and the period is 2πr divided by that speed. Substituting gives P ∝ r³ᐟ². Taking logarithms turns this into a line of slope 1.5. The program fits the slope using the centred sums of products and squares. At 12,000 km and 45° inclination the apparent minor radius is 12,000 cos 45° ≈ 8485 km. The actual radius and the period stay fixed.",
+    next: "Compare the projected radius at 0° and 80°. If you accidentally substitute the minor radius into the period formula, what fraction of the true period would you predict?",
+  },
+  17: {
+    title: "Rotate a beam without adding material",
+    lesson: "cantilever",
+    question:
+      "A 20 mm wide, 10 mm deep beam projects 0.4 m from a fixed support. Under a 2 N end load, how will the tip deflection change when you turn the section through 90°?",
+    label: "Initial section depth",
+    options: [
+      [10, "10 mm"],
+      [15, "15 mm"],
+      [20, "20 mm"],
+    ],
+    reasoning:
+      "The second moment of area is bh³/12 about the neutral axis. The original dimensions in metres give I ≈ 1.667 × 10⁻⁹ m⁴. Turning the section doubles the depth and halves the width, multiplying I by four with the same mass. For a 70 GPa modulus, FL³/(3EI) gives 0.366 mm initially and about 0.0914 mm after rotation. This calculation assumes a slender beam, small deflection and an ideal clamp.",
+    next: "Change the initial depth and compare the two slopes. Find the depth that would make a rotation irrelevant. What additional information would you need to predict failure under a larger load?",
+  },
+  18: {
+    title: "Track a target with a late measurement",
+    lesson: "loop-stability",
+    question:
+      "A robot starts at zero and aims for 1 m. At a gain of 4 per second and a 0.1 s update interval, predict its first three positions. How does a 1 m/s speed limit change them?",
+    label: "Feedback gain",
+    options: [
+      [4, "4 per second"],
+      [12, "12 per second"],
+      [21, "21 per second"],
+    ],
+    reasoning:
+      "For unrestricted velocity, each update multiplies the position error by 1 − 0.1K. With K = 4 this gives positions 0.4, 0.64 and 0.784 m. A speed limit of 1 m/s allows just 0.1 m per step. At K = 12 the unrestricted error alternates sign and decays. At K = 21 its magnitude grows. A one-step delay makes the new correction depend on the previous error, which can keep the robot moving after it has reached the target.",
+    next: "Choose the unrestricted error, then the delayed error. At which gain does the speed limit keep the motion bounded while a delayed reading prevents it from staying within 2 cm of the target?",
+  },
+  10: {
+    title: "A one-line change to the integrator",
+    lesson: "symplectic",
+    question:
+      "A mass oscillates without damping. Start at x = 1 with v = 0, unit mass and unit stiffness. Both algorithms take the same number of steps. Which one keeps the energy closer to 0.5 J after 100 seconds?",
+    label: "Time step",
+    options: [
+      [5, "0.2 s"],
+      [10, "0.1 s"],
+      [20, "0.05 s"],
+    ],
+    reasoning:
+      "Forward Euler sets x′ = x + hv and v′ = v − hx. Adding their squares cancels the cross terms and multiplies energy by 1 + h² on every step. Even a small error grows over hundreds of iterations. Symplectic Euler uses the updated velocity in the position step. For this oscillator and 0 < h < 2, its energy oscillates in a bounded band around the expected value.",
+    next: "Switch to forward energy. At h = 0.1 s, compare the last row to 0.5 × 1.01¹⁰⁰⁰. Then halve the step. Which method benefits most over this interval?",
+  },
+  11: {
+    title: "Count detections near a node",
+    lesson: "well",
+    question:
+      "An electron occupies one stationary state in a 2 nm box. Sketch the density for n = 2. How many detections do you expect in a finite bin next to the central node?",
+    label: "State",
+    options: [
+      [2, "n = 2"],
+      [1, "n = 1"],
+      [3, "n = 3"],
+    ],
+    reasoning:
+      "Draw a trial position uniformly across the box and accept it with probability sin²(nπx/L). Half the proposals pass on average. Normalising the accepted positions gives density 2 sin²(nπx/L)/L. Divide each count by the sample size and bin width to estimate that density. Integrating the exact curve across each bin gives the mean density used for the comparison. The probability is zero at the node itself, but the bin also contains nearby points.",
+    next: "Compare observed and expected hits next to x = 1 nm for the second state. Change the fixed seed, then increase the sample size in the downloaded program. Which difference shrinks most reliably?",
+  },
+  12: {
+    title: "When is the low-speed clock estimate accurate?",
+    lesson: "dilation",
+    question:
+      "A light pulse leaves the lower mirror of a moving clock and returns to it after a proper interval of 3 µs. Predict the duration in the laboratory at 0.6c. Where does the approximation 1 + β²/2 first miss by more than 1%?",
+    label: "Proper tick",
+    options: [
+      [3, "3 µs"],
+      [6, "6 µs"],
+      [12, "12 µs"],
+    ],
+    reasoning:
+      "Emission and return occur at the same place in the clock frame. In the lab they occur at different positions, so the two events require synchronised lab clocks to measure the interval. At β = 0.6 the factor γ = 1/√(1 − β²) is 1.25. The laboratory interval is 3.75 µs. The approximation gives 1.18, which is 5.6% low. The program reports the first sampled speed above the 1% error limit.",
+    next: "Change the proper tick and plot relative error. Does the threshold move? Try a finer speed grid and check γ(0). In your own copy, call the factor function with β = 1 and examine the error.",
+  },
+  19: {
+    title: "Balance diffraction against light collection",
+    lesson: "aperture",
+    question:
+      "For a 50 mm lens and 4 µm pixels, choose the smallest opening that keeps the diameter of the first dark ring within two pixels. Will the same setting work for red and blue light?",
+    label: "Wavelength",
+    options: [
+      [550, "550 nm · green"],
+      [450, "450 nm · blue"],
+      [650, "650 nm · red"],
+    ],
+    reasoning:
+      "The ideal Airy diameter is 2.44λN, where N is the f-number. At 550 nm and f/4 the diameter is 5.37 µm, or 1.34 pixels. At f/8 it is 2.68 pixels. Of the four settings f/2, f/4, f/8 and f/16, f/4 is the smallest opening that passes. The table also includes intermediate stops. Since pupil area scales as 1/N², each doubling of N admits one quarter as much light at fixed exposure.",
+    next: "Try f/5.6 at each wavelength. Which wavelengths meet the limit? How would you test the effects of defocus, lens aberrations and a broad spectrum on the real image?",
+  },
+  20: {
+    title: "Fold five passages of a planet",
+    lesson: "transit",
+    question:
+      "A 700,000 km radius star loses 1% of its light during a full transit. Estimate the planet’s radius. What will the averaged dip look like if the period you use for folding is a little too long?",
+    label: "Period used for folding",
+    options: [
+      [0, "Measured period"],
+      [20, "20 minutes too long"],
+      [-30, "30 minutes too short"],
+    ],
+    reasoning:
+      "For a dark disk fully inside a uniformly bright star, depth is the ratio of the two areas. Taking the square root of 0.01 gives a radius ratio of 0.1, or about 70,000 km. The simulated record contains five three-hour events sampled every ten minutes. A flux threshold locates them. Estimate the period from the first and last centres, then align and average samples at the same phase. An error of 20 minutes per orbit shifts the fifth event by 80 minutes relative to the first.",
+    next: "Compare the width and position of the folded dip for the three trial periods. A grazing planet covers less area and the stellar limb can be darker. How would those effects change the radius inferred from a single depth?",
+  },
 };
