@@ -26,9 +26,12 @@ export function chart({
   dots = false,
   connect = true,
   origin = true,
+  reference = [],
+  referenceLabel = "",
 }) {
-  const xs = points.map((p) => p[0]),
-    ys = points.map((p) => p[1]);
+  const all = points.concat(reference);
+  const xs = all.map((p) => p[0]),
+    ys = all.map((p) => p[1]);
   let left = Math.min(...xs),
     right = Math.max(...xs),
     low = Math.min(...ys),
@@ -54,15 +57,20 @@ export function chart({
     const y = top + (height * i) / 4;
     return `<path d="M${pad} ${y}h${width}" class="guide"/><text x="${pad - 9}" y="${y + 6}" text-anchor="end">${tight(high - ((high - low) * i) / 4)}</text>`;
   }).join("");
+  const labels = [...new Set(xs)].sort((a, b) => a - b);
+  const roomForLabels = labels.every(
+    (n, i) => !i || X(n) - X(labels[i - 1]) >= 54,
+  );
   const ticks =
-    dots && points.length <= 8
-      ? [...new Set(xs)].sort((a, b) => a - b)
+    dots && points.length <= 8 && roomForLabels
+      ? labels
       : [left, (left + right) / 2, right];
-  const caption = `${yLabel} against ${xLabel}${marker ? ". Selected " + readable(marker[0]) + " and " + readable(marker[1]) : ""}`;
-  return `<div class="chart"><div class="chart-label">${yLabel}</div><svg viewBox="0 0 648 294" role="img" aria-label="${caption}" xmlns="http://www.w3.org/2000/svg">
+  const caption = `${yLabel} against ${xLabel}${reference.length ? ". Compared with " + referenceLabel : ""}${marker ? ". Selected " + readable(marker[0]) + " and " + readable(marker[1]) : ""}`;
+  return `<div class="chart"><div class="chart-label">${yLabel}${reference.length ? `<span>${referenceLabel}</span>` : ""}</div><svg viewBox="0 0 648 294" role="img" aria-label="${caption}" xmlns="http://www.w3.org/2000/svg">
  ${guide}<path d="M${pad} ${top}v${height}h${width}" class="axes"/>
  ${low < 0 && high > 0 ? `<path class="axes" d="M${pad} ${Y(0)}h${width}"/>` : ""}
  ${ticks.map((n) => `<text x="${X(n)}" y="251" text-anchor="middle">${tight(n)}</text>`).join("")}
+ ${reference.length ? `<polyline class="reference" points="${reference.map(coord).join(" ")}"/>` : ""}
  ${connect ? `<polyline class="trace" points="${line}"/>` : ""}
  ${dots ? points.map(([x, y]) => `<circle cx="${X(x)}" cy="${Y(y)}" r="5.7" class="pt"/>`).join("") : ""}
  ${marker ? `<path class="cross" d="M${pad} ${Y(marker[1])}H${X(marker[0])}V${top + height}"/><circle cx="${X(marker[0])}" cy="${Y(marker[1])}" r="8.5" class="focus-pt"/>` : ""}

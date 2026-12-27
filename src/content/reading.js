@@ -23,6 +23,30 @@ const readings = [
     [6, 11, 12, 16, 19],
   ],
   [
+    "RC circuits",
+    "OpenStax · Charging, discharging and the time constant",
+    "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits",
+    [4, 16],
+  ],
+  [
+    "Fluid dynamics",
+    "OpenStax · Continuity and pressure in a moving fluid",
+    "https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics",
+    [8],
+  ],
+  [
+    "Forced oscillations",
+    "OpenStax · Driven motion and resonance",
+    "https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations",
+    [14],
+  ],
+  [
+    "Time dilation",
+    "OpenStax · Comparing a full light-clock tick in two frames",
+    "https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation",
+    [12],
+  ],
+  [
     "Astronomy 2e",
     "OpenStax · Stars, exoplanets and cosmology",
     "https://openstax.org/details/books/astronomy-2e",
@@ -135,6 +159,18 @@ const readings = [
     "Introduction to Robotics and Perception · Wheel and body velocities",
     "https://www.roboticsbook.org/S52_diffdrive_actions.html",
     [18],
+  ],
+  [
+    "Robot arm singularities",
+    "Modern Robotics · Lost directions of motion at full extension",
+    "https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/",
+    [18],
+  ],
+  [
+    "What’s a transit?",
+    "NASA Science · Detecting a planet from changes in starlight",
+    "https://science.nasa.gov/exoplanets/whats-a-transit/",
+    [20],
   ],
   [
     "Stars",

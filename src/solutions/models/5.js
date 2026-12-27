@@ -32,6 +32,7 @@ export default function helix(chargeToMass) {
     vy = nextY;
   }
   const last = rows.at(-1);
+  const turn = chargeToMass > 0 ? "clockwise" : "anticlockwise";
   return {
     columns: [
       "Time (s)",
@@ -46,6 +47,6 @@ export default function helix(chargeToMass) {
     rows,
     reference: 2,
     start: Math.PI / 4,
-    summary: `Each turn takes ${(100 * dt).toFixed(3)} s. After two turns the particle has moved ${last[3].toFixed(3)} m along the field and its transverse speed is ${last[6].toFixed(2)} m/s.`,
+    summary: `Viewed from +z the particle turns ${turn}. Each turn takes ${(100 * dt).toFixed(3)} s. After two turns the particle has moved ${last[3].toFixed(3)} m along the field and its transverse speed is ${last[6].toFixed(2)} m/s.`,
   };
 }

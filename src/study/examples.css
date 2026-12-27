@@ -173,6 +173,12 @@
   #context {
     padding: 18px;
   }
+  #context-check {
+    display: flex;
+  }
+  #context-check input {
+    flex: 1 1 80px;
+  }
   #context h2 {
     font-size: 19px;
   }

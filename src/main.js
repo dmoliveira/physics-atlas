@@ -213,6 +213,13 @@ const records = studyPaths
         i: Target,
       },
       {
+        url: "practice?kind=applications",
+        title: "Application challenges",
+        type: "Study tools",
+        words: "real world examples problems in context",
+        i: Lightbulb,
+      },
+      {
         url: "review",
         title: "Spaced practice",
         type: "Study tools",
@@ -344,7 +351,7 @@ function catalogue(mode) {
   const top =
     mode === "path"
       ? ""
-      : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Turn theory into a working model. Each brief includes three milestones and a place to share your work."}</p></div>`;
+      : `<div class="intro">${back()}<h1>${title}</h1><p>${mode === "lab" ? "Change a parameter, watch the result, then test your prediction." : "Start with a prediction and a short JavaScript function. Compare your result with a worked solution, then download the program and data for your own experiments."}</p></div>`;
   return `${mode === "path" ? hero() : ""}<section class="wrap section">${top}${mode === "project" ? designBanner(mediaAPI()) : ""}
  <div class="row catalogue">${mode === "path" ? `<div class="route-choice"><h2>${title}</h2>${go("workshops", icon(GraduationCap, 17) + "Guided workshops " + icon(ArrowRight, 15))}</div>` : mode === "project" ? `<div class="route-choice"><h2>All topics</h2>${go("debug", icon(CodeXml, 17) + "Debug the model " + icon(ArrowRight, 15))}</div>` : "<h2>All topics</h2>"}
  <div class="actions filters">
@@ -464,6 +471,7 @@ function projectView(p) {
  <div class="row">${pathHeader(p)}${save(url)}</div><h1>${p.project}</h1>
  <ol class="steps">${p.milestones.map((m, j) => `<li><b>${["Predict", "Build & test", "Explain"][j]}</b><p>${m}</p></li>`).join("")}</ol>
  <section class="panel" id="tutorial"></section>
+ <details class="panel" id="project-solution"><summary>Worked solution</summary></details>
  <h2>Debug the model</h2>
  <p>Repair one expression, compare the curves and test 25 input pairs.</p>
  ${rowFor("debug/" + p.id, state.repairs.includes(p.id))}
@@ -516,6 +524,7 @@ function review() {
 }
 function learning() {
   const next = resume(),
+    nextTask = lessons.find((l) => !state.applications.includes(l.slug)),
     notes = Object.keys(state.notes).filter((k) => state.notes[k]);
   return `<section class="wrap section">${back()}<div class="row"><h1>My learning</h1>${go("bookmarks", icon(Bookmark) + "Bookmarks (" + state.saved.length + ")", "btn")}</div>
  <div class="metrics">${[
@@ -560,6 +569,7 @@ function learning() {
    .join("")}
  </div><div>
  <div class="panel"><h3>Applications</h3><p>${state.applications.length} of ${lessons.length} solved</p>
+ ${nextTask ? `<p>${go("lesson/" + nextTask.slug + "?part=context", "Next challenge · " + nextTask.title + icon(ArrowRight, 16))}</p>` : ""}
  ${go("practice?kind=applications", "Practise applications" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Practice sets</h3><p>${Object.values(state.scores).reduce((n, row) => n + row.count, 0)} completed · ${state.sets.filter((row) => row.answers.includes(null)).length} in progress</p>${go("practice", "Choose a set" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Guided workshops</h3>
@@ -760,7 +770,7 @@ function render(stay = false) {
     const target = $("#tutorial");
     import("./tutorial.js")
       .then(({ tutorial }) => {
-        if (target.isConnected) tutorial(target, unit.id);
+        if (target.isConnected) tutorial(target, unit.id, params, mediaAPI());
       })
       .catch(() => {
         if (target.isConnected)

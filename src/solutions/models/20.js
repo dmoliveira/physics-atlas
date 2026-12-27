@@ -60,6 +60,6 @@ export default function transit(periodErrorMinutes) {
     rows,
     reference: 2,
     start: 0,
-    summary: `The ${centres.length} events give a period of ${measured / samplesPerDay} days and a depth of ${(100 * depth).toFixed(3)}%. The estimated planet radius is ${radius.toFixed(0)} km. Folding uses a period of ${(trial / samplesPerDay).toFixed(5)} days.`,
+    summary: `The ${centres.length} events give a period of ${measured / samplesPerDay} days and a depth of ${(100 * depth).toFixed(3)}%. The estimated planet radius is ${Math.round(radius).toLocaleString("en-US")} km. Folding uses a period of ${(trial / samplesPerDay).toFixed(5)} days.`,
   };
 }

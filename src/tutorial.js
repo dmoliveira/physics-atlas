@@ -1,4 +1,5 @@
 import { examples } from "./content/starter-inputs.js";
+import { workedProject } from "./solutions/player.js";
 const functions = import.meta.glob("./starters/*.js", {
   eager: true,
   import: "default",
@@ -8,7 +9,8 @@ const source = import.meta.glob("./starters/*.js", {
   query: "?raw",
   import: "default",
 });
-export function tutorial(el, id) {
+export function tutorial(el, id, params, api) {
+  workedProject(el.nextElementSibling, id, params, api);
   const path = "./starters/" + id + ".js";
   const [label, min, max, step, start, unit] = examples[id - 1];
   const code = source[path],
