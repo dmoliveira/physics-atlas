@@ -41,7 +41,7 @@ export default {
     "",
     0.8 / 0.4,
     "Use each original length to calculate strain. At a fixed modulus, the stress ratio is the strain ratio.",
-    "The strains are 0.00016/0.4 = 0.0004 and 0.00016/0.8 = 0.0002. The shorter bar has twice the stress. Plotting stress against strain rather than load against extension gives a common line with slope E for the same material.",
+    "The strains are 0.00016/0.4 = 0.0004 and 0.00016/0.8 = 0.0002. The shorter bar has twice the stress. Plotting stress against strain gives a common line with slope E for the same material. Load against extension would give different slopes for different lengths.",
   ),
   viscosity: task(
     "A stationary wall and a moving plate are 2 mm apart. The plate travels at 0.8 m/s. With no slip and a linear velocity profile, find the fluid speed 0.5 mm away from the stationary wall.",

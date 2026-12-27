@@ -6,7 +6,7 @@ export default {
     "mC",
     (60 + 40) / 2 + (40 + 20) / 2 + (20 + 10) / 2,
     "Average the two endpoints of each one-second interval. One milliampere for one second delivers a millicoulomb.",
-    "The three mean currents are 50, 30 and 15 mA. Each lasts one second, so the total is 95 mC. Adding all four samples as if they each covered one second would count too much time.",
+    "The three interval means are 50, 30 and 15 mA. Each interval lasts one second, so the total is 95 mC. Adding all four samples as if they each covered one second would count too much time.",
   ),
   voltage: task(
     "A sensor output is 1.80 V above its local ground. That ground sits 0.15 V above the receiver’s ground. What voltage does the receiver measure between the signal wire and its own ground?",
