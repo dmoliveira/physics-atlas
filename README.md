@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml"><img alt="Test and publish" src="https://github.com/dmoliveira/physics-atlas/actions/workflows/pages.yml/badge.svg"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/"><img alt="Open the course" src="https://img.shields.io/badge/lessons-160-64ebcc?labelColor=122035"></a>
+  <a href="https://dmoliveira.github.io/physics-atlas/#/practice?kind=applications"><img alt="160 application challenges" src="https://img.shields.io/badge/applications-160-64ebcc?labelColor=122035"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/#/labs"><img alt="40 interactive labs" src="https://img.shields.io/badge/interactive_labs-40-aecfff?labelColor=122035"></a>
   <a href="https://dmoliveira.github.io/physics-atlas/#/videos"><img alt="24 narrated films" src="https://img.shields.io/badge/narrated_films-24-f6b885?labelColor=122035"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-ffd585?labelColor=122035"></a>
@@ -61,7 +62,7 @@ The [media library](https://dmoliveira.github.io/physics-atlas/#/videos) has 24 
 
 ## 🧭 A suggested four-year route
 
-Each path has eight narrated lessons, a short film, two interactive labs with 18-second captioned demonstrations and a three-part programming project. Start anywhere. Each path lists its prerequisites.
+Each path has eight narrated lessons, a short film, two interactive labs with 18-second captioned demonstrations and a three-part programming project. Each lesson has three worked examples, for 480 across the course. Start anywhere. Each path lists its prerequisites.
 
 | Year | Learning path | Project |
 | --- | --- | --- |
@@ -85,6 +86,17 @@ Each path has eight narrated lessons, a short film, two interactive labs with 18
 |  | [18 Relativity & spacetime](https://dmoliveira.github.io/physics-atlas/#/path/12) | [Build a clock comparison tool](https://dmoliveira.github.io/physics-atlas/#/project/12) |
 |  | [19 Photonics & imaging](https://dmoliveira.github.io/physics-atlas/#/path/19) | [Choose a camera aperture](https://dmoliveira.github.io/physics-atlas/#/project/19) |
 |  | [20 Stars & cosmology](https://dmoliveira.github.io/physics-atlas/#/path/20) | [Read an exoplanet transit](https://dmoliveira.github.io/physics-atlas/#/project/20) |
+
+## 💻 Run a complete project
+
+Open **Worked solution** on any of the 20 projects. Predict the outcome, change an assumption and inspect a sample on the graph. Choose another column to plot or open the table to see all the values. Download the data as CSV and run the JavaScript file with Node.js. **Copy run link** shares the chosen setting and graph.
+
+| Year | Investigation | What to look for |
+| --- | --- | --- |
+| 1 | [Launch a ball at 120 updates per second](https://dmoliveira.github.io/physics-atlas/#/project/1?part=solution&run=120&column=3) | Halve the time step. How does the error in the predicted range change? |
+| 2 | [Compare two windows on a simulated signal](https://dmoliveira.github.io/physics-atlas/#/project/15?part=solution&run=1) | Move a tone between frequency bins and look for energy in neighbouring bins. |
+| 3 | [Delay a robot’s position measurement](https://dmoliveira.github.io/physics-atlas/#/project/18?part=solution&run=12) | How far does a speed-limited controller overshoot with a one-sample delay? |
+| 4 | [Fold five simulated transits](https://dmoliveira.github.io/physics-atlas/#/project/20?part=solution&run=20) | Use a period 20 minutes too long. Compare the averaged dip with the measured period. |
 
 ## 🐛 Debug the model
 
@@ -126,10 +138,10 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 
 ## 💡 Four questions to investigate
 
-- [What does a camera measure?](https://dmoliveira.github.io/physics-atlas/#/lesson/units) Calibrate a conveyor image, then estimate a box’s speed.
-- [Can a voltmeter affect the circuit?](https://dmoliveira.github.io/physics-atlas/#/lesson/divider) Compare a divider with an ideal meter and one with a finite input resistance.
-- [Why does a tracking robot overshoot?](https://dmoliveira.github.io/physics-atlas/#/lesson/loop-stability) Change the update interval and catch the moment the signed error stops shrinking.
-- [What can you learn from a dimming star?](https://dmoliveira.github.io/physics-atlas/#/lesson/transit) Translate a dip of 400 parts per million into a planet’s radius.
+- Two rulers appear at different scales in the same camera image. How far would a robot appear to travel if you use the closer ruler? [Camera calibration](https://dmoliveira.github.io/physics-atlas/#/lesson/units?part=context)
+- How much does a voltmeter change the voltage it measures? [Loaded voltage divider](https://dmoliveira.github.io/physics-atlas/#/lesson/divider?part=context)
+- How much position error remains after one speed-limited update? [Tracking a target](https://dmoliveira.github.io/physics-atlas/#/lesson/loop-stability?part=context)
+- How much smaller does a planet look when a neighbouring star adds light? [Reading a light curve](https://dmoliveira.github.io/physics-atlas/#/lesson/transit?part=context)
 
 ## 🧪 Three more experiments to try
 
@@ -147,6 +159,8 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 
 [Build a practice set](https://dmoliveira.github.io/physics-atlas/#/practice) by topic, year or across the whole course. Mix conceptual questions and calculations or focus on one type. Pause, resume and retry missed problems. Your first score stays on record. Copy a link to give a friend the same questions without sharing your answers.
 
+**Apply the ideas.** The 160 application challenges include camera calibration, clipped sensors, clock signals and exoplanet measurements. Each offers a hint and worked reasoning. Solve them in the lesson or select **Applications** in the practice builder. **My learning** shows your total and links to your next unsolved problem. [Try eight problems](https://dmoliveira.github.io/physics-atlas/#/set?scope=p1&kind=applications&count=8&seed=101) · [Print a set with solutions](https://dmoliveira.github.io/physics-atlas/#/worksheet?scope=y4&kind=applications&count=12&seed=4001)
+
 **For a class**, open a [sample worksheet](https://dmoliveira.github.io/physics-atlas/#/worksheet?scope=p1&kind=mix&count=8&seed=1001) or choose a [yearly workbook](https://dmoliveira.github.io/physics-atlas/#/workbooks). Each book has 40 questions, 10 lab challenges and five coding tasks. The links open the matching sets, lessons and experiments. The keys include diagrams, trial measurements and starter outputs.
 
 | Year | Student PDF | Worked solutions | Try the first set |
@@ -159,10 +173,10 @@ Every lesson has its own interactive illustration. Change the inputs and switch 
 ## 📚 How to study
 
 1. **Read or listen.** Every lesson starts with a short downloadable MP3. Use the optional device voice for the longer reading. Follow the written equation for precise notation.
-2. **Explore an example.** Use the sliders, drag the graph or choose a table row. Open **Why this works** for the reasoning. Each of the 160 lessons has one adjustable calculation and one independent application with three steps you can reveal at your own pace.
-3. **Check your understanding.** Try the conceptual question, then solve a fresh numerical problem. Each topic has 64 numerical settings. Concept checks, numerical practice and lesson completion are tracked separately.
+2. **Explore an example.** Use the sliders, drag the graph or choose a table row. Open **Why this works** for the reasoning. Each lesson has an adjustable calculation and a separate example with three steps you can reveal at your own pace. Use **Challenge** to try a third problem before looking at the reasoning.
+3. **Check your understanding.** Try the conceptual question, then solve a fresh numerical problem. Each topic has 64 numerical settings. Concept checks, applications, numerical practice and lesson completion are tracked separately.
 4. **Run an experiment.** Predict the result, select a preset or enter exact numbers, then take the lab challenge. Use slow motion, step through the animation or rotate one of the eight spatial models. Save labelled PNGs for a report.
-5. **Build something.** Download a project’s `.mjs` file with your chosen input, run it in Node.js and extend it through three milestones.
+5. **Build something.** Download a project’s starter function, then take it through the three milestones. Use the worked model to compare your results and choose a follow-up experiment.
 6. **Come back.** [Spaced practice](https://dmoliveira.github.io/physics-atlas/#/review) schedules reviews from one day to a year apart. A missed problem returns to the current queue.
 
 **Stuck on a calculation?** Choose **Get a hint** to see one starting move for the current problem. The 160 hints work in lessons, review sessions and practice sets. A missed answer can trigger a check for a unit conversion, sign, precision or a model-specific mistake. For example, [the rover problem](https://dmoliveira.github.io/physics-atlas/#/lesson/vectors) recognises a total path length and prompts you to look for displacement. Keep intermediate digits and aim for three significant figures.
@@ -171,7 +185,7 @@ Press **Ctrl K** or **⌘ K** to search. Bookmark a path, lesson, lab, film, pro
 
 **Compare measurements.** Use **Record run** at two or more settings. Plot a measurement against a control in the lab notebook or export a CSV. Each lab holds up to 32 runs. **Copy setup link** shares only settings, including camera angles for 3D models. You decide whether to post it.
 
-**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, code drafts and repairs, lab measurements, workshop predictions, capstone trials and tasks, challenge progress, playback positions, film questions and pause preference, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
+**Your study data stays in this browser.** Use [My learning → Export](https://dmoliveira.github.io/physics-atlas/#/learning) before switching devices or clearing browser data. The JSON backup includes notes, bookmarks, code drafts and repairs, lab measurements, workshop predictions, capstone trials and tasks, solved applications, lab challenges, playback positions, film questions and pause preference, the last 25 practice sets, scores and review dates. Import replaces the current record after confirmation. Keep the file private.
 
 ## 📥 Take a course offline
 
@@ -202,7 +216,7 @@ npm ci
 npm run dev
 ```
 
-The site uses JavaScript, Canvas, Web Audio and Vite. Fonts, illustrations, recordings and videos ship with the site. [Testing, media generation and publishing](CONTRIBUTING.md) are documented for maintainers.
+The site uses JavaScript, Canvas, Web Audio and Vite. Fonts, illustrations, recordings and videos ship with the site. Read the [curriculum review](docs/content-review.md) for the physics corrections and references. See [contributing](CONTRIBUTING.md) for testing, media generation and publishing.
 
 ## 💙 Support the project
 

@@ -19,7 +19,7 @@ npm run test:accessibility
 
 The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
 
-The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 35 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
+The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 38 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
 
 ## Where to edit
 
@@ -28,6 +28,8 @@ The [accessibility test](tests/accessibility.js) uses axe-core with a fresh brow
 | Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Change the recommended order in the sequence list. Bookmarks and backups depend on them. |
 | Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
 | Lesson guides | [study/guides](src/study/guides), [model](src/study/model.js), [checks](tests/guides.test.js) | Match each path ID and lesson slug. Label variables in question order. Give a derivation, a second application with three steps, three distinct choices and feedback. Check the zero case and both ends of the graph. |
+| Applications | [study/applications](src/study/applications), [checks](tests/applications.test.js) | Use one self-contained question, an output unit, a calculated answer, a hint and a worked solution per slug. Check the result, rounding and zero case. |
+| Worked projects | [models](src/solutions/models), [studies](src/solutions/studies.js), [checks](tests/solutions.test.js) | Match the project ID and a related lesson. Return ordered numeric data, a summary and a starting point for each setting. |
 | Lesson diagrams | [figures](src/figures), [layout check](tests/figures.js) | Return SVG shapes and an explanatory caption for every setting. The arguments are the two labelled inputs, in question order, and the computed answer. A single input leaves the second slot undefined. Use the course coordinate system of 600 × 280. |
 | Experiments | [labs.js](src/labs.js), [experiments](src/experiments), [draw.js](src/draw.js), [player.js](src/player.js) | State idealisations and coordinate conventions. Keep sliders labelled and support keyboard input. Inspect both limits and a midpoint. |
 | Project code | [starters](src/starters), [tutorial.js](src/tutorial.js) | Use a named default function of one numeric argument. Keep it dependency-free. Add a reference case for its result. |
@@ -51,6 +53,14 @@ The [interpreter](src/debug/math.js) parses one arithmetic expression with Acorn
 
 Run `node --test tests/debug.test.js` for the numerical and downloadable code checks. The [browser tour](tests/debug.js) exercises every repair and checks failed attempts, undo, keyboard operation, history and exports. Run `npm run test:offline` after building to check the on-demand editor with the network disconnected.
 
+## Worked project models
+
+The [player](src/solutions/player.js) loads the program and its source when a learner opens **Worked solution**. Each model exports a standalone default function with one numeric input. Keep the explanation, prediction and settings in [studies.js](src/solutions/studies.js). Give learners a calculation they can reproduce and a further test to try.
+
+The function returns `columns`, `rows`, `start` and `summary`. Use an increasing first column for the horizontal axis. The second column is plotted by default. The optional `reference` index identifies a comparison in the same units. A missing measurement can be `null`, for example when total internal reflection leaves no transmitted angle. Put units in the column names and keep values numeric. The [exporter](src/solutions/export.js) writes each result to CSV and adds the selected call to the source file.
+
+Use `node --test tests/solutions.test.js`. Check one physical invariant independently and run each setting. The [browser tour](tests/projects.js) exercises the plots, keyboard controls, download links and shared settings. If the model uses random sampling, choose a fixed seed so a student can reproduce the table.
+
 ## Check diagrams
 
 Run `npm run test:figures -- 19` to check only the imaging path or omit the ID for all 10,240 settings. Chromium measures the labels in the course font. Inspect the geometry and physics by eye as well. If you change a diagram on the front page of the repository, run `node scripts/figures.js` to refresh the three README examples.
@@ -60,6 +70,8 @@ The circular-pupil diagrams use the [Fraunhofer intensity profile](https://www.s
 ## Practice and print editions
 
 The [practice generator](src/study/sets.js) uses topic, question type, length and a set number to reproduce a quiz. Order, answer choices and input pairs must stay stable across browsers. Existing saves refer to question indices. A change to the selection method requires an edition and backup migration.
+
+Application sets use the authored question for each selected lesson. Keep those answers and their progress separate from generated problems. The lesson, set and worksheet all use the same [application record](src/study/application.js). Check the displayed unit and the answer key when a problem changes. A correct answer is recorded once per lesson even if it appears in several sets.
 
 [Workbook editions](src/study/books.js) use the same code and the original permanent path IDs. Each set of eight becomes two printed question pages. The third page compares two lab settings and points to a programming project.
 
@@ -71,7 +83,7 @@ Runtime audio and video are checked in. The ordinary build needs no media genera
 
 ### Demonstrations
 
-Install FFmpeg with libx264 and Chromium through Playwright. Run `npm run videos -- 9` to render the orbit guide or `npm run videos` for the full set. Each recording uses three six-second sequences from the lab definitions. Use space-separated lab IDs for a subset. Run `node scripts/posters.js` for fresh WebP previews. Check captions, units, parameter values and the matching text transcript. Run `python3 scripts/check-media.py` to decode the media collection and check durations.
+Install FFmpeg with libx264 and Chromium through Playwright. Run `npm run videos -- 9` to render the orbit guide or `npm run videos` for the full set. Each recording uses three six-second sequences from the lab definitions. Use space-separated lab IDs for a subset. Run `node scripts/posters.js` for fresh WebP previews, or pass one or more lab IDs to refresh a subset. Check captions, units, parameter values and the matching text transcript. Run `python3 scripts/check-media.py` to decode the media collection and check durations.
 
 ### Spoken introductions
 
