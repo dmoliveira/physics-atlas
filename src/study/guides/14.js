@@ -56,7 +56,7 @@ export default {
   ),
   resonance: d(
     "Drive amplitude (N)|Damping (kg/s)|Steady amplitude",
-    "At the undamped natural frequency, spring and inertial contributions cancel in the sinusoidal steady-state force balance. Damping must carry the driving force, giving bω₀A = F₀. For weak damping the displacement peak is slightly below the natural frequency. Its location also depends on damping, so a frequency sweep can reveal a different peak than a single measurement.",
+    "At the undamped natural frequency, spring and inertial contributions cancel in the sinusoidal steady-state force balance. Damping must carry the driving force, giving bω₀A = F₀. For weak damping the displacement peak is slightly below the natural frequency. A sweep can locate that peak. The velocity amplitude peaks at the natural frequency, where the drive and velocity are in phase. A series RLC circuit has the same distinction between charge and current.",
     "A shaker drives a system at its natural angular frequency of 20 rad/s. The force amplitude is 2 N and damping is 5 kg/s. Find displacement and velocity amplitudes.",
     "At this frequency, the velocity amplitude is F₀/b = 0.4 m/s.|Divide by angular frequency to find displacement amplitude 0.020 m, or 2 cm.|Doubling the damping gives a 1 cm displacement amplitude with the same drive.",
     "At the natural frequency, doubling viscous damping does what to steady displacement amplitude?",

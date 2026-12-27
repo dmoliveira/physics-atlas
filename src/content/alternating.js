@@ -81,13 +81,13 @@ export const alternating = path(
     lesson(
       "power-factor",
       "Power factor",
-      "A sinusoidal voltage and current can have a phase difference φ. Their product alternates between positive and negative values as stored energy moves through the circuit. The fraction of apparent power delivered on average is cos φ. For a passive series circuit, it equals resistance divided by impedance magnitude.",
+      "When voltage and current are in phase, power flows into the load throughout the cycle. A phase difference lets the load return stored energy during part of each cycle. For sinusoidal signals, the ratio of average power to apparent power is the cosine of the phase angle. This ratio is the power factor.",
       "PF = cos φ = R/|Z|",
       "A series load has resistance {A} Ω and net reactance +{B} Ω. Find its power factor as a number between zero and one.",
       "",
       (a, b) => a / Math.hypot(a, b),
       "Find the magnitude √({A}² + {B}²) in ohms. Divide the real part {A} by that magnitude.",
-      "Two loads have the same power factor. Can one lead the source voltage while the other lags it?",
+      "Two loads have the same power factor. Can one current lead the source voltage while the other lags it?",
     ),
     lesson(
       "ac-power",

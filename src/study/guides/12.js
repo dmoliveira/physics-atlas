@@ -2,7 +2,7 @@ import { detail as d } from "../model.js";
 export default {
   "light-time": d(
     "Return time (µs)|Range",
-    "When the source and reflector remain at rest relative to one another, the outbound and inbound legs have equal length. A single clock at the source measures both legs. A fixed electronics delay must be removed before assigning the time difference to propagation.",
+    "When the source and reflector remain at rest relative to one another, the outbound and inbound legs have equal length. A single clock at the source measures both legs. Subtract any fixed electronics delay before assigning the time difference to propagation. In a cable, use the pulse speed in that cable. An 80 ns round trip at 0.20 m/ns covers 16 m, placing the reflector 8 m away.",
     "A ranging circuit reports a round trip of 86 ns. A test with negligible separation finds an internal delay of 6 ns. Use c ≈ 0.30 m/ns to estimate range in vacuum.",
     "Remove the circuit delay to obtain 86 − 6 = 80 ns of propagation time.|The total path length is 0.30 × 80 = 24 m.|Divide by two for a 12 m range. Ignoring the delay would add 0.9 m to the estimate.",
     "A reflector is placed at twice its old distance and held stationary. How does the pure propagation time of the round trip change?",

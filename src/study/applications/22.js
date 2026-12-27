@@ -47,10 +47,10 @@ export default {
     "%",
     100 * (1 - 0.6),
     "Find both currents using I = P/(V × PF). Use the original current as the percentage reference.",
-    "The original current is 240/(120 × 0.6) = 3.33 A. The corrected current is 2 A. The reduction is 1 − 2/3.33 ≈ 0.40, or 40%. The load delivers the same real power with less current in the supply wires.",
+    "The original current is 240/(120 × 0.6) = 3.33 A. The corrected current is 2 A. The reduction is 1 − 2/3.33 ≈ 0.40, or 40%. The load receives the same real power with less current in the supply wires.",
   ),
   "ac-power": task(
-    "A sinusoidal supply delivers 60 W at 24 V RMS to a load with power factor 0.5. The two supply wires together have 0.20 Ω resistance. Estimate their heating power using 24 V at the load.",
+    "A load receives 60 W at 24 V RMS with power factor 0.5. The supply is sinusoidal. The two wires feeding it have 0.20 Ω combined resistance. Estimate the power lost in the wires.",
     "W",
     (60 / (24 * 0.5)) ** 2 * 0.2,
     "Use the load’s power factor to find the RMS current. The wires dissipate I²R.",

@@ -38,7 +38,7 @@ export default {
   ),
   impedance: d(
     "Resistance (Ω)|Net reactance (Ω)|Impedance magnitude",
-    "Represent the voltage across a series load as a vector with a horizontal component IR and a vertical component I(XL − XC). Divide its length by I to obtain the impedance magnitude. The angle of the vector tells you whether voltage leads or lags the current.",
+    "Represent the voltage across a series load as a vector with a horizontal component IR and a vertical component I(XL − XC). Divide its length by I to obtain the impedance magnitude. In Z = R + jX, X = XL − XC and j² = −1. Multiplying by j rotates a phasor 90° counterclockwise. The angle of the voltage vector tells you whether voltage leads or lags the current.",
     "A 30 Ω resistor, a coil with reactance 60 Ω and a capacitor with reactance 20 Ω are in series. Find the current from a 10 V RMS source.",
     "The net reactance is 60 − 20 = +40 Ω.|The magnitude of impedance is √(30² + 40²) = 50 Ω.|The current is 10/50 = 0.20 A RMS. The load is inductive, so current lags the source voltage.",
     "Two series loads have the same resistance and opposite net reactances of equal magnitude. Which property is identical?",
@@ -56,9 +56,9 @@ export default {
   ),
   "power-factor": d(
     "Resistance (Ω)|Reactance (Ω)|Power factor",
-    "The impedance triangle has adjacent side R, opposite side X and hypotenuse |Z|. Its angle is φ. The cosine equals R/|Z|. Replacing X with −X leaves the cosine unchanged. To distinguish the two cases you also need to know which signal leads.",
+    "For a sinusoidal series load, the impedance triangle has adjacent side R, opposite side X and hypotenuse |Z|. Its angle is φ. The cosine equals R/|Z|. Replacing X with −X leaves the cosine unchanged. To distinguish the two cases you also need to know which signal leads.",
     "A device draws 2 A RMS from a 120 V RMS source and receives 180 W on average. Find its power factor.",
-    "The apparent power is 120 × 2 = 240 VA.|Divide 180 W by 240 VA.|The power factor is 0.75. Measuring the phase would distinguish a leading current from a lagging current.",
+    "The apparent power is 120 × 2 = 240 VA.|Divide 180 W by 240 VA.|The power factor is 0.75. The phase magnitude is arccos(0.75) ≈ 41.4°. Compare the voltage and current peaks to tell which signal leads.",
     "Can a power factor of 0.8 alone tell you whether the current leads or lags?",
     "No, either phase sign is possible|Yes, it must lag|Yes, it must lead",
     "Cosine is even. Two phase angles of opposite sign have the same cosine.",

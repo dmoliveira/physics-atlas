@@ -65,7 +65,7 @@ export default {
   ),
   "measurement-error": d(
     "First uncertainty (mm)|Second uncertainty (mm)|Combined uncertainty",
-    "For independent readings, variances add even when the readings are subtracted. Flipping the sign of an error does not change its squared size. A shared calibration offset is different because it can cancel in a difference. Check for correlation before combining errors.",
+    "For independent readings, variances add even when the readings are subtracted. Flipping the sign of an error does not change its squared size. A common clock offset cancels in a difference. For example, adding 10 ms to both 120 and 150 ms leaves the interval at 30 ms. A clock that runs 1% fast scales the same interval to 30.3 ms. Check which errors the readings share before combining them.",
     "Two optical gates record times of 1.200 s and 1.450 s. Their independent standard uncertainties are 3 ms and 4 ms. Report the transit interval and its standard uncertainty.",
     "Subtract the readings to obtain 0.250 s.|Combine the independent uncertainties as √(3² + 4²) = 5 ms.|Report 0.250 s with standard uncertainty 0.005 s, or 2% relative uncertainty.",
     "An identical additive clock offset affects both timestamps. How does it affect their difference?",

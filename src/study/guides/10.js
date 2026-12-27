@@ -65,9 +65,9 @@ export default {
   ),
   diffusion: d(
     "Steps|Step length (mm)|RMS displacement",
-    "Expand the square of the sum of random steps. For independent unbiased steps each cross term averages to zero. Each squared step contributes the same positive amount. The mean square therefore grows linearly with count while the root grows as √N.",
+    "Expand the square of the sum of random steps. For independent unbiased steps each cross term averages to zero. Each squared step contributes the same positive amount. The mean square therefore grows linearly with count while the root grows as √N. If each step of length ℓ takes Δt, then N = t/Δt. Matching Nℓ² to the one-dimensional diffusion law 2Dt gives D = ℓ²/(2Δt).",
     "A one-dimensional walker steps 0.5 mm left or right with equal probability, 100 times per second. Estimate RMS displacement after 9 s and compare it with total path length.",
-    "There are 900 independent steps and √900 = 30.|The RMS displacement is 30 × 0.5 = 15 mm.|The distance along the path is 900 × 0.5 = 450 mm. Frequent reversals make the net spread much smaller.",
+    "There are 900 independent steps and √900 = 30.|The RMS displacement is 30 × 0.5 = 15 mm.|The path length is 900 × 0.5 = 450 mm. The same spread follows from D = 0.5²/(2 × 0.01) = 12.5 mm²/s, giving √(2 × 12.5 × 9) = 15 mm.",
     "For many independent unbiased walks started at the origin, how can the mean position stay zero as the cloud spreads?",
     "Positive and negative positions cancel in the mean|Every walker must return to the origin|The mean square position is zero",
     "Signed positions cancel by symmetry. Squared displacements remain positive and measure the growing width.",

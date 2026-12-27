@@ -65,7 +65,7 @@ export default {
   ),
   incline: d(
     "Ramp angle (°)|Downhill acceleration",
-    "Rotate the axes so one points along the ramp. Gravity projects onto this axis as mg sin θ. The perpendicular component is balanced by the normal force. The downhill equation is ma = mg sin θ. Cancel the mass to get a = g sin θ.",
+    "For a frictionless slide, point one axis downhill. Gravity projects onto this axis as mg sin θ. The normal force balances the perpendicular component. The downhill equation is ma = mg sin θ. Cancel the mass to get a = g sin θ. A wheel rolling without slipping also gains rotational energy, so its acceleration depends on its moment of inertia.",
     "A 2 kg carriage rolls on a straight 30° incline. An ideal motor holds its downhill speed at 0.8 m/s. Ignore rolling resistance. How much mechanical power must the motor absorb?",
     "The downhill weight component is 2 × 9.81 × sin 30° = 9.81 N.|Steady speed requires a matching uphill force from the motor.|The absorbed power is 9.81 × 0.8 ≈ 7.85 W. Its work on the carriage is negative.",
     "As a smooth ramp approaches horizontal, what happens to downhill acceleration?",
