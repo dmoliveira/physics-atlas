@@ -29,7 +29,7 @@ export default {
   ),
   acceleration: d(
     "Acceleration (m/s²)|Time (s)|Distance",
-    "On a velocity versus time graph, displacement is the area under the line. With constant acceleration from rest the graph is a triangle of height at and base t. If the initial speed is nonzero, add a rectangle of area v₀t.",
+    "On a velocity versus time graph, displacement is the area under the line. With constant acceleration from rest the graph is a triangle of height at and base t. For a nonzero initial velocity v₀, add the signed area v₀t. The full displacement is v₀t + ½at².",
     "A warehouse shuttle moving at 6 m/s brakes uniformly at 2 m/s² until stopped. How much distance does the braking phase need?",
     "Take forward as positive. Solve 0 = 6 − 2t to get t = 3 s.|The mean velocity during uniform braking is (6 + 0) / 2 = 3 m/s.|Multiply by 3 s to obtain 9 m. The model ends when the shuttle stops.",
     "Starting from rest, a robot accelerates uniformly for twice as long. What happens to distance?",
@@ -38,7 +38,7 @@ export default {
   ),
   newton: d(
     "Robot mass (kg)|Drive force (N)|Acceleration",
-    "A free-body diagram isolates one object. Sum the external forces on that object, including the signs, before dividing by its mass. The equal and opposite force that the robot exerts on the floor belongs on the floor’s diagram.",
+    "A free-body diagram isolates one object. Sum the external forces on that object, including the signs, before dividing by its mass. The floor pushes the wheel forward and the wheel pushes the floor backward. These two forces act on different objects, so they cannot cancel on the robot’s diagram.",
     "A 12 kg cart pulls an 8 kg trailer on a frictionless track with a 50 N external drive force. What tension must the coupling transmit?",
     "Treat the cart and trailer as one system. The acceleration is 50 / (12 + 8) = 2.5 m/s².|Isolate the trailer. Its only horizontal force is the tension.|Tension is 8 × 2.5 = 20 N. The cart has 50 − 20 = 30 N left to accelerate its own 12 kg.",
     "A rover moves right at constant speed along a straight line. What is the net horizontal force?",
@@ -57,7 +57,7 @@ export default {
   friction: d(
     "Normal force (N)|Kinetic coefficient|Friction magnitude",
     "The coefficient compares tangential resistance with the normal contact force. When surfaces slide, a simple dry-friction model assigns resistance opposite their relative motion. At rest, static friction adjusts to the applied force up to its own limit.",
-    "A 5 kg crate sits on a level belt. Take g = 10 m/s², static coefficient 0.4 and kinetic coefficient 0.3. What happens under horizontal pulls of 12 N and 24 N?",
+    "A 5 kg crate sits on a stationary level belt. Take g = 10 m/s², static coefficient 0.4 and kinetic coefficient 0.3. What happens under horizontal pulls of 12 N and 24 N?",
     "The normal force is 50 N, so the largest static friction is 20 N.|With a 12 N pull the crate stays put relative to a stationary belt. Friction supplies exactly 12 N.|A 24 N pull starts sliding. Kinetic friction is 15 N and acceleration is (24 − 15) / 5 = 1.8 m/s².",
     "A crate rests on a level table with no horizontal push. What is its static friction force?",
     "Zero|The maximum static friction|The weight of the crate",
@@ -65,7 +65,7 @@ export default {
   ),
   incline: d(
     "Ramp angle (°)|Downhill acceleration",
-    "Rotate the axes so one points along the ramp. Gravity projects onto this axis as mg sin θ. The perpendicular component is balanced by the normal force. On a frictionless ramp the mass cancels from the downhill equation.",
+    "Rotate the axes so one points along the ramp. Gravity projects onto this axis as mg sin θ. The perpendicular component is balanced by the normal force. The downhill equation is ma = mg sin θ. Cancel the mass to get a = g sin θ.",
     "A 2 kg carriage rolls on a straight 30° incline. An ideal motor holds its downhill speed at 0.8 m/s. Ignore rolling resistance. How much mechanical power must the motor absorb?",
     "The downhill weight component is 2 × 9.81 × sin 30° = 9.81 N.|Steady speed requires a matching uphill force from the motor.|The absorbed power is 9.81 × 0.8 ≈ 7.85 W. Its work on the carriage is negative.",
     "As a smooth ramp approaches horizontal, what happens to downhill acceleration?",

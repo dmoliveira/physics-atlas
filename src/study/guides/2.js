@@ -3,7 +3,7 @@ export default {
   work: d(
     "Pull (N)|Displacement (m)|Work",
     "Only the force component along a displacement contributes to work. Project the force onto the direction of travel to obtain F cos θ, then multiply by the distance. The sign tells you whether this force transfers energy into or out of the motion.",
-    "A lift raises a 3 kg package by 2 m at constant speed. What work do the cable and gravity each do?",
+    "A lift raises a 3 kg package by 2 m at constant speed. Take g = 9.81 m/s². What work do the cable and gravity each do?",
     "The cable pulls upward with 3 × 9.81 = 29.43 N to balance gravity.|Cable work is +29.43 × 2 = +58.86 J. Gravity does −58.86 J.|The net work is zero, matching the absence of a kinetic energy change.",
     "A drone carries a box horizontally at fixed height. How much work does gravity do on the box?",
     "Zero|Positive work equal to weight times distance|Negative work equal to weight times distance",
@@ -21,7 +21,7 @@ export default {
   potential: d(
     "Lifted mass (kg)|Height gained (m)|Energy change",
     "Choose a reference height and assign it zero potential energy. Near Earth, lifting by one metre always costs approximately mg joules in a slow lift. Subtracting the two heights removes the arbitrary reference and leaves the work against gravity.",
-    "A camera head falls 1.8 m from rest in an ideal animation. What speed should the physics engine predict just before it reaches the lower level?",
+    "A camera head falls 1.8 m from rest without drag. Use g = 9.81 m/s². What speed should the physics engine predict just before it reaches the lower level?",
     "Set the loss of gravitational potential energy equal to the gain in kinetic energy.|Cancel mass in mgh = ½mv² and take the positive square root.|The speed is √(2 × 9.81 × 1.8) ≈ 5.94 m/s. The velocity points down.",
     "A program shifts every height coordinate up by 100 m. What changes about the energy difference between two positions?",
     "It stays the same|It increases by 100 J for any mass|It becomes zero",
@@ -30,7 +30,7 @@ export default {
   power: d(
     "Input energy (J)|Duration (s)|Useful power",
     "Energy is an accumulated amount. Power tells you how quickly energy crosses a boundary. In a device operating at efficiency η, the useful energy is η times the input. Dividing by the same elapsed time gives the equivalent relation for average powers.",
-    "A winch raises a 25 kg load at 0.6 m/s. Its electrical input is 210 W. Find the efficiency during this steady lift.",
+    "A winch raises a 25 kg load at 0.6 m/s. Its electrical input is 210 W. Use g = 9.81 m/s². Find the efficiency during this steady lift.",
     "Each second the load gains 25 × 9.81 × 0.6 ≈ 147.15 J of potential energy.|Mechanical output is 147.15 W. Divide by 210 W to get about 70.1%.|The remaining 62.85 W goes into other channels, including heat and sound.",
     "Two devices perform the same useful work. One takes half as long. What is its average useful power?",
     "Twice as large|Half as large|Exactly the same",
@@ -40,7 +40,7 @@ export default {
     "Stiffness (N/m)|Stretch (m)|Stored energy",
     "For an ideal spring the applied force grows from zero to kx as it is stretched slowly. Its mean value is kx/2. Multiplying by the stretch gives the triangular area under the force versus displacement graph. Compression stores energy by the same rule.",
     "A 0.5 kg cart moving at 2 m/s hits an initially relaxed 200 N/m spring. Neglect losses. How far does it compress the spring?",
-    "The cart carries ½ × 0.5 × 2² = 1 J.|At maximum compression its speed is zero. Set 1 = ½ × 200 × x².|The compression magnitude is 0.10 m. A visible oscillation should then reverse direction.",
+    "The cart carries ½ × 0.5 × 2² = 1 J.|At maximum compression its speed is zero. Set 1 = ½ × 200 × x².|The compression magnitude is 0.10 m. The cart then reverses direction as the spring releases its energy.",
     "Compressing a linear spring by 2 cm and stretching it by 2 cm store what relative energies?",
     "Equal positive energies|Opposite energies|Twice as much during compression",
     "The restoring force changes direction. The stored energy depends on displacement squared and has the same value for either sign.",
@@ -66,7 +66,7 @@ export default {
   restitution: d(
     "Drop height (m)|Restitution|Rebound height",
     "For a vertical bounce off a fixed floor, restitution multiplies the incoming speed by e to give the upward speed. Since height scales with speed squared, the rebound height is e² times the previous height. Repeated bounces form a geometric sequence in this model.",
-    "A virtual ball dropped from 2 m rebounds to 1.28 m. Estimate restitution and the height reached after the third bounce if the material model is unchanged.",
+    "A virtual ball dropped from 2 m rebounds to 1.28 m. Neglect drag. Estimate restitution and the height after the third bounce if restitution stays constant.",
     "The measured height ratio is 1.28 / 2 = 0.64.|Take the square root to get e = 0.8.|Three bounces give 2 × 0.64³ ≈ 0.524 m. Check that the simulated peaks follow this sequence.",
     "Which part of a head-on collision determines the coefficient of restitution?",
     "The ratio of separation speed to approach speed|The ratio of the two masses|The ratio of total final to initial momentum",

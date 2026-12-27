@@ -47,9 +47,9 @@ export default {
   ),
   sampling: d(
     "Input tone (Hz)|Observed frequency",
-    "Uniform sampling sees a phase only after each whole sample interval. Adding a multiple of the sample rate advances that phase by a whole number of turns each time. For a cosine the sign of frequency can also be reversed, which folds the spectrum around half the sample rate.",
-    "An 800 Hz vibration reaches a 1,200 sample-per-second logger. What does the sampled cosine resemble, and what alternative rate would separate the two tones?",
-    "The nearest multiple of 1,200 is 1,200. The separation is 400 Hz.|An 800 Hz cosine and a 400 Hz cosine starting in phase agree on the original sample grid.|At 2,000 samples per second, both lie below 1,000 Hz. An appropriate analogue filter excludes other frequencies that could fold in.",
+    "Uniform sampling measures the signal at equally spaced instants. Adding a multiple of the sample rate advances that phase by a whole number of turns each time. For a cosine the sign of frequency can also be reversed, which folds the spectrum around half the sample rate.",
+    "A logger samples an 800 Hz cosine at 1,200 samples per second. What lower frequency gives identical samples? Suggest a rate that separates the two.",
+    "The multiple of 1,200 Hz nearest to 800 Hz is 1,200 Hz. Their separation is 400 Hz.|An 800 Hz cosine and a 400 Hz cosine starting in phase agree on the original sample grid.|At 2,000 samples per second, both lie below 1,000 Hz. An appropriate analogue filter excludes other frequencies that could fold in.",
     "Can a smoother interpolation algorithm alone recover which of two exactly aliased signals was present?",
     "No, the samples are identical|Yes, by increasing the number of plot pixels|Yes, by collecting a longer record at the same rate",
     "A longer record repeats the same ambiguity at every sample. A changed sampling rate or an independent bandwidth restriction gives new information.",

@@ -48,7 +48,7 @@ export const maths = path(
     L(
       "projection",
       "Resolving a vector",
-      "A force pointing at an angle contributes only part of its magnitude along a chosen axis. Drop a perpendicular from the tip of the arrow to that axis. The adjacent side of the right triangle is the signed component.",
+      "A force pointing at an angle contributes only part of its magnitude along a chosen axis. Drop a perpendicular from the tip of the arrow to that axis. The projection is positive along the axis and negative in the opposite direction.",
       "Fₓ = F cos θ",
       "A force of {A}0 N points {B}0° counterclockwise from positive x. What is its x component?",
       "N",
@@ -59,7 +59,7 @@ export const maths = path(
     L(
       "dot-product",
       "Dot products",
-      "A dot product takes two vectors and gives a single number. Each component of one vector is weighted by the corresponding component of the other. Its sign tells you whether the angle between nonzero vectors is acute or obtuse.",
+      "A dot product takes two vectors and gives a single number. Each component of one vector is weighted by the corresponding component of the other. For nonzero vectors, a positive result means an angle smaller than a right angle. A negative result means a larger angle. Zero means the vectors are perpendicular.",
       "a · b = aₓbₓ + aᵧbᵧ",
       "A force vector ({A}, {B}) N acts through displacement (2, −1) m. Calculate the signed work.",
       "J",
