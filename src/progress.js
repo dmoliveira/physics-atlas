@@ -78,6 +78,10 @@ export function clean(raw) {
       Array.isArray(raw.concepts) ? raw.concepts : [],
       lessonKeys,
     ),
+    applications: select(
+      Array.isArray(raw.applications) ? raw.applications : [],
+      lessonKeys,
+    ),
     projects: select(raw.projects, projectKeys),
     practice: select(raw.practice, lessonKeys),
     notes,
@@ -110,6 +114,9 @@ export function clean(raw) {
     last: lessonKeys.includes(raw.last) ? raw.last : null,
     list: !!raw.list,
   };
+}
+export function recordApplication(state, slug) {
+  if (!state.applications.includes(slug)) state.applications.push(slug);
 }
 export function empty() {
   return clean({ version: 1, done: [], projects: [], practice: [], saved: [] });

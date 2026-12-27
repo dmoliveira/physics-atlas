@@ -181,8 +181,8 @@ export const alternatives = {
 
 export const rounding =
   "Keep extra digits while working. Give at least three significant figures.";
-export function nudge(l) {
-  return `<details class="first-step"><summary>Get a hint</summary><p>${hints[l.slug]}</p></details>`;
+export function nudge(l, prompt = hints[l.slug]) {
+  return `<details class="first-step"><summary>Get a hint</summary><p>${prompt}</p></details>`;
 }
 export function feedback(value, q) {
   const n = Number(value),
@@ -190,6 +190,7 @@ export function feedback(value, q) {
     l = q.l;
   if (!Number.isFinite(n) || String(value).trim() === "")
     return "Enter a finite number. The requested unit appears next to the field.";
+  if (q.applied) return q.hint;
   if (accepts(n, expected)) return "";
   const alt = alternatives[l.slug];
   if (alt && accepts(n, alt[0](q.a, q.b))) return alt[1];

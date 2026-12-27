@@ -45,7 +45,6 @@ import {
   featureLink,
 } from "./film/library.js";
 import { readingLinks } from "./content/reading.js";
-import { tutorial } from "./tutorial.js";
 import "./style.css";
 import "./study/plots.css";
 import { labTools } from "./experiments/notebook.js";
@@ -389,7 +388,7 @@ function pathView(p) {
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
- <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}${go("handbook?path=" + p.id, icon(Sigma, 17) + "Equations")}</div>
+ <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("practice?scope=p" + p.id + "&kind=applications", icon(Lightbulb, 17) + "Applications") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}${go("handbook?path=" + p.id, icon(Sigma, 17) + "Equations")}</div>
  ${featureLink(p.id, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
@@ -418,7 +417,7 @@ function lessonView(l) {
  <div class="equation">${l.formula}</div>
  <div id="extra"><h2>Worked example</h2><p>${ex.question}</p>
  <p>${ex.steps}</p><p class="answer">Result &nbsp; <b>${readable(ex.answer)} ${l.unit}</b></p>
- <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div></div>
+ <div class="callout" id="context" tabindex="-1"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div></div></div>
  <section class="panel practice" id="numeric" tabindex="-1"><div class="row"><h2>Practice with numbers</h2><button class="icon" data-action="another" title="New problem" aria-label="New problem">${icon(RefreshCw)}</button></div>
  <div id="exercise"></div></section>
  <details class="notes" id="study-notes" tabindex="-1" ${state.notes[l.slug] ? "open" : ""}><summary>${icon(NotebookPen)} My notes</summary>
@@ -560,6 +559,8 @@ function learning() {
    )
    .join("")}
  </div><div>
+ <div class="panel"><h3>Applications</h3><p>${state.applications.length} of ${lessons.length} solved</p>
+ ${go("practice?kind=applications", "Practise applications" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Practice sets</h3><p>${Object.values(state.scores).reduce((n, row) => n + row.count, 0)} completed · ${state.sets.filter((row) => row.answers.includes(null)).length} in progress</p>${go("practice", "Choose a set" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Guided workshops</h3>
  <p>${state.predictions.length} of 40 predictions solved. Compare two experiments side by side.</p>
@@ -755,7 +756,17 @@ function render(stay = false) {
     loadRound($("#round"), mediaAPI(), params, route === "worksheet");
   if ($("#shelf")) loadLibrary(mediaAPI());
   if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
-  if ($("#tutorial")) tutorial($("#tutorial"), unit.id);
+  if ($("#tutorial")) {
+    const target = $("#tutorial");
+    import("./tutorial.js")
+      .then(({ tutorial }) => {
+        if (target.isConnected) tutorial(target, unit.id);
+      })
+      .catch(() => {
+        if (target.isConnected)
+          target.textContent = "Reload to open the JavaScript starter.";
+      });
+  }
   const editor = $("#debug-page");
   if (editor) {
     const pathId = unit?.id;

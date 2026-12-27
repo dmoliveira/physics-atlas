@@ -2,11 +2,13 @@
 // Student answers, scores and lesson notes are never encoded in these links.
 import { paths, studyPaths, lessons, problem, accepts } from "../course.js";
 import { options } from "./model.js";
+import { acceptsApplication } from "./application.js";
 
 export const kinds = {
   mix: "Mixed",
   concepts: "Concept checks",
   numbers: "Numerical problems",
+  applications: "Applications",
 };
 export const scopes = Object.fromEntries([
   ["all", "All four years"],
@@ -77,17 +79,19 @@ export function setSelection({ scope, kind, count, seed }) {
       l,
       a: 2 + Math.floor(pair / 8),
       b: 2 + (pair % 8),
+      applied: kind === "applications",
       concept: kind === "concepts" || (kind === "mix" && i % 2 === 0),
       offset: roll(6),
     };
   });
 }
-export function makeItem({ l, a, b, concept, offset }, guides) {
+export function makeItem({ l, a, b, concept, offset, applied }, materials) {
+  if (applied) return { ...materials[l.slug], l, concept, applied };
   if (!concept) {
     const result = problem(l, a, b);
     return { ...result, l, concept, a, b };
   }
-  const g = guides[l.slug];
+  const g = materials[l.slug];
   const choices = options(l.slug, g, offset);
   return {
     l,
@@ -100,6 +104,7 @@ export function makeItem({ l, a, b, concept, offset }, guides) {
 }
 export function right(item, value) {
   if (value === null || value === "skip") return false;
+  if (item.applied) return acceptsApplication(value, item.answer);
   return item.concept ? value === item.answer : accepts(value, item.answer);
 }
 export function summary(items, answers) {

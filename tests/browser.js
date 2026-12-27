@@ -101,6 +101,7 @@ try {
   const data = await readFile(await (await download).path());
   const saved = JSON.parse(data);
   assert.deepEqual(saved.concepts, ["units"]);
+  assert.deepEqual(saved.applications, ["units"]);
   assert.deepEqual(saved.practice, ["units"]);
   assert.deepEqual(saved.saved, ["path/1", "lesson/units"]);
   await page.evaluate(() => localStorage.removeItem("physics-atlas.v1"));
@@ -162,6 +163,7 @@ try {
   for (const p of paths) {
     await visit("path/" + p.id, p.title);
     await visit("project/" + p.id, p.project);
+    await $("#tutorial output").waitFor();
     const value = await $("#tutorial output").innerText();
     await $("#tutorial input").press("ArrowRight");
     assert.notEqual(await $("#tutorial output").innerText(), value);

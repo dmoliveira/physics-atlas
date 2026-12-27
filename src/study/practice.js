@@ -12,6 +12,7 @@ import {
   PencilLine,
 } from "lucide";
 import { guideFor } from "./examples.js";
+import { applicationsFor } from "./applications.js";
 import { readable } from "./plot.js";
 import { feedback, nudge, rounding } from "./feedback.js";
 import {
@@ -29,23 +30,26 @@ import {
   summary,
   saveAnswer,
 } from "./sets.js";
-import { schedule } from "../progress.js";
+import { recordApplication, schedule } from "../progress.js";
 import { studyPaths } from "../course.js";
 import "./practice.css";
 
 const letter = (i) => String.fromCharCode(65 + i);
+const unit = (q) => q.unit ?? q.l.unit;
 const resultText = (q) =>
   q.concept
     ? letter(q.answer) + ". " + q.choices[q.answer]
-    : readable(q.answer) + " " + q.l.unit;
+    : readable(q.answer) + " " + unit(q);
 const entered = (q, v) =>
   v === "skip"
     ? "Skipped"
     : q.concept
       ? letter(v) + ". " + q.choices[v]
-      : v + " " + q.l.unit;
+      : v + " " + unit(q);
 const lessonLink = (q) =>
-  "lesson/" + q.l.slug + (q.concept ? "" : "?example=" + q.a + q.b);
+  "lesson/" +
+  q.l.slug +
+  (q.concept ? "" : q.applied ? "?part=context" : "?example=" + q.a + q.b);
 const instance = (name, cfg) => name + "?" + setKey(cfg);
 const setLink = (cfg, go, label, cls = "link") =>
   go(instance("set", cfg), label, cls);
@@ -116,7 +120,9 @@ export function practiceLobby({ back, go, state, icon }, params) {
  <div>
  <div class="panel practice-aside"><h3>${icon(ClipboardList, 20)} How it works</h3>
  <p>Mixed sets alternate concepts and calculations. A year set draws from all five paths in turn. All-course sets balance the four years.</p>
- <p>Your first answers set the score. Retry missed questions for extra practice. Numerical answers also update your spaced review schedule.</p>
+ <p>Applications ask you to make a prediction or solve a practical problem using the ideas from a lesson. Try a set on camera calibration, forces and motion in the first path.</p>
+ ${go("set?scope=p1&kind=applications&count=8&seed=101", "Try eight applications " + icon(ArrowRight, 16))}
+ <p>Your first answers set the score. Retry missed questions for extra practice. Mixed sets and numerical problems also update your spaced review schedule.</p>
  <small>This browser keeps your last 25 sets and personal bests. Export a backup in My learning.</small></div>
  <div class="panel practice-aside"><h3>${icon(BookOpen, 20)} Yearly workbooks</h3>
  <p>Download 40 questions and 10 lab challenges for each year, with a separate answer key.</p>
@@ -182,7 +188,14 @@ export async function loadRound(root, api, params, sheet) {
   try {
     const items = await Promise.all(
       setSelection(cfg).map(async (row) =>
-        makeItem(row, row.concept ? await guideFor(row.l.path) : null),
+        makeItem(
+          row,
+          row.applied
+            ? await applicationsFor(row.l.path)
+            : row.concept
+              ? await guideFor(row.l.path)
+              : null,
+        ),
       ),
     );
     if (!root.isConnected) return;
@@ -206,7 +219,7 @@ function worksheet(root, { icon }, items) {
  <ol class="questions">${items
    .map(
      (q, i) => `<li><h2>${i + 1}. ${q.l.title}</h2><p>${q.question}</p>
- ${q.concept ? q.choices.map((answer, j) => `<div class="paper-answer">${letter(j)}. ${answer}</div>`).join("") : `<div class="working-space">Answer ___________________ ${q.l.unit}</div>`}
+ ${q.concept ? q.choices.map((answer, j) => `<div class="paper-answer">${letter(j)}. ${answer}</div>`).join("") : `<div class="working-space">Answer ___________________ ${unit(q)}</div>`}
  </li>`,
    )
    .join("")}</ol>
@@ -234,6 +247,8 @@ function practice(root, { go, icon, state, persist }, cfg, questions) {
     if (item.concept) {
       if (correct && !state.concepts.includes(item.l.slug))
         state.concepts.push(item.l.slug);
+    } else if (item.applied) {
+      if (correct) recordApplication(state, item.l.slug);
     } else schedule(state, item.l.slug, correct);
     persist();
     render();
@@ -301,7 +316,7 @@ function practice(root, { go, icon, state, persist }, cfg, questions) {
       ? `<div class="choices">${q.choices.map((choice, i) => `<button data-pick="${i}" ${done ? "disabled" : ""} class="${done ? (i === q.answer ? "right" : value === i ? "wrong" : "") : ""}"><span>${letter(i)}</span>${choice}</button>`).join("")}</div>`
       : done
         ? `<p>Your response · ${entered(q, value)}</p>`
-        : `<form id="set-check" class="actions"><input type="number" step="any" required placeholder="Your answer" aria-label="Numerical answer"><b>${q.l.unit}</b><button class="btn primary small">Check answer</button></form><small>${rounding}</small>${nudge(q.l)}`;
+        : `<form id="set-check" class="actions"><input type="number" step="any" required placeholder="Your answer" aria-label="Numerical answer"><b>${unit(q)}</b><button class="btn primary small">Check answer</button></form><small>${rounding}</small>${nudge(q.l, q.hint)}`;
     root.innerHTML = `<div class="panel practice round-question" id="set-question" tabindex="-1">
     <div class="row"><small>${retry ? "Retry" : "Question"} ${index + 1} of ${items.length}</small><small>${s.score} correct</small></div>
     <progress max="${items.length}" value="${items.length - s.open.length}" aria-label="Questions answered"></progress>

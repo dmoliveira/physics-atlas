@@ -134,6 +134,14 @@ try {
       await visit("capstone/4", "#d-scrub");
       await click("#d-record");
       await visit("practice", "#make-set");
+      await visit("lesson/units?part=context", "#context-answer");
+      await $("#context-answer").fill("25.6");
+      await click("#context-check button");
+      await $("#context-feedback.success").waitFor();
+      await visit(
+        "set?scope=y4&kind=applications&count=4&seed=25",
+        "#set-check input",
+      );
       await visit("debug/3", "#db-editor");
       await $("#db-editor").fill("Math.abs(tone - tuning)");
       await click("#db-run");

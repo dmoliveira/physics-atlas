@@ -9,6 +9,7 @@ const pages = [
   "path/1",
   "lesson/units",
   "lesson/stellar-radius",
+  "lesson/units?part=context",
   "lesson/snell",
   "lab/9",
   "lab/1",
@@ -29,6 +30,7 @@ const pages = [
   "film/24",
   "practice",
   "set?scope=p2&kind=mix&count=4&seed=13",
+  "set?scope=p1&kind=applications&count=4&seed=12",
   "worksheet?scope=p4&seed=3",
   "workbooks",
   "handbook",
@@ -82,6 +84,10 @@ try {
       );
       if (route.startsWith("lesson"))
         await p.waitForSelector("#model-figure svg");
+      if (route.endsWith("part=context")) {
+        await p.locator("#context-solution summary").click();
+        await p.locator("#context .first-step summary").click();
+      }
       if (route.startsWith("worksheet?")) await p.waitForSelector(".paper ol");
       if (route.startsWith("project/"))
         await p.waitForSelector("#tutorial pre");

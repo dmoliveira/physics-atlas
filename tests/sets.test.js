@@ -21,8 +21,16 @@ const groups = await Promise.all(
     async (p) => (await import("../src/study/guides/" + p.id + ".js")).default,
   ),
 );
+const tasks = await Promise.all(
+  paths.map(
+    async (p) =>
+      (await import("../src/study/applications/" + p.id + ".js")).default,
+  ),
+);
 const questions = (cfg) =>
-  setSelection(cfg).map((row) => makeItem(row, groups[row.l.path - 1]));
+  setSelection(cfg).map((row) =>
+    makeItem(row, (row.applied ? tasks : groups)[row.l.path - 1]),
+  );
 test("an instructor link gives the same complete set in every supported mode", () => {
   for (const scope of Object.keys(scopes))
     for (const kind of Object.keys(kinds))
@@ -34,7 +42,11 @@ test("an instructor link gives the same complete set in every supported mode", (
           assert.equal(new Set(items.map((q) => q.l.slug)).size, count);
           assert.equal(
             items.filter((q) => q.concept).length,
-            kind === "mix" ? count / 2 : kind === "numbers" ? 0 : count,
+            kind === "mix" ? count / 2 : kind === "concepts" ? count : 0,
+          );
+          assert.equal(
+            items.filter((q) => q.applied).length,
+            kind === "applications" ? count : 0,
           );
           const topics = new Set(items.map((q) => q.l.path));
           const years = new Set(items.map((q) => paths[q.l.path - 1].year));
@@ -54,6 +66,9 @@ test("an instructor link gives the same complete set in every supported mode", (
                 groups[q.l.path - 1][q.l.slug].correct,
               );
               assert.ok(!right(q, (q.answer + 1) % 3));
+            } else if (q.applied) {
+              assert.equal(q.unit, tasks[q.l.path - 1][q.l.slug].unit);
+              assert.ok(right(q, q.answer.toPrecision(3)));
             } else {
               assert.ok(!(q.a === 4 && q.b === 3));
               assert.ok(right(q, q.answer.toFixed(3)));

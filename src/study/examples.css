@@ -20,6 +20,7 @@
 }
 .worked,
 .applied,
+#context,
 #concept,
 #numeric,
 #study-notes {
@@ -27,6 +28,7 @@
 }
 .worked:focus,
 .applied:focus,
+#context:focus,
 #concept:focus,
 #numeric:focus,
 #study-notes:focus {
@@ -122,12 +124,65 @@
 #concept {
   margin-bottom: 24px;
 }
+#context .row span.success,
 #concept span.success {
   display: flex;
   align-items: center;
   gap: 4px;
   font-weight: 650;
   font-size: 14px;
+}
+#context h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #ffd098;
+  font-size: 22px;
+}
+#context-question,
+#context-feedback {
+  line-height: 1.6;
+}
+#context-question {
+  color: #eef4ff;
+  border-top: 1px solid var(--stroke);
+  padding-top: 18px;
+}
+#context-check {
+  gap: 9px;
+}
+#context-check input {
+  max-width: 142px;
+  min-width: 0;
+}
+#context-check label {
+  font-weight: 650;
+  font-size: 15px;
+}
+#context-unit:empty {
+  display: none;
+}
+#context-feedback:not(:empty) {
+  margin-top: 15px;
+}
+#context-solution {
+  margin-bottom: 0;
+}
+@media (max-width: 480px) {
+  #context {
+    padding: 18px;
+  }
+  #context h2 {
+    font-size: 19px;
+  }
+  #context .row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #context-check label {
+    width: 100%;
+  }
 }
 .choices {
   display: grid;

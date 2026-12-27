@@ -12,6 +12,10 @@ import {
   Download,
 } from "lucide";
 import { axesFor, evaluate, sweep, options } from "./model.js";
+import { applicationsFor } from "./applications.js";
+import { acceptsApplication } from "./application.js";
+import { nudge, rounding } from "./feedback.js";
+import { recordApplication } from "../progress.js";
 import { chart, scrubPlot, readable } from "./plot.js";
 import "./examples.css";
 import { svg } from "../figures/ink.js";
@@ -35,6 +39,7 @@ export function jumpLinks() {
  ${[
    ["worked", "Example"],
    ["applied", "Application"],
+   ["context", "Challenge"],
    ["concept", "Concept"],
    ["numeric", "Practice"],
    ["study-notes", "Notes"],
@@ -65,6 +70,7 @@ export function listenText(l) {
     ),
     "Try this.",
     l.apply,
+    document.querySelector("#context-question")?.textContent || "",
   ];
 }
 
@@ -73,14 +79,16 @@ export async function mountExamples(
   l,
   { icon, state, persist, notify, params },
 ) {
-  let group, draw;
+  let group, draw, task;
   try {
-    const [guide, module] = await Promise.all([
+    const [guide, module, tasks] = await Promise.all([
       guideFor(l.path),
       figures[`../figures/${l.path}.js`]?.().catch(() => null),
+      applicationsFor(l.path).catch(() => null),
     ]);
     group = guide;
     draw = module?.default[l.slug];
+    task = tasks?.[l.slug];
   } catch {
     if (root.isConnected)
       notify(
@@ -141,7 +149,24 @@ export async function mountExamples(
  <div class="actions"><button class="btn small" id="case-next">First step ${icon(ArrowRight, 16)}</button><button class="link" id="case-all">Show all steps</button></div>
  <ol id="solution" aria-live="polite">${g.steps.map((s) => `<li hidden>${s}</li>`).join("")}</ol>
  </section>
- <div class="callout"><h3>${icon(Lightbulb)} Try it in context</h3><p>${l.apply}</p></div>
+ <section class="callout practice" id="context" tabindex="-1">
+ <div class="row"><h2>${icon(Lightbulb)} Try it in context</h2><span class="success" ${state.applications.includes(l.slug) ? "" : "hidden"}>${icon(Check, 18)} Solved</span></div>
+ <p>${l.apply}</p>
+ ${
+   task
+     ? `<p id="context-question">${task.question}</p>
+ <form id="context-check" class="actions">
+ <label for="context-answer">Your answer</label>
+ <input id="context-answer" type="number" step="any" required aria-describedby="context-unit context-rounding">
+ <b id="context-unit">${task.unit}</b><button class="btn primary small">Check answer</button>
+ </form>
+ <small id="context-rounding">${rounding}</small>
+ <div id="context-feedback" role="status"></div>
+ ${nudge(l, task.hint)}
+ <details id="context-solution"><summary>Show reasoning</summary><p>${task.steps}</p><b class="success">${readable(task.answer)} ${task.unit}</b></details>`
+     : "<small>Reload to try the numerical challenge.</small>"
+ }
+ </section>
  <section class="panel practice" id="concept" tabindex="-1">
  <div class="row"><h2>Concept check</h2><span class="success" ${state.concepts.includes(l.slug) ? "" : "hidden"}>${icon(Check, 18)} Solved</span></div>
  <p>${g.prompt}</p>
@@ -334,6 +359,27 @@ export async function mountExamples(
           `<p class="${ok ? "success" : "retry"}">${ok ? "Correct. " : "Try again. "}${g.because}</p>`;
       }),
   );
+  if (task) {
+    const field = $("#context-answer");
+    const status = $("#context-feedback");
+    field.oninput = () => (status.textContent = "");
+    $("#context-check").onsubmit = (e) => {
+      e.preventDefault();
+      const correct = acceptsApplication(field.value, task.answer);
+      status.className = correct ? "success" : "retry";
+      status.textContent = correct
+        ? "Correct. " + task.steps
+        : "Try again. " + task.hint;
+      if (correct && !state.applications.includes(l.slug)) {
+        recordApplication(state, l.slug);
+        $("#context .row .success").hidden = false;
+        persist();
+      }
+    };
+  }
   refresh();
-  if (linked) $("#worked").scrollIntoView();
+  if (request.get("part") === "context") {
+    $("#context").focus({ preventScroll: true });
+    $("#context").scrollIntoView();
+  } else if (linked) $("#worked").scrollIntoView();
 }

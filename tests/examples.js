@@ -70,6 +70,25 @@ export async function exampleTour(page) {
   assert.equal(await $("#solution li:visible").count(), 3);
   await click("#case-next");
   assert.equal(await $("#solution li:visible").count(), 0);
+  await click('[data-jump="context"]');
+  assert.ok(await $("#context").evaluate((n) => n === document.activeElement));
+  assert.ok(await $("#context .row .success").isHidden());
+  assert.equal(await $("#context-unit").innerText(), "mm");
+  await click("#context .first-step summary");
+  assert.match(
+    await $("#context .first-step p").innerText(),
+    /millimetres per pixel/,
+  );
+  await $("#context-answer").fill("32");
+  await $("#context-answer").press("Enter");
+  await $("#context-feedback.retry").waitFor();
+  assert.ok(await $("#context .row .success").isHidden());
+  await click("#context-solution summary");
+  assert.match(await $("#context-solution p").innerText(), /25.6 mm/);
+  await $("#context-answer").fill("25.6");
+  await click("#context-check button");
+  await $("#context-feedback.success").waitFor();
+  assert.ok(await $("#context .row .success").isVisible());
   const correct = options("units", guides.units).indexOf(guides.units.correct);
   await click('[data-jump="concept"]');
   await click('[data-option="' + ((correct + 1) % 3) + '"]');
@@ -80,6 +99,7 @@ export async function exampleTour(page) {
   assert.ok(await $("#concept span.success").isVisible());
   await page.reload();
   await $("#concept span.success").waitFor();
+  await $("#context .row .success").waitFor();
   console.log(
     "Worked calculations, graph and table selection, step reveal, concept retries and saved progress passed",
   );
@@ -88,6 +108,7 @@ export async function exampleTour(page) {
 export async function exampleOnPhone(page, l) {
   const $ = (s) => page.locator(s);
   await $("#worked-answer").waitFor();
+  assert.ok(await $("#context-answer").isVisible(), l.slug);
   const result = await page.evaluate(() => {
     const v = document.querySelector("#variable-0"),
       old = document.querySelector("#worked-question").textContent;

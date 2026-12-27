@@ -1,8 +1,15 @@
 import { books, bookSet } from "../src/study/books.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { config, setKey, setSelection, makeItem } from "../src/study/sets.js";
+import {
+  config,
+  setKey,
+  setSelection,
+  makeItem,
+  scopes,
+} from "../src/study/sets.js";
 import pathOne from "../src/study/guides/1.js";
+import applications from "../src/study/applications/2.js";
 export async function checkPractice(page, visit) {
   const $ = (s) => page.locator(s),
     click = (s) => $(s).click();
@@ -99,6 +106,44 @@ export async function checkPractice(page, visit) {
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
+  );
+  const appConfig = config("scope=p2&kind=applications&count=4&seed=10");
+  const tasks = setSelection(appConfig).map((r) => makeItem(r, applications));
+  const first = tasks[0];
+  await visit("practice?" + setKey(appConfig), "Practice sets");
+  assert.equal(await $('#make-set [name="kind"]').inputValue(), "applications");
+  await click('#make-set [value="set"]');
+  await $("#set-prompt").waitFor();
+  assert.equal(await $("#set-prompt").innerText(), first.question);
+  assert.equal(await $("#set-check b").innerText(), first.unit);
+  await click("#set-question .first-step summary");
+  assert.equal(await $("#set-question .first-step p").innerText(), first.hint);
+  await $("#set-check input").fill(String(first.answer * 10));
+  await click("#set-check button");
+  await $("#set-feedback .retry").waitFor();
+  assert.ok((await $("#set-feedback").innerText()).includes(first.hint));
+  const lesson = "#/lesson/" + first.l.slug + "?part=context";
+  await click('#set-feedback a[href="' + lesson + '"]');
+  await $("#context-answer").waitFor();
+  assert.equal(await $("#context-question").innerText(), first.question);
+  assert.ok(await $("#context").evaluate((n) => n === document.activeElement));
+  await visit("set?" + setKey(appConfig), scopes[appConfig.scope]);
+  await $("#set-check").waitFor();
+  const second = tasks[1];
+  await $("#set-check input").fill(second.answer.toPrecision(3));
+  await click("#set-check button");
+  await $("#set-feedback .success").waitFor();
+  const state = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("physics-atlas.v1")),
+  );
+  assert.ok(state.applications.includes(second.l.slug));
+  assert.ok(!state.applications.includes(first.l.slug));
+  await click('.set-nav [href^="#/worksheet"]');
+  await $("#with-key").check();
+  assert.equal(await $(".paper > ol li p").first().innerText(), first.question);
+  assert.equal(await $("#key-set li p").first().innerText(), first.steps);
+  assert.ok(
+    (await $(".paper .working-space").first().innerText()).endsWith(first.unit),
   );
   await visit("workbooks", "Workbooks");
   assert.equal(await $(".book .entry").count(), 20);
