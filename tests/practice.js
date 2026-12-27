@@ -26,7 +26,7 @@ export async function checkPractice(page, visit) {
   assert.equal(await $("#set-prompt").innerText(), questions[0].question);
   assert.equal(new URL(page.url()).hash, "#/set?" + setKey(cfg));
   await click('[data-pick="' + ((questions[0].answer + 1) % 3) + '"]');
-  await $("#set-feedback .retry").waitFor();
+  await $("#set-feedback h3.retry").waitFor();
   await click("#next-item");
   await click("#set-question .first-step summary");
   await $("#set-question .first-step p").waitFor();
@@ -120,7 +120,7 @@ export async function checkPractice(page, visit) {
   assert.equal(await $("#set-question .first-step p").innerText(), first.hint);
   await $("#set-check input").fill(String(first.answer * 10));
   await click("#set-check button");
-  await $("#set-feedback .retry").waitFor();
+  await $("#set-feedback h3.retry").waitFor();
   assert.ok((await $("#set-feedback").innerText()).includes(first.hint));
   const lesson = "#/lesson/" + first.l.slug + "?part=context";
   await click('#set-feedback a[href="' + lesson + '"]');
