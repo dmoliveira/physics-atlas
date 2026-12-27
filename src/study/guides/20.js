@@ -12,7 +12,7 @@ export default {
   luminosity: d(
     "Source power (W)|Distance (m)|Radiant flux density",
     "Enclose an isotropic source in an imaginary sphere. In a transparent steady environment, the same total power crosses every such sphere. The surface area grows with distance squared, so each square metre receives a decreasing fraction of the whole.",
-    "Two isotropic sources look equally bright through identical instruments with negligible absorption. Source B is three times farther away than A. What is their luminosity ratio?",
+    "Two isotropic sources have equal total received flux and negligible intervening absorption. Source B is three times farther away than A. What is their luminosity ratio?",
     "Set the fluxes equal, giving LA / dA² = LB / dB².|Rearrange to LB / LA = (dB / dA)².|The ratio is 3² = 9. Source B must emit nine times the power.",
     "How does doubling the distance from an isotropic source affect flux density without absorption?",
     "It falls to one quarter|It halves|It stays fixed",

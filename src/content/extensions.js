@@ -272,7 +272,7 @@ export const extensions = [
       "Relativity of simultaneity",
       "To decide whether distant events happen together, observers need synchronised clocks throughout their frame. A frame moving along the separation direction uses a different synchronisation. Events simultaneous in one frame can occur in either order in others.",
       "c Δt′ = γ(c Δt − β Δx)",
-      "Two events simultaneous in the lab are separated by +{A}{B} light-seconds along x. A frame moves at +0.6c. Find Δt′ in seconds, retaining its sign.",
+      "Two events are simultaneous in the lab. Event B lies +{A}{B} light-seconds along x from A. A frame moves at +0.6c. Find t′B − t′A in seconds, retaining the sign.",
       "s",
       (a, b) => -0.75 * (10 * a + b),
       "Use γ = 1.25 and Δx/c = {A}{B} s. Multiply 1.25 by (0 − 0.6 × {A}{B}) seconds.",

@@ -68,7 +68,7 @@ export default {
     "Independent photon detections in the ideal Poisson model have count variance equal to their mean. Noise is measured here as the standard deviation, the square root of variance. Dividing mean signal by that spread leaves a square-root dependence on exposure.",
     "An imager collects 900 electrons per pixel on average in one frame. If four independent equal frames are summed, what shot-noise-limited signal-to-noise ratio results?",
     "One frame has standard deviation √900 = 30 electrons and signal-to-noise ratio 30.|Summing four frames gives mean 3,600 and variance 3,600, so the standard deviation is 60 electrons.|The ratio is 3,600 / 60 = 60. Averaging those frames has the same ratio if other noise is negligible.",
-    "How much more signal is needed to double the shot-noise-limited signal-to-noise ratio?",
+    "By what factor must the mean photon count grow to double the shot-noise-limited signal-to-noise ratio?",
     "Four times as much|Twice as much|Half as much",
     "The signal-to-noise ratio grows as the square root of count. Signal and noise both rise when more light is collected.",
   ),

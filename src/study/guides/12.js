@@ -5,7 +5,7 @@ export default {
     "When the source and reflector remain at rest relative to one another, the outbound and inbound legs have equal length. A single clock at the source measures both legs. A fixed electronics delay must be removed before assigning the time difference to propagation.",
     "A ranging circuit reports a round trip of 86 ns. A test with negligible separation finds an internal delay of 6 ns. Use c ≈ 0.30 m/ns to estimate range in vacuum.",
     "Remove the circuit delay to obtain 86 − 6 = 80 ns of propagation time.|The total path length is 0.30 × 80 = 24 m.|Divide by two for a 12 m range. Ignoring the delay would add 0.9 m to the estimate.",
-    "A stationary reflector moves to a new fixed position twice as far away. How does the pure propagation time of the round trip change?",
+    "A reflector is placed at twice its old distance and held stationary. How does the pure propagation time of the round trip change?",
     "It doubles|It quadruples|It stays unchanged",
     "Both legs double in length. The propagation speed stays fixed, so their total travel time doubles as well.",
   ),
@@ -25,7 +25,7 @@ export default {
     "The factor is 1 / √(1 − 0.8²) = 5 / 3.|The mean lab lifetime is (5 / 3) × 2 ≈ 3.333 µs.|The speed is 240 m/µs, giving a mean path of 800 m. Individual decay distances fluctuate.",
     "Which frame measures the proper time between two ticks of the same inertial clock?",
     "The clock’s rest frame|Any frame moving transversely to the clock|Only the frame farthest from the clock",
-    "The events occur at the same spatial coordinate in the clock’s own frame. Arrival times of light signals can include extra travel delays.",
+    "Both ticks occur at the same spatial coordinate in the clock frame. A stationary receiver can also record the arrivals of signals sent at each tick. Varying travel distances can change that arrival interval.",
   ),
   length: d(
     "Rest length (m)|Measured length",

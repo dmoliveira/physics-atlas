@@ -2,7 +2,7 @@ import { detail as d } from "../model.js";
 export default {
   differences: d(
     "Later position (m)|Half interval (ms)|Centre velocity",
-    "A central difference joins two observations equally spaced around the requested time. The first curvature correction has the same sign on both sides and cancels in the subtraction. Smooth motion then gives an error of order h², until measurement noise or round-off dominates.",
+    "The two positions are equally spaced in time around t. For smooth motion, each contains the same curvature correction, ½x″(t)h². Subtracting cancels it. The leading remaining error in velocity is proportional to h², until noise or roundoff dominates.",
     "A virtual track has position x(t) = t³ metres for t in seconds. Compare a central difference at t = 2 s with h = 0.1 s to the exact derivative.",
     "Evaluate x(2.1) = 9.261 m and x(1.9) = 6.859 m.|Divide the difference by 0.2 s to obtain 12.01 m/s.|The exact derivative is 3t² = 12 m/s. The 0.01 m/s error equals h² numerically in these units.",
     "Why is the denominator of a centred difference 2h?",
@@ -19,7 +19,7 @@ export default {
     "Forward Euler evaluates the right-hand side at the old state. Using the updated velocity defines a different scheme.",
   ),
   symplectic: d(
-    "Initial velocity (m/s)|Deceleration (m/s²)|Updated position",
+    "Initial velocity (m/s)|Acceleration magnitude (m/s²)|Updated position",
     "In the velocity-first version, a force updates momentum before the new velocity advances position. For a suitable time step this ordering preserves geometric structure in many conservative systems. The computed energy can still oscillate around the true value.",
     "A unit-mass spring oscillator has x = 1 m, v = 0 and initial acceleration −4 m/s². Use a velocity-first step of 0.1 s. Compare with forward Euler.",
     "Kick the velocity first. The new value is 0 + 0.1 × (−4) = −0.4 m/s.|Move with that updated velocity to x = 1 − 0.04 = 0.96 m.|Forward Euler would use zero velocity for this step and leave x at 1 m. Both schemes give the same first velocity here.",
@@ -57,9 +57,9 @@ export default {
   verlet: d(
     "Initial acceleration (m/s²)|Final acceleration (m/s²)|Updated velocity",
     "Velocity is the integral of acceleration plus the starting velocity. Velocity Verlet approximates the integral by the trapezoid joining the endpoint accelerations. In a position-dependent force field, the new acceleration can be evaluated after advancing position.",
-    "A unit-mass oscillator has a = −4x in SI units. At x = 1 m and v = 0, take one velocity Verlet step of 0.1 s. Find position and velocity.",
+    "An oscillator has acceleration a = −4x in SI units. Start at x = 1 m and v = 0. Take one velocity Verlet step of 0.1 s. Find position and velocity.",
     "Use a₀ = −4 m/s². The position becomes 1 + ½ × (−4) × 0.1² = 0.98 m.|Recompute the acceleration at that position as −4 × 0.98 = −3.92 m/s².|Average the accelerations and multiply by the step. The updated velocity is −0.396 m/s.",
-    "For acceleration varying linearly with time, how accurate is the endpoint average for its integral over a step?",
+    "If acceleration varies linearly in time, how accurate is the endpoint average times the step duration as an estimate of the velocity change?",
     "Exact if both endpoint accelerations are exact|Always half the integral after multiplication by the step|Correct only for zero acceleration",
     "The area beneath a straight segment equals the average of its two endpoint heights times the width. Errors can still enter through estimated endpoints.",
   ),

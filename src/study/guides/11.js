@@ -38,7 +38,7 @@ export default {
   ),
   well: d(
     "Ground energy (eV)|Level number|Level energy",
-    "An infinite one-dimensional well forces the wavefunction to vanish at both walls. A whole number of half wavelengths fits inside. Momentum magnitude therefore scales with level number, and the nonrelativistic kinetic energy scales with its square.",
+    "The standing wave vanishes at both walls. In a well of width L, fitting n half wavelengths gives λ = 2L/n. The two oppositely travelling components have momentum magnitude h/λ. Substituting in p²/(2m) gives Eₙ = n²h²/(8mL²).",
     "The ground energy of an infinite square well is 0.2 eV. How much energy must be supplied to excite a particle from level 2 to level 3?",
     "The starting energy is 2² × 0.2 = 0.8 eV.|The final energy is 3² × 0.2 = 1.8 eV.|The required energy difference is 1.8 − 0.8 = 1.0 eV.",
     "What happens to the spacing between successive levels as n increases in this well?",
