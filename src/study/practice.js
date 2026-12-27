@@ -56,6 +56,10 @@ const setLink = (cfg, go, label, cls = "link") =>
 
 export function practiceLobby({ back, go, state, icon }, params) {
   const initial = config(params);
+  const previousEdition =
+    new URLSearchParams(params).has("seed") &&
+    !initial.edition &&
+    !initial.scope.startsWith("p");
   const current = state.sets.filter((row) => row.answers.includes(null));
   const finished = state.sets.filter((row) => !row.answers.includes(null));
   const row = (set, done) => {
@@ -100,6 +104,8 @@ export function practiceLobby({ back, go, state, icon }, params) {
  <div class="columns"><div>
  <form class="panel" id="make-set">
  <h2>Build a set</h2>
+ <input type="hidden" name="edition" value="${previousEdition ? 1 : 2}">
+ ${previousEdition ? "<small>This set uses the first edition of the course. Select a new topic to use the expanded course.</small>" : ""}
  <label>Topic<select id="set-scope" name="scope">${topics}</select></label>
  <div class="pair">
  <label>Question type<select name="kind">${options(Object.entries(kinds), initial.kind)}</select></label>
@@ -119,13 +125,13 @@ export function practiceLobby({ back, go, state, icon }, params) {
  </div>
  <div>
  <div class="panel practice-aside"><h3>${icon(ClipboardList, 20)} How it works</h3>
- <p>Mixed sets alternate concepts and calculations. A year set draws from all five paths in turn. All-course sets balance the four years.</p>
+ <p>Mixed sets alternate concepts and calculations. New year sets draw from all six paths in turn. All-course sets balance the four years.</p>
  <p>Applications ask you to make a prediction or solve a practical problem using the ideas from a lesson. Try a set on camera calibration, forces and motion in the first path.</p>
  ${go("set?scope=p1&kind=applications&count=8&seed=101", "Try eight applications " + icon(ArrowRight, 16))}
  <p>Your first answers set the score. Retry missed questions for extra practice. Mixed sets and numerical problems also update your spaced review schedule.</p>
  <small>This browser keeps your last 25 sets and personal bests. Export a backup in My learning.</small></div>
  <div class="panel practice-aside"><h3>${icon(BookOpen, 20)} Yearly workbooks</h3>
- <p>Download 40 questions and 10 lab challenges for each year, with a separate answer key.</p>
+ <p>Download 48 questions and 12 lab challenges for each year, with a separate answer key.</p>
  ${go("workbooks", "Get the PDFs " + icon(ArrowRight, 16))}</div>
  <div class="panel practice-aside"><h3>${icon(Printer, 20)} Teaching a class?</h3>
  <p>Open the worksheet to print, save as PDF or share the same problems. Turn on the answer key to include the worked solutions.</p>
@@ -136,6 +142,7 @@ export function practiceLobby({ back, go, state, icon }, params) {
 export function setupLobby(form) {
   const control = form.elements;
   const sync = () => {
+    control.edition.value = "2";
     const n = Number(control.count.value);
     control.count.innerHTML = sizes(control.scope.value)
       .map((v) => `<option ${v === n ? "selected" : ""}>${v}</option>`)

@@ -76,6 +76,37 @@ test("an instructor link gives the same complete set in every supported mode", (
           }
         }
 });
+test("old course and year links retain their exact selections, including numerical values", () => {
+  const original = {
+    y1: "phase:82 tangent:42 potential:54 natural-frequency:84 projectiles:95 beats:36 radians:53 spring:27",
+    y2: "snell:82 leakage:42 flux:54 resistivity:84 rc:95 critical:36 rms:53 gyration:27",
+    y3: "torque:82 gears:42 buoyancy:54 drive:84 entropy:95 inertia:36 shear:53 bernoulli:27",
+    y4: "dilation:82 aperture:42 matter-wave:54 luminosity:84 monte-carlo:95 length:36 single-slit:53 well:27",
+    all: "temperature:68 diodes:29 verlet:47 projection:88 viscosity:67 reflection:29 simultaneity:55 prefixes:42",
+  };
+  for (const [scope, expected] of Object.entries(original)) {
+    const cfg = config("scope=" + scope + "&kind=mix&count=8&seed=2048");
+    assert.equal(
+      setSelection(cfg)
+        .map((r) => r.l.slug + ":" + r.a + r.b)
+        .join(" "),
+      expected,
+    );
+    const updated = { ...cfg, edition: 2 };
+    assert.deepEqual(config(setKey(updated)), updated);
+    assert.notEqual(scoreKey(updated), scoreKey(cfg));
+    const items = questions(updated);
+    if (scope !== "all")
+      assert.equal(new Set(items.map((q) => q.l.path)).size, 6);
+    const state = empty();
+    const answers = items.map(() => null);
+    for (let i = 0; i < items.length; i++)
+      saveAnswer(state, updated, items, answers, i, "skip");
+    assert.deepEqual(clean(JSON.parse(JSON.stringify(state))), state);
+  }
+  assert.equal(config("scope=p21&edition=2").edition, undefined);
+});
+
 test("an unfinished set resumes, each first attempt only counts once and the best score survives", () => {
   const cfg = config("scope=p1&kind=mix&count=4&seed=78");
   let state = empty();

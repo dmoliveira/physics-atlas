@@ -1,6 +1,6 @@
 // Practice links contain a topic selection and a reproducible set number.
 // Student answers, scores and lesson notes are never encoded in these links.
-import { paths, studyPaths, lessons, problem, accepts } from "../course.js";
+import { paths, studyPaths, problem, accepts } from "../course.js";
 import { options } from "./model.js";
 import { acceptsApplication } from "./application.js";
 
@@ -30,14 +30,23 @@ export function config(params = "") {
   return {
     scope,
     kind,
+    ...(query.get("edition") === "2" && !scope.startsWith("p")
+      ? { edition: 2 }
+      : {}),
     count: sizes(scope).includes(n) ? n : 8,
     seed: Number.isInteger(s) && s > 0 && s <= 999999 ? s : 1,
   };
 }
-export const setKey = ({ scope, kind, count, seed }) =>
-  new URLSearchParams({ scope, kind, count, seed }).toString();
-export const scoreKey = ({ scope, kind, count }) =>
-  [scope, kind, count].join(".");
+export const setKey = ({ scope, kind, count, seed, edition }) =>
+  new URLSearchParams({
+    scope,
+    kind,
+    count,
+    seed,
+    ...(edition === 2 ? { edition } : {}),
+  }).toString();
+export const scoreKey = ({ scope, kind, count, edition }) =>
+  [scope, kind, count, ...(edition === 2 ? [edition] : [])].join(".");
 export const setTitle = (cfg) =>
   scopes[cfg.scope] +
   " · " +
@@ -45,7 +54,7 @@ export const setTitle = (cfg) =>
   " · " +
   cfg.count +
   " questions";
-export function setSelection({ scope, kind, count, seed }) {
+export function setSelection({ scope, kind, count, seed, edition }) {
   // Keep the ordering stable even if a learner opens a sheet in another browser.
   let state = seed;
   const roll = (n) => {
@@ -60,14 +69,18 @@ export function setSelection({ scope, kind, count, seed }) {
     }
     return result;
   };
+  // Unversioned year and whole-course links refer to the original 20 paths.
+  // A single path still has its original eight lessons and needs no edition tag.
   const id = Number(scope.slice(1));
+  const pool =
+    edition === 2 ? studyPaths : studyPaths.filter((p) => p.id <= 20);
   const pools =
     scope === "all"
       ? [1, 2, 3, 4].map((y) =>
-          lessons.filter((l) => paths[l.path - 1].year === y),
+          pool.filter((p) => p.year === y).flatMap((p) => p.items),
         )
       : scope.startsWith("y")
-        ? studyPaths.filter((p) => p.year === id).map((p) => p.items)
+        ? pool.filter((p) => p.year === id).map((p) => p.items)
         : [paths[id - 1].items];
   const groups = shuffle(pools).map(shuffle);
   return Array.from({ length: count }, (_, i) => {
@@ -172,22 +185,23 @@ export function cleanSets(raw) {
   }
   for (const scope of Object.keys(scopes))
     for (const kind of Object.keys(kinds))
-      for (const count of sizes(scope)) {
-        const key = scoreKey({ scope, kind, count });
-        const r = raw?.scores?.[key];
-        if (!r) continue;
-        const { best, last, seed, count: n } = r;
-        if (
-          [best, last, seed, n].every(Number.isInteger) &&
-          last >= 0 &&
-          best >= last &&
-          best <= count &&
-          seed > 0 &&
-          seed <= 999999 &&
-          n > 0 &&
-          n <= 1e6
-        )
-          scores[key] = { best, last, seed, count: n };
-      }
+      for (const count of sizes(scope))
+        for (const edition of scope.startsWith("p") ? [1] : [1, 2]) {
+          const key = scoreKey({ scope, kind, count, edition });
+          const r = raw?.scores?.[key];
+          if (!r) continue;
+          const { best, last, seed, count: n } = r;
+          if (
+            [best, last, seed, n].every(Number.isInteger) &&
+            last >= 0 &&
+            best >= last &&
+            best <= count &&
+            seed > 0 &&
+            seed <= 999999 &&
+            n > 0 &&
+            n <= 1e6
+          )
+            scores[key] = { best, last, seed, count: n };
+        }
   return { sets, scores };
 }
