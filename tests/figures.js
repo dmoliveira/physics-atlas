@@ -83,7 +83,7 @@ try {
       checked += outputs.length;
     }
   }
-  assert.ok(checked > 0, "Supply a path ID from 1 to 20");
+  assert.ok(checked > 0, "Supply an existing path ID");
   assert.deepEqual(issues, []);
   console.log(
     `${checked} diagram settings have finite geometry, readable labels and no clipping.`,
