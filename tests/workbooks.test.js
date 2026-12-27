@@ -10,7 +10,7 @@ import { labURL } from "../src/experiments/settings.js";
 test("all workbook links match the live edition, input pairs and lab targets", async () => {
   const tested = new Set();
   for (const book of books) {
-    assert.equal(book.paths.length, 5);
+    assert.equal(book.paths.length, 6);
     const shared = [],
       answers = [];
     for (const p of book.paths) {
@@ -30,7 +30,7 @@ test("all workbook links match the live edition, input pairs and lab targets", a
         "latin1",
       );
       assert.ok(pdf.startsWith("%PDF-"));
-      assert.equal(pdf.match(/\/Type \/Page\b/g).length, 16);
+      assert.equal(pdf.match(/\/Type \/Page\b/g).length, 19);
       assert.match(pdf, /\/StructTreeRoot/);
       const links = new Set(
         Array.from(
@@ -45,5 +45,5 @@ test("all workbook links match the live edition, input pairs and lab targets", a
       for (const url of answers) assert.equal(links.has(url), key, url);
     }
   }
-  assert.equal(tested.size, 160);
+  assert.equal(tested.size, 192);
 });

@@ -146,7 +146,7 @@ export async function checkPractice(page, visit) {
     (await $(".paper .working-space").first().innerText()).endsWith(first.unit),
   );
   await visit("workbooks", "Workbooks");
-  assert.equal(await $(".book .entry").count(), 20);
+  assert.equal(await $(".book .entry").count(), 24);
   assert.equal(await $(".book a[download]").count(), 8);
   for (const link of await $(".book a[download]").all()) {
     const url = await link.evaluate((a) => a.href);
@@ -157,7 +157,7 @@ export async function checkPractice(page, visit) {
   await $(".book summary").last().click();
   await $(".book .entry").last().click();
   await $("#set-prompt").waitFor();
-  assert.equal(new URL(page.url()).hash, "#/" + bookSet(books[3].paths[4]));
+  assert.equal(new URL(page.url()).hash, "#/" + bookSet(books[3].paths.at(-1)));
   console.log(
     "Practice selection, resume, backup, feedback, retries, private sharing and printable keys passed",
   );

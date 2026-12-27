@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import assert from "node:assert/strict";
-import { books, bookSet, edition } from "../src/study/books.js";
+import { books, bookSet, edition, pageCount } from "../src/study/books.js";
 import { makeItem, setSelection, right } from "../src/study/sets.js";
 import { axesFor, evaluate } from "../src/study/model.js";
 import { readable } from "../src/study/plot.js";
@@ -39,8 +39,8 @@ const mark = (await readFile("public/mark.svg", "utf8")).replaceAll(
 function header(book, key) {
   return `<header><b>${mark}Physics Atlas</b><strong>Year ${badge(book.year)} &nbsp; / &nbsp; ${key ? "Worked solutions" : "Student workbook"}</strong></header>`;
 }
-function footer(page) {
-  return `<footer>${link("workbooks", "dmoliveira.github.io/physics-atlas/#/workbooks")}<b>${badge(page)} &nbsp; / &nbsp; 16</b></footer>`;
+function footer(book, page) {
+  return `<footer>${link("workbooks", "dmoliveira.github.io/physics-atlas/#/workbooks")}<b>${badge(page)} &nbsp; / &nbsp; ${pageCount(book)}</b></footer>`;
 }
 
 async function cover(book, key) {
@@ -56,8 +56,8 @@ async function cover(book, key) {
   <h2>${key ? "How to use this key" : "Before you start"}</h2>
   <p>${key ? "Match the set number and question number to the student page. The lesson links reproduce each numerical example with the exact inputs used here." : "Circle one answer for each concept. For calculations, show the steps and units. Keep intermediate digits and report at least three significant figures when rounding."}</p>
   <p>${key ? "Lab tables show a comparison and one possible solution. Accept other settings that meet the same target with the fixed control unchanged." : "Work offline on the questions. Open each online lab to test your prediction, then write a short explanation of what you saw. Use the separate key to check your reasoning."}</p></div>
-  <div class="name">${key ? "40 questions &nbsp; / &nbsp; 10 lab comparisons &nbsp; / &nbsp; 5 coding projects" : "Name <i></i> Date <i></i>"}</div>
-  ${footer(1)}</section>`;
+  <div class="name">${key ? "48 questions &nbsp; / &nbsp; 12 lab comparisons &nbsp; / &nbsp; 6 coding projects" : "Name <i></i> Date <i></i>"}</div>
+  ${footer(book, 1)}</section>`;
 }
 function heading(p, where) {
   return `<div class="row"><div class="eyebrow">Path ${badge(p.order)} &nbsp; / &nbsp; ${where}</div>
@@ -151,7 +151,7 @@ async function documentFor(book, key) {
         .join("");
       contents.push(`<section class="page ${key ? "answers" : "student"}">${header(book, key)}
    ${heading(p, (key ? "Solutions " : "Questions ") + (start + 1) + " - " + (start + 4))}
-   <div class="blocks">${questions}</div>${footer(contents.length + 1)}</section>`);
+   <div class="blocks">${questions}</div>${footer(book, contents.length + 1)}</section>`);
     }
     const labs = await Promise.all(
       labsFor(p.id).map((l) => investigation(l, key)),
@@ -166,9 +166,9 @@ async function documentFor(book, key) {
     contents.push(`<section class="page experiments">${header(book, key)}${heading(p, "Lab notebook")}
   <div class="blocks">${labs.join("")}
   <div class="project"><small>Programming project</small><h3>${link("project/" + p.id, html(p.project))}</h3>
-  <p>${html(p.milestones[key ? 2 : 0])}</p>${check}</div></div>${footer(contents.length + 1)}</section>`);
+  <p>${html(p.milestones[key ? 2 : 0])}</p>${check}</div></div>${footer(book, contents.length + 1)}</section>`);
   }
-  assert.equal(contents.length, 16);
+  assert.equal(contents.length, pageCount(book));
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
  <title>Physics Atlas | Year ${book.year} | ${html(book.title)} | ${key ? "Worked solutions" : "Student workbook"}</title>
  <style>${style}</style></head><body>${contents.join("")}</body></html>`;
@@ -247,7 +247,7 @@ try {
       });
       assert.equal(
         pdf.toString("latin1").match(/\/Type \/Page\b/g)?.length,
-        16,
+        pageCount(book),
         file,
       );
       await writeFile(file, pdf);

@@ -1,5 +1,5 @@
 import { Download, BookOpen, ArrowRight, ChevronRight } from "lucide";
-import { books, bookSet, edition } from "./books.js";
+import { books, bookSet, edition, pageCount } from "./books.js";
 import "./workbooks.css";
 
 export function workbooks({ back, icon, go, state }) {
@@ -17,7 +17,7 @@ export function workbooks({ back, icon, go, state }) {
   };
   return `<section class="wrap section books">
  ${back("practice", "Practice sets")}<h1>Workbooks</h1>
- <p>Each 16-page workbook has 40 questions, 10 lab challenges and five programming tasks. Print a copy or open the matching practice sets below. The answer keys include worked diagrams and sample measurements.</p>
+ <p>Each ${pageCount(books[0])}-page workbook has 48 questions, 12 lab challenges and six programming tasks. Print a copy or open the matching practice sets below. The answer keys include worked diagrams and sample measurements.</p>
  <div class="book-grid">${books
    .map(
      (book) => `<article class="panel book">
@@ -25,7 +25,7 @@ export function workbooks({ back, icon, go, state }) {
  <div class="category">Year ${book.year} <i></i> ${book.year <= 2 ? "Core" : "Advanced"}</div>
  <h2>${book.title}</h2><p>${book.description}</p>
  <div class="actions">${download(book, false)}${download(book, true)}</div>
- <details><summary>Practise online <span>5 sets</span></summary>
+ <details><summary>Practise online <span>${book.paths.length} sets</span></summary>
  ${book.paths.map(chapter).join("")}</details>
  </article>`,
    )
