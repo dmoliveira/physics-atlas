@@ -197,9 +197,43 @@ function expected(a, b) {
     transit: 100 * sqrt(decimal / 100),
     redshift: (500 + pair) / 500 - 1,
     hubble: 70 * pair,
+    resolution: (100 * (x / 2)) / a,
+    "pooled-mean": 12 + (3 * b) / (a + b),
+    scatter:
+      Math.hypot(0 - (a - b) / 3, a - (a - b) / 3, -b - (a - b) / 3) /
+      Math.SQRT2,
+    "mean-uncertainty": sqrt((a * a) / (b * 10)),
+    "zero-offset": -(b - a),
+    "line-fit": b - 0.1 * a,
+    residual: (b - a) * 10 - 3,
+    "product-uncertainty": sqrt(a * a + b * b),
+    phasor: a * sin((90 - 10 * b) * rad),
+    "phase-lag": (360 * (10 * b)) / (1e6 / (100 * a)),
+    "inductive-reactance": ((2 * PI) / (1 / (100 * a))) * (b * 1e-3),
+    "capacitive-reactance": 1 / (100 * a) / (2 * PI * 10 * b * 1e-6),
+    impedance: sqrt((10 * a) ** 2 + (10 * b) ** 2),
+    "series-resonance": 1 / (2 * PI * sqrt(((a * 10) / 1000) * (b / 1e6))),
+    "power-factor": cos(Math.atan2(b, a)),
+    "ac-power": 10 * a * b * 0.8,
+    "heat-flux": b * (0 - a),
+    layers: (1 / (a + b)) * 30,
+    diffusivity: (a / (b * 1e6)) * 1e6,
+    "thermal-time": (a / 1000) ** 2 / (b / 1e6),
+    "rod-mode": (a * 0.01) ** 2 / (b * 1e-6 * PI * PI),
+    fick: -a * 1e-6 * b * 1e6,
+    "diffusion-width": sqrt(2 * a) * sqrt(b),
+    "diffusion-step": (0.5 * (a / 1000) ** 2) / (b * 1e-6),
+    "cross-product": -(2 * b - a),
+    "wave-medium": (100 * (3e8 / a)) / (1e9 * b),
+    "plane-wave": ((10 * a) / (3e8 / b)) * 1e6,
+    "em-intensity": (((10 * a) / Math.SQRT2) ** 2 / 377) * b,
+    "light-pressure": 1e6 * ((100 * a * b) / 3e8) * 2,
+    "line-delay": (a / (b * 1e7)) * 1e9,
+    "reflection-coefficient": (2 * b) / (a + b) - 1,
+    vswr: (10 * a) / b,
   };
 }
-test("all 10,240 numerical results agree with a separate calculation in the requested units", () => {
+test("all 12,288 numerical results agree with a separate calculation in the requested units", () => {
   const errors = [];
   for (let a = 2; a <= 9; a++)
     for (let b = 2; b <= 9; b++) {

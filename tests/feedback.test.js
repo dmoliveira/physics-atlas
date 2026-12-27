@@ -4,7 +4,7 @@ import { lessons, problem, accepts } from "../src/course.js";
 import { hints } from "../src/study/hints.js";
 import { feedback, nudge, alternatives } from "../src/study/feedback.js";
 
-test("all 160 lesson hints fit every input pair and grading accepts three significant figures", () => {
+test("all 192 lesson hints fit every input pair and grading accepts three significant figures", () => {
   assert.deepEqual(
     Object.keys(hints).sort(),
     lessons.map((l) => l.slug).sort(),
@@ -29,7 +29,7 @@ test("all 160 lesson hints fit every input pair and grading accepts three signif
   }
 });
 test("each alternative error model is reachable, and coincidences never penalise a correct result", () => {
-  assert.equal(Object.keys(alternatives).length, 43);
+  assert.equal(Object.keys(alternatives).length, 64);
   for (const [slug, [model, text]] of Object.entries(alternatives)) {
     const l = lessons.find((l) => l.slug === slug);
     let found = 0;

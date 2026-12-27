@@ -5,6 +5,90 @@ import { hints } from "./hints.js";
 // steps a student took. Check the correct answer first, since some inputs
 // produce the same result by two different routes.
 export const alternatives = {
+  resolution: [
+    (a, b) => (10 * b) / a,
+    "That uses the full step. With nearest-step rounding, how far can the true value lie from its closest mark?",
+  ],
+  "pooled-mean": [
+    () => 13.5,
+    "That gives each batch equal weight. Each individual reading needs equal weight, so check the two counts.",
+  ],
+  scatter: [
+    (a, b) => Math.sqrt((2 * (a * a + b * b + a * b)) / 9),
+    "That divides the squared deviations by the number of readings. For this sample estimate use one fewer degree of freedom.",
+  ],
+  "mean-uncertainty": [
+    (a, b) => a / (10 * b),
+    "The variance of the mean falls with the count. Standard error is the square root of that variance.",
+  ],
+  "line-fit": [
+    (a, b) => (10 * b - a) / 5,
+    "Check the distance between the two endpoints. The middle point is halfway along that span.",
+  ],
+  "product-uncertainty": [
+    (a, b) => a + b,
+    "That adds two percentage changes. For independent standard uncertainties, combine the variances instead.",
+  ],
+  "phase-lag": [
+    (a, b) => 0.001 * a * b,
+    "That is the fraction of a cycle. How many degrees correspond to a full cycle?",
+  ],
+  "inductive-reactance": [
+    (a, b) => 0.1 * a * b,
+    "That multiplies frequency in cycles per second by inductance. Use radians per second for the angular frequency.",
+  ],
+  "capacitive-reactance": [
+    (a, b) => 1000 / (a * b),
+    "That uses cycles per second. Include the radians in one cycle in the denominator.",
+  ],
+  impedance: [
+    (a, b) => 10 * (a + b),
+    "That adds perpendicular components as if they were parallel. Use the length of the impedance vector.",
+  ],
+  "series-resonance": [
+    (a, b) => 10000 / Math.sqrt(a * b),
+    "That gives angular frequency. Convert radians per second into cycles per second.",
+  ],
+  "ac-power": [
+    (a, b) => 10 * a * b,
+    "That is the apparent power in volt-amperes. Apply the load’s power factor to obtain watts.",
+  ],
+  layers: [
+    (a, b) => 30 / a + 30 / b,
+    "That would put both layers across the full temperature difference. Here they share it in series.",
+  ],
+  "rod-mode": [
+    (a, b) => (100 * a * a) / b,
+    "That is the characteristic scale L²/α. For the lowest sine mode with fixed ends, include the curvature factor.",
+  ],
+  "diffusion-width": [
+    (a, b) => 2 * a * b,
+    "That is the variance. The specified width is the square root of the variance.",
+  ],
+  "diffusion-step": [
+    (a, b) => (a * a) / b,
+    "That puts the update ratio at one. Each of the two neighbours needs a share of the total weight.",
+  ],
+  "wave-medium": [
+    (a, b) => 30 / b,
+    "That is the wavelength in vacuum. The index reduces the phase speed in this material.",
+  ],
+  "em-intensity": [
+    (a, b) => (100 * a * a * b) / 377,
+    "That uses peak intensity throughout the cycle. The mean of a squared cosine over one cycle is one half.",
+  ],
+  "light-pressure": [
+    (a, b) => (a * b) / 3,
+    "That is the force for complete absorption. A mirror reverses the incoming momentum.",
+  ],
+  "line-delay": [
+    (a, b) => (200 * a) / b,
+    "That gives the round trip. The question asks for one transit along the line.",
+  ],
+  "reflection-coefficient": [
+    (a, b) => (a - b) / (a + b),
+    "Check the subtraction order. A load smaller than the line impedance returns an inverted pulse.",
+  ],
   vectors: [
     (a, b) => a + b,
     "That matches the total distance driven. Draw the straight segment joining the start and finish.",

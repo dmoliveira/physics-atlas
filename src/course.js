@@ -4,6 +4,10 @@ import { maths, vibration } from "./content/year1.js";
 import { signals, sensors } from "./content/year2.js";
 import { machines, control } from "./content/year3.js";
 import { imaging, astronomy } from "./content/year4.js";
+import { measurements } from "./content/measurements.js";
+import { alternating } from "./content/alternating.js";
+import { diffusion } from "./content/diffusion.js";
+import { radiation } from "./content/radiation.js";
 // All problem data are authored here. The same function evaluates examples and retries.
 // A and B are independent integers in [2,9]. X denotes a tenths value.
 const { PI, sqrt, asin } = Math;
@@ -972,15 +976,25 @@ paths.push(
   control,
   imaging,
   astronomy,
+  measurements,
+  alternating,
+  diffusion,
+  radiation,
 );
-const sequence = [
-  1, 2, 3, 13, 14, 4, 5, 6, 15, 16, 7, 8, 9, 17, 18, 10, 11, 12, 19, 20,
+const years = [
+  [1, 2, 3, 13, 14, 21],
+  [4, 5, 6, 15, 16, 22],
+  [7, 8, 9, 17, 18, 23],
+  [10, 11, 12, 19, 20, 24],
 ];
+const sequence = years.flat();
 export const studyPaths = sequence.map((id) => paths[id - 1]);
 paths.forEach((p, i) => {
   p.id = i + 1;
   p.order = sequence.indexOf(p.id) + 1;
-  p.year = 1 + Math.floor((p.order - 1) / 5);
+  p.year = years.findIndex((ids) => ids.includes(p.id)) + 1;
+  // Films and illustrations 21–24 belong to the original four capstones.
+  p.film = p.id <= 20 ? p.id : p.id + 4;
   p.level = p.year < 3 ? "Core" : "Advanced";
   p.items.forEach((l, j) => {
     l.path = p.id;

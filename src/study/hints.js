@@ -1,6 +1,23 @@
 // These prompts apply to every numerical variant of their lesson. Give a
 // first move or a physical bound, keeping the full working behind Show steps.
 export const hints = {
+  // Measurement and inference
+  resolution:
+    "Locate the two halfway points on the scale. Compare the distance from either one to the reading with the reading itself.",
+  "pooled-mean":
+    "Count how many readings each batch represents. Recover the sum for each batch before combining them.",
+  scatter:
+    "Find the signed mean of all three readings. How many independent deviations remain once that mean is fixed?",
+  "mean-uncertainty":
+    "The count belongs under the square root. Check the number of readings before taking that root.",
+  "zero-offset":
+    "Imagine the reading is above the reference. With the stated convention that would give a positive bias.",
+  "line-fit":
+    "Centre the three positions on their average. Which of them now contributes nothing to the numerator?",
+  residual:
+    "Calculate the line’s prediction at the specified position first. Compare the observation with that prediction.",
+  "product-uncertainty":
+    "The two stated percentages are independent standard uncertainties. Add their squares before taking a square root.",
   // Year 1
   units:
     "Lay out the units as pixels × millimetres per pixel. What must you do to express the remaining millimetres in centimetres?",
@@ -80,6 +97,23 @@ export const hints = {
   modes:
     "Draw one cart moving right while the other moves left by the same distance. How much does the middle spring stretch compared with a wall spring?",
 
+  // Alternating current
+  phasor:
+    "Project onto the horizontal axis. Check that the angle is in degrees and that the arrow has the peak length.",
+  "phase-lag":
+    "A full period is 360 degrees. Express the delay in seconds and compare it with one period.",
+  "inductive-reactance":
+    "Convert millihenries to henries and multiply by angular frequency. How many radians are in each cycle?",
+  "capacitive-reactance":
+    "Convert microfarads to farads. As the frequency rises, the reactance should get smaller.",
+  impedance:
+    "Draw a right triangle with resistance and net reactance as the legs. Which length gives the magnitude?",
+  "series-resonance":
+    "Set the two reactances equal. Use henries and farads, then convert angular frequency to hertz.",
+  "power-factor":
+    "Use the impedance triangle. The real part is adjacent to the phase angle. Which length is the hypotenuse?",
+  "ac-power":
+    "The RMS values give apparent power. Multiply by the fraction that the power factor represents.",
   // Year 2
   current:
     "Imagine a counter at one cross-section of the lead. How much charge passes it in one second on average?",
@@ -156,6 +190,22 @@ export const hints = {
   switching:
     "Account for the full charge and discharge in each cycle. Then combine picofarads with millions of cycles per second to track the power prefix.",
 
+  // Heat and mass transport
+  "heat-flux":
+    "A positive temperature gradient points toward the hotter end. Which direction does conduction carry energy?",
+  layers:
+    "Both layers carry the same power. The total temperature difference is shared between two thermal resistances.",
+  diffusivity:
+    "Divide conductivity by volumetric heat capacity. Check the conversion from square metres to square millimetres.",
+  "thermal-time":
+    "Look for a time by cancelling the squared length in the diffusivity with the square of the distance.",
+  "rod-mode":
+    "Use millimetres throughout. The fixed ends introduce a factor of π² into the decay rate.",
+  fick: "A positive concentration slope means a flux in the negative direction. Convert the area and the amount units separately.",
+  "diffusion-width":
+    "The variance grows by twice the diffusivity per second. The stated width is a standard deviation.",
+  "diffusion-step":
+    "Put the ratio at its limit of one half and solve for the step. The grid spacing enters squared.",
   // Year 3
   temperature:
     "Celsius and kelvin have equally spaced marks, with different zero points. Where does 0 °C lie on the kelvin scale?",
@@ -234,6 +284,22 @@ export const hints = {
   "loop-stability":
     "Begin with one unit of error. The controller removes a fraction equal to gain times step duration. What signed amount remains?",
 
+  // Electromagnetic waves and transmission lines
+  "cross-product":
+    "Use the signed area of the parallelogram. Keep the first and second vectors in the stated order.",
+  "wave-medium":
+    "The phase speed in the material is c divided by the refractive index. How far does a crest move in one cycle?",
+  "plane-wave":
+    "Find the wave speed in the medium and divide the electric peak by that speed. Convert the result to microteslas.",
+  "em-intensity":
+    "Start with the squared peak field. Its mean square over one cycle is half that value. Include the area.",
+  "light-pressure":
+    "Find the power striking the mirror. The reflected photons reverse the direction of their momentum.",
+  "line-delay":
+    "Divide length by speed for one transit. A nanosecond is one billionth of a second.",
+  "reflection-coefficient":
+    "Compare the load and line impedances. An equal load gives zero reflection, and a smaller load reverses the pulse.",
+  vswr: "Use the larger voltage as the numerator. The result should be at least one and has no unit.",
   // Year 4
   differences:
     "Draw a time axis centred at zero. The earlier and later samples sit on opposite sides. How much time separates them in seconds?",
