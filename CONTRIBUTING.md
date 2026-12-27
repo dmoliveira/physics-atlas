@@ -19,13 +19,14 @@ npm run test:accessibility
 
 The browser test opens its own preview server and uses an isolated browser profile. It exercises navigation, lesson feedback, note persistence, audio, backup and restore, bookmark removal, search, 3D controls, project examples, responsive pages and all lab readouts. To check a deployment, use `ATLAS_URL=https://dmoliveira.github.io/physics-atlas/ npm run test:browser`.
 
-The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 38 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
+The [accessibility test](tests/accessibility.js) uses axe-core with a fresh browser at 360 and 1366 pixels. It covers 46 representative screens. Also check keyboard order, focus visibility, explanations for graphics and 200% zoom by hand. Automatic scans can miss problems with comprehension and interaction.
 
 ## Where to edit
 
 | Area | Files | Review notes |
 | --- | --- | --- |
-| Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Change the recommended order in the sequence list. Bookmarks and backups depend on them. |
+| Lessons and project briefs | [course.js](src/course.js), [content](src/content) | Keep existing slugs and numeric IDs stable. Use the year lists for study order and the path’s film ID for artwork and media. Bookmarks and backups depend on the original IDs. |
+| Prerequisites and reading | [connections](src/content/connections.js), [reading list](src/content/reading.js) | Pair a lesson with a later application. Check that both links work and the prerequisite comes first in study order. Add a direct reference for the physical model. |
 | Generated problems | [course.js](src/course.js), [tests](tests/course.test.js) | A and B range from 2 to 9. X is B/10. Check every combination for physical meaning, unit conversions and rounding. Add an independently calculated answer. |
 | Lesson guides | [study/guides](src/study/guides), [model](src/study/model.js), [checks](tests/guides.test.js) | Match each path ID and lesson slug. Label variables in question order. Give a derivation, a second application with three steps, three distinct choices and feedback. Check the zero case and both ends of the graph. |
 | Applications | [study/applications](src/study/applications), [checks](tests/applications.test.js) | Use one self-contained question, an output unit, a calculated answer, a hint and a worked solution per slug. Check the result, rounding and zero case. |
@@ -41,7 +42,7 @@ For deeper reading, consult the [course references](https://dmoliveira.github.io
 
 ### Feedback on calculations
 
-Write one [starting hint](src/study/hints.js) per lesson that remains true across every generated problem. A student can read the hint without opening the working. For a specific misconception, add a candidate result and a suggested check to [feedback.js](src/study/feedback.js). Match the number without assuming you know the student's reasoning. Grading takes priority because a flawed method can give the correct answer for some inputs. [Tests](tests/feedback.test.js) exercise all 10,240 input pairs with three significant figures. Existing three-decimal-place submissions remain valid.
+Write one [starting hint](src/study/hints.js) per lesson that remains true across every generated problem. A student can read the hint without opening the working. For a specific misconception, add a candidate result and a suggested check to [feedback.js](src/study/feedback.js). Match the number without assuming you know the student's reasoning. Grading takes priority because a flawed method can give the correct answer for some inputs. [Tests](tests/feedback.test.js) exercise all 12,288 input pairs with three significant figures. Existing three-decimal-place submissions remain valid.
 
 Keep the [numerical references](tests/answers.test.js) independent from the lesson solver and the graphical model. When editing a question, check the printed units, any fixed constants and both endpoints. All 64 input pairs must agree for every topic.
 
@@ -63,13 +64,13 @@ Use `node --test tests/solutions.test.js`. Check one physical invariant independ
 
 ## Check diagrams
 
-Run `npm run test:figures -- 19` to check only the imaging path or omit the ID for all 10,240 settings. Chromium measures the labels in the course font. Inspect the geometry and physics by eye as well. If you change a diagram on the front page of the repository, run `node scripts/figures.js` to refresh the three README examples.
+Run `npm run test:figures -- 19` to check only the imaging path or omit the ID for all 12,288 settings. Chromium measures the labels in the course font. Inspect the geometry and physics by eye as well. If you change a diagram on the front page of the repository, run `node scripts/figures.js` to refresh the three README examples.
 
 The circular-pupil diagrams use the [Fraunhofer intensity profile](https://www.sjsu.edu/faculty/beyersdorf/Archive/Phys158F06/12-5%20Fraunhofer%20Diffraction.pdf#page=15) with the first-order Bessel function evaluated by quadrature using [NIST DLMF 10.9.2](https://dlmf.nist.gov/10.9.E2). The Airy disk image compresses brightness to reveal the faint rings. Its caption describes the scale.
 
 ## Practice and print editions
 
-The [practice generator](src/study/sets.js) uses topic, question type, length and a set number to reproduce a quiz. Order, answer choices and input pairs must stay stable across browsers. Existing saves refer to question indices. A change to the selection method requires an edition and backup migration.
+The [practice generator](src/study/sets.js) uses topic, question type, length, a set number and an edition to reproduce a quiz. Year and whole-course links with `edition=2` draw from all 24 paths. Unversioned links use the original 20. Individual paths have stable sets of eight lessons. Order, answer choices and input pairs must stay stable across browsers. Existing saves refer to question indices. A change to the selection method requires an edition and backup migration.
 
 Application sets use the authored question for each selected lesson. Keep those answers and their progress separate from generated problems. The lesson, set and worksheet all use the same [application record](src/study/application.js). Check the displayed unit and the answer key when a problem changes. A correct answer is recorded once per lesson even if it appears in several sets.
 
@@ -102,7 +103,7 @@ Pass one or more lesson slugs, use `--missing` for new lessons, or omit the argu
 
 ### Narrated films and captions
 
-The [story collections](src/film) supply both the spoken text and the site transcript. Films 1–20 follow the permanent path IDs and alternate between two labs. Films 21–24 each follow one capstone. Each film has a question, five experiments and a calculation with a matching curve. Keep the five sets of inputs on the control grids.
+The [story collections](src/film) supply both the spoken text and the site transcript. Films 1–20 follow the first 20 path IDs. Films 21–24 each follow one capstone. Films 25–28 cover paths 21–24. Use `p.film` for the film link and image filename. Each path film alternates between two labs. Each film has a question, five experiments and a calculation with a matching curve. Keep the five sets of inputs on the control grids.
 
 Write [two prediction questions](src/film/prompts.js) for each film. They appear before the third and sixth scenes, with progress stored under the film ID and zero-based scene number. Use distinct plausible alternatives, explain the physics, and supply all numbers needed for a student using just the transcript. The browser suite checks every option group and the media suite checks pausing and resuming on a real chapter boundary.
 
