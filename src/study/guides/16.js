@@ -58,7 +58,7 @@ export default {
     "Feedback resistor (kΩ)|Ground resistor (kΩ)|Voltage gain",
     "Under linear operation negative feedback drives the inverting input close to the non-inverting input. The feedback divider returns a known fraction of the output. Solving for the output makes the gain the reciprocal of that fraction.",
     "A non-inverting stage with 30 kΩ feedback and 10 kΩ to ground accepts 0.9 V. Its model limits the output to 3.2 V. What does it deliver?",
-    "The linear gain would be 1 + 30 / 10 = 4.|The requested output is 4 × 0.9 = 3.6 V.|The output clips at 3.2 V. Near this limit the equal-input approximation fails.",
+    "The linear gain would be 1 + 30 / 10 = 4.|The requested output is 4 × 0.9 = 3.6 V.|The output clips at 3.2 V. The feedback divider returns 0.8 V, so the two input voltages differ by 0.1 V.",
     "With negative feedback, which condition is needed before treating the two input voltages as almost equal?",
     "High loop gain in the linear operating range|A saturated output|An open feedback connection",
     "Negative feedback corrects small input differences only while the amplifier has enough gain and output range to respond.",

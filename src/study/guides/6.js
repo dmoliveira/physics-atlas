@@ -57,7 +57,7 @@ export default {
   magnification: d(
     "Object distance (cm)|Image distance (cm)|Signed magnification",
     "A ray through the optical centre of a thin lens continues approximately straight. Its slopes before and after the lens define similar triangles. With a real object and a real image on opposite sides, the upper endpoint maps below the axis.",
-    "A small projector forms an image 1.2 m high from a 24 mm slide. The screen is 3 m from the lens. Estimate the slide-to-lens distance.",
+    "A small projector forms a real image 1.2 m high from a 24 mm slide. The screen is 3 m from the lens. Estimate the slide-to-lens distance.",
     "Convert the heights to millimetres. The magnitude of magnification is 1,200 / 24 = 50.|Since the image is real and inverted, the signed magnification is −50.|Use the distance ratio to find 3 m / 50 = 0.06 m, or 60 mm.",
     "What does a signed magnification of −0.5 mean?",
     "Inverted and half as tall|Upright and half as tall|Inverted and twice as tall",
@@ -68,7 +68,7 @@ export default {
     "An ideal polariser passes the electric field component along its transmission axis. That component has amplitude E cos θ. The average intensity scales with squared amplitude, so two factors of cosine appear in the intensity law.",
     "A linearly polarised beam of 80 W/m² meets filters at 45° and then 90° relative to the original polarisation. What passes both?",
     "The first filter transmits 80 cos² 45° = 40 W/m².|Its output is now polarised at 45°. The next angle difference is 90° − 45° = 45°.|The final intensity is 40 cos² 45° = 20 W/m². Without the intermediate filter the crossed final filter would block the beam.",
-    "At what angle to the incident linear polarisation does an ideal filter transmit half the intensity?",
+    "At what acute angle to the incident linear polarisation does an ideal filter transmit half the intensity?",
     "45°|60°|90°",
     "A 45° projection gives an amplitude factor 1 / √2. Squaring it gives one half.",
   ),

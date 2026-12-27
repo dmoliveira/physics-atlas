@@ -32,7 +32,7 @@ export default {
     "A sinusoid fits into a repeating waveform only when its phase repeats after a whole period. It must complete an integer number of cycles in that time. Symmetry or filtering can still make some of those harmonic amplitudes vanish.",
     "A rotating gear with 24 evenly spaced teeth turns at 900 revolutions per minute. A sensor gives one identical pulse per tooth. Where is the third harmonic of the tooth-passing signal?",
     "Divide 900 by 60 to find 15 revolutions per second.|There are 24 pulses per revolution, so the fundamental is 24 × 15 = 360 Hz.|The third harmonic lies at 3 × 360 = 1,080 Hz if that component is present.",
-    "A signal repeats every 10 ms. Which frequency can appear as a nonzero harmonic of that repetition rate?",
+    "A signal has a fundamental period of 10 ms. Which frequency can be a harmonic of that repetition rate?",
     "300 Hz|250 Hz|125 Hz",
     "The repetition rate is 1 / 0.010 = 100 Hz. Every harmonic is an integer multiple of 100 Hz.",
   ),
@@ -48,7 +48,7 @@ export default {
   leakage: d(
     "Tone frequency (Hz)|Cycles in record",
     "A finite Fourier transform treats copies of the record as though they repeat. A tone that misses an integer number of cycles usually creates a mismatch between copies. Several frequency components are then needed to represent that repeated record.",
-    "A perfectly stable 60 Hz sinusoid is sampled at 1,000 Hz. Compare rectangular records containing 128 and 150 samples. Which aligns with a transform bin?",
+    "A steady 60 Hz sinusoid is sampled at 1,000 Hz. Compare rectangular records containing 128 and 150 samples. Which aligns with a transform bin?",
     "The 128-sample window lasts 0.128 s, containing 60 × 0.128 = 7.68 cycles.|The 150-sample window lasts 0.150 s and contains exactly 9 cycles.|The second record aligns with bin 9. The shorter record spreads the energy into other bins.",
     "What does tapering the ends of a record typically do to the spectrum of an isolated tone?",
     "Reduces distant sidelobes while broadening the main peak|Eliminates all leakage for every tone|Raises the sampling rate",

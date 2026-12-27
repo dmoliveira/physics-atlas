@@ -3,7 +3,7 @@ export default {
   coulomb: d(
     "Charge 1 (µC)|Charge 2 (µC)|Force magnitude",
     "The field from a point charge spreads over spheres whose area grows as the square of radius. A second charge samples this field at its own position. Multiplying by that charge gives a force along the line joining the two points.",
-    "A simulation uses two point charges of +2 nC and −5 nC in vacuum, separated by 3 cm. Estimate the magnitude and direction of the force on the first.",
+    "A simulation uses two point charges of +2 nC and −5 nC in vacuum, separated by 3 cm. Use k ≈ 9 × 10⁹ N·m²/C². Find the force on the first.",
     "Convert the magnitudes to coulombs. Their product is 10 × 10⁻¹⁸ C².|Square 0.03 m to get 0.0009 m². Then 9 × 10⁹ × 10⁻¹⁷ / 0.0009 ≈ 10⁻⁴ N.|The force is about 100 µN towards the second charge, since the signs differ.",
     "If both charges and their separation are all doubled, how does the force magnitude change?",
     "It stays the same|It doubles|It falls to one quarter",
@@ -11,7 +11,7 @@ export default {
   ),
   efield: d(
     "Probe charge (µC)|Force (µN)|Field strength",
-    "A small test charge provides a force reading. Divide by its signed charge to remove the probe’s influence on the scale and recover the local field vector. This assumes the probe leaves the source distribution essentially undisturbed.",
+    "A small test charge provides a force reading. Divide the force vector by its signed charge to get the field vector. The magnitude uses the absolute charge. This assumes the probe leaves the source distribution essentially undisturbed.",
     "A charged droplet with charge −3 nC experiences an electric force of 12 µN north. What field should a particle tracker assign to that point?",
     "Choose north as positive. The signed ratio is 12 × 10⁻⁶ / (−3 × 10⁻⁹).|The result is −4,000 N/C along the north axis.|The field is 4,000 N/C south. A positive probe would feel a southward force.",
     "Replace a small positive probe by one twice as large in charge at the same location. What happens to the measured field if the sources stay fixed?",
@@ -29,7 +29,7 @@ export default {
   ),
   lorentz: d(
     "Speed (m/s)|Field (T)|Force magnitude",
-    "Split the velocity along and across the field. The parallel component gives zero cross product, while the transverse component creates a force at right angles to the motion. The magnetic part alone therefore changes direction while preserving speed.",
+    "The vector rule is F = q(v × B). For a positive charge, point your right-hand fingers along v and curl them toward B. Your thumb gives the force direction. Reverse it for a negative charge. The parallel part of v contributes zero, so magnetic force alone preserves speed.",
     "A simulation tracks a 4 µC particle moving at 100 m/s at 30° to a 0.5 T field. Find the magnetic force magnitude and its instantaneous power.",
     "The transverse speed is 100 sin 30° = 50 m/s.|The force is 4 × 10⁻⁶ × 50 × 0.5 = 0.0001 N.|Power is the dot product of force and velocity. Here they are perpendicular, giving 0 W.",
     "A particle travels straight along a uniform magnetic field. What is its magnetic force?",
@@ -41,14 +41,14 @@ export default {
     "In the plane across the field, the magnetic force supplies the inward acceleration for circular motion. Equating |q|vB to mv² / r cancels one power of speed. A separate parallel velocity carries the particle along the field, forming a helix.",
     "A nonrelativistic particle with mass-to-charge magnitude ratio 2 × 10⁻⁸ kg/C enters a 0.1 T field at right angles at 50,000 m/s. How long does one turn take?",
     "Compute the radius as 2 × 10⁻⁸ × 50,000 / 0.1 = 0.01 m.|One turn travels 2π × 0.01 ≈ 0.0628 m.|Divide by 50,000 m/s to obtain about 1.26 µs per turn.",
-    "Reverse the sign of charge while keeping mass, velocity and magnetic field fixed. What changes?",
+    "Reverse the charge sign on a particle entering a uniform field with nonzero transverse speed. Keep mass, velocity and field fixed. What changes?",
     "The sense of rotation|The radius doubles|The particle stops turning",
     "The magnetic force reverses while its magnitude is unchanged. An equal radius bends in the opposite direction.",
   ),
   induction: d(
     "Turns|Flux change (mWb)|Mean voltage magnitude",
     "Link each turn with the same changing flux. Its induced voltage adds to the next turn’s when the turns share a winding direction. The minus sign in Faraday’s law gives a response opposing the imposed change in flux.",
-    "A 200-turn pickup sees its per-turn flux fall from 40 µWb to 10 µWb in 3 ms. What mean emf is measured with the chosen positive winding direction?",
+    "A 200-turn pickup sees its per-turn flux fall from 40 µWb to 10 µWb in 3 ms. Use the right-hand rule to set the positive winding direction from the chosen normal. What is the mean emf?",
     "The signed flux change is (10 − 40) × 10⁻⁶ = −3 × 10⁻⁵ Wb.|Divide by 0.003 s to get −0.01 Wb/s per turn.|Multiply by −200 to get +2 V. Reversing the measurement leads reverses the reading.",
     "A rigid loop rests in a strong steady field with constant flux. What emf does that flux induce?",
     "Zero|A steady positive emf|An emf proportional to the field alone",
@@ -57,7 +57,7 @@ export default {
   "wire-field": d(
     "Current (A)|Radius (cm)|Field strength",
     "Symmetry around a long straight conductor makes the field tangent to circles centred on the wire. Around one such circle, the field magnitude times circumference equals permeability times enclosed current. Larger circles therefore have a weaker field.",
-    "Two long parallel wires 4 cm apart carry equal 3 A currents in opposite directions. Estimate the field magnitude midway between them in air.",
+    "Two long parallel wires 4 cm apart carry opposite 3 A currents. Use μ₀ ≈ 4π × 10⁻⁷ T·m/A. Find the field magnitude midway between them in air.",
     "The midpoint is 0.02 m from each wire. One contributes 2 × 10⁻⁷ × 3 / 0.02 = 30 µT.|Curl the fingers of your right hand around each current direction. At the midpoint the two fields point the same way.|Add their magnitudes for 60 µT. Reversing one current would make them cancel here.",
     "Outside a long thin wire, what happens if both distance from the axis and current triple?",
     "Field magnitude stays fixed|Field magnitude falls to one third|Field magnitude triples",

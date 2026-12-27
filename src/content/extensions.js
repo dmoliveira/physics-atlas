@@ -143,7 +143,7 @@ export const extensions = [
       "W/m²",
       (a, b) => 10 * a * cosDegrees(10 * b) ** 2,
       "Evaluate cos({B}0°) in degrees, square it and multiply by {A}0. The incident light is already polarised.",
-      "Model two crossed filters in a renderer. Predict what happens if a third filter at 45° is inserted between them.",
+      "Model two crossed filters in a renderer. Predict what happens if a third filter is inserted between them at 30° or 45° to the first.",
     ),
   ],
   [

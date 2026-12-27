@@ -8,7 +8,7 @@ export const signals = path(
   [
     "Generate one second of data sampled at 1024 Hz. Combine a 64 Hz cosine of amplitude one with a 101 Hz cosine of amplitude 0.2. Predict which frequency bins contain peaks.",
     "Compute the projection on sine and cosine at each positive frequency. Plot the magnitudes. Repeat with a 101.5 Hz component and compare a rectangular record with a Hann window.",
-    "Normalise by the sum of the window weights. Explain the trade between distant leakage and peak width. Test whether doubling the observation time resolves two tones 0.75 Hz apart.",
+    "For an isolated tone on a bin away from zero and Nyquist, multiply its complex magnitude by two and divide by the sum of the window weights. Explain the trade between distant leakage and peak width. Test whether doubling the observation time resolves two tones 0.75 Hz apart.",
   ],
   [
     L(
@@ -37,11 +37,11 @@ export const signals = path(
       "rms",
       "Root mean square",
       "A sine wave has zero mean over whole cycles, yet it heats a resistor. Squaring each sample before averaging captures the contribution of both polarities. Taking the square root puts the answer back in the original units.",
-      "Vrms = Vpeak / √2",
+      "Vrms = Vpeak / √2  for a sine wave",
       "A sinusoidal voltage with no offset has peak amplitude {A}.{B} V. What is its RMS voltage over a whole number of cycles?",
       "V",
       (a, b) => (a + b / 10) / sqrt(2),
-      "The average of sin² over a cycle is ½. Multiply the squared peak {A}.{B}² by ½ and take the square root.",
+      "The average of sin² over a cycle is ½. Multiply the squared peak ({A}.{B} V)² by ½ and take the square root.",
       "Estimate RMS from a short buffer of audio samples. How does the answer vary if the buffer contains less than one cycle?",
     ),
     L(
@@ -165,7 +165,7 @@ export const sensors = path(
       "µA",
       (a, b) => a * b,
       "Multiply {X} A/W by {A}0 µW. The micro prefix carries directly into microamperes.",
-      "A darker exposure still has a nonzero reading. Estimate this offset from several covered-sensor samples and subtract it from later readings.",
+      "A covered detector can still show a nonzero reading. Estimate this offset from several dark samples and subtract it from later readings.",
     ),
     L(
       "bridge",
@@ -187,7 +187,7 @@ export const sensors = path(
       "V/V",
       (a, b) => 1 + (10 * a) / b,
       "Compute the resistance ratio {A}0/{B}, then add one. This assumes the amplifier remains inside its output range.",
-      "Plot the ideal output along with a clipped version for a finite supply. The divider equation ceases to hold once the amplifier saturates.",
+      "Plot the ideal output along with a clipped version for a finite supply. The linear gain formula fails at saturation. The feedback divider still returns the same fraction of the actual output.",
     ),
     L(
       "switching",
