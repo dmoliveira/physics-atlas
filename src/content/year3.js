@@ -126,7 +126,7 @@ export const control = path(
     L(
       "drive",
       "Differential drive",
-      "Two wheels on the same axle can turn at different rates. Their average rim speed sets the forward speed of the axle centre. Their speed difference divided by the wheel spacing sets the turn rate when the wheels roll without lateral slip.",
+      "Two wheels on the same axle can turn at different rates. Their average rim speed sets the forward speed of the axle centre. Divide the difference in signed rim speeds by the wheel spacing to get the turn rate. This model assumes rolling without slip.",
       "ω = (vR − vL) / d",
       "The left and right wheel speeds are 0.{A} m/s and 0.{B} m/s. Wheel separation is 0.5 m. Find the signed angular speed, positive for a left turn.",
       "rad/s",
@@ -143,7 +143,7 @@ export const control = path(
       "m",
       (a, b) => a * sin(10 * b * deg),
       "Multiply {A} by sin({B}0°). Use radians for the JavaScript sine function.",
-      "Replay a square route with a small heading bias. Explain why even exact wheel-distance readings leave a gap at the finish.",
+      "Replay a square route with a small error in each turn. Compare the gap at the finish with the effect of a constant offset added to all headings.",
     ),
     L(
       "arm",
@@ -170,7 +170,7 @@ export const control = path(
     L(
       "integral",
       "Integral action",
-      "A system under a constant disturbance may need a nonzero command even at its target. Accumulating error provides memory of earlier deviations. A persistent small error can then build enough command to balance the disturbance.",
+      "Some systems need a nonzero command even at the target. A controller can accumulate the signed error over time and multiply that sum by a gain. The sum remembers earlier deviations. A persistent small error can build enough command to oppose a disturbance.",
       "Sₖ₊₁ = Sₖ + eₖ Δt",
       "An error accumulator starts at 1 m·s. A constant positive error of {X} m persists for {A} seconds. Find the updated accumulator.",
       "m·s",

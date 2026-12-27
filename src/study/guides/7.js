@@ -2,7 +2,7 @@ import { detail as d } from "../model.js";
 export default {
   temperature: d(
     "Temperature (°C)|Absolute temperature",
-    "The kelvin and degree Celsius have the same size. Only their origins differ. A temperature interval therefore keeps its numerical value when converted between those scales. Ratios of temperature require a scale anchored at absolute zero.",
+    "One kelvin and one degree Celsius describe the same size temperature change. Their scales have different origins. A temperature interval therefore keeps its numerical value when converted between those scales. Ratios of temperature require a scale anchored at absolute zero.",
     "A thermal model doubles the absolute temperature of a gas initially at 20 °C. What final Celsius temperature should it report?",
     "Convert the starting point to 20 + 273.15 = 293.15 K.|Double the absolute reading to get 586.30 K.|Subtract 273.15 to obtain 313.15 °C. Doubling the Celsius number would give a different physical state.",
     "A sensor warms from 12 °C to 32 °C. What is the temperature change in kelvin?",
@@ -47,7 +47,7 @@ export default {
   ),
   entropy: d(
     "Hot reservoir (K)|Maximum efficiency",
-    "A reversible engine returns to its original state each cycle. The entropy it receives from the hot reservoir equals the entropy it delivers to the cold one. Thus Qc / Qh = Tc / Th, and only the remaining fraction can become work.",
+    "A reversible engine returns to its initial state after each cycle. Use positive magnitudes for heat absorbed Qh and heat rejected Qc. The entropy transferred out equals the entropy transferred in, so Qc/Tc = Qh/Th. The fraction left for work is 1 − Tc/Th.",
     "A reversible engine takes in 1,500 J per cycle from 600 K and rejects heat to 300 K. Find the maximum work and the entropy passed to the cold reservoir.",
     "The ideal efficiency is 1 − 300 / 600 = 0.5.|At most 750 J becomes work. The other 750 J leaves as heat.|The cold reservoir gains 750 / 300 = 2.5 J/K. This equals the magnitude of the hot reservoir’s entropy loss.",
     "What is the maximum efficiency of an engine between reservoirs at the same temperature?",

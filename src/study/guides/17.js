@@ -4,7 +4,7 @@ export default {
     "Volume (cm³)|Density (g/cm³)|Mass",
     "Split an object into tiny volume elements. Each contributes density times its volume to the mass. For a uniform material, the same density factors out of the sum. Holes, internal voids and different materials must be accounted for in a model.",
     "A model enclosure has 150 cm³ external volume but 90 cm³ is hollow. The material density is 1.2 g/cm³. How much mass would a solid-block estimate overstate?",
-    "The material occupies 150 − 90 = 60 cm³ and weighs in at a mass of 60 × 1.2 = 72 g.|A solid-block model would predict 150 × 1.2 = 180 g.|The overestimate is 108 g, or 0.108 kg. The void contributes negligible mass here.",
+    "The material occupies 150 − 90 = 60 cm³. Its mass is 60 × 1.2 = 72 g.|A solid-block model would predict 150 × 1.2 = 180 g.|The overestimate is 108 g, or 0.108 kg. The void contributes negligible mass here.",
     "Scale every length of a solid part by two without changing the material. What happens to mass?",
     "It grows eightfold|It doubles|It grows fourfold",
     "Volume has three length dimensions. Each doubles and density stays constant, giving 2 × 2 × 2 times the mass.",

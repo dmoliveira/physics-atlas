@@ -30,7 +30,7 @@ export default {
   inertia: d(
     "Hoop mass (kg)|Radius (m)|Moment of inertia",
     "A mass element at radius r moves with speed rω. In the sum of kinetic energies, each contribution is therefore proportional to mass times radius squared. Factoring out ½ω² leaves the moment of inertia about the selected axis.",
-    "A test rotor carries two 0.2 kg masses at opposite ends of a light arm, each 0.3 m from the axis. How much torque produces 5 rad/s² angular acceleration?",
+    "A test rotor carries two 0.2 kg point masses at opposite ends of a light arm, each 0.3 m from the axis. What net torque produces 5 rad/s² angular acceleration?",
     "Each mass contributes 0.2 × 0.3² = 0.018 kg·m².|The total is 0.036 kg·m² when the arm’s inertia is negligible.|Multiply by 5 rad/s² for a net torque of 0.18 N·m.",
     "A fixed amount of mass moves from radius r to radius 3r. How does its contribution to rotational inertia change?",
     "It grows ninefold|It triples|It stays fixed",

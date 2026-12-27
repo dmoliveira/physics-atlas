@@ -209,9 +209,9 @@ export const extensions = [
     L(
       "escape",
       "Escape speed",
-      "To just escape a spherical body in an ideal two-body model, the total mechanical energy must reach zero when infinity is the potential reference. The threshold speed is larger than circular speed at the same radius.",
+      "For a small spacecraft outside a spherical planet, choose zero potential energy at infinity. The minimum escape speed gives zero total mechanical energy. A faster launch gives positive energy. This model ignores air resistance and other bodies.",
       "vesc = √(2GM / r)",
-      "At a point where circular speed is {A}.{B} km/s, find the local escape speed. Neglect drag and other bodies.",
+      "At a radius where the circular speed is {A}.{B} km/s, find the local escape speed for a small spacecraft. Neglect drag and other bodies.",
       "km/s",
       (a, b) => sqrt(2) * (a + b / 10),
       "Compare the circular and escape formulas at the same radius. Multiply {A}.{B} by √2.",

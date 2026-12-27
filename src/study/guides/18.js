@@ -21,7 +21,7 @@ export default {
   pose: d(
     "Path length (m)|Heading (°)|Change in y",
     "A heading determines a unit vector in the world frame. Multiplying by travel length gives the translation in that frame. A trajectory with changing heading must be split into segments, each resolved using its own orientation, or integrated continuously.",
-    "A rover starts at (2, 1) m, drives 4 m at 30° from the positive x axis and then 3 m at 90°. Estimate its final position.",
+    "A rover starts at (2, 1) m, drives 4 m at 30° and then 3 m at 90°. Both headings are measured counterclockwise from the world x axis. Estimate its final position.",
     "The first displacement is (4 cos 30°, 4 sin 30°) ≈ (3.464, 2) m.|The second displacement is (0, 3) m.|Add each coordinate to the starting position. The destination is about (5.464, 6) m.",
     "A rover moves straight along the negative x axis. What is its change in world y?",
     "Zero|Equal to the full path length|Negative and equal in magnitude to the path length",
@@ -57,7 +57,7 @@ export default {
   derivative: d(
     "Previous error (m)|Current error (m)|Error rate",
     "A backward difference uses the two most recent samples to estimate the slope over their interval. Any sensor fluctuation also appears in the numerator. Dividing the same fluctuation by a shorter interval increases its apparent rate.",
-    "A stationary target gives successive error readings of 1 mm and −1 mm due to noise. What derivative is estimated at sample intervals of 10 ms and 2 ms?",
+    "A stationary robot at its fixed target gives successive error readings of 1 mm and −1 mm due to sensor noise. What derivative is estimated at sample intervals of 10 ms and 2 ms?",
     "The signed change is −2 mm, or −0.002 m.|At 10 ms the estimate is −0.002 / 0.010 = −0.2 m/s.|At 2 ms it is −0.002 / 0.002 = −1 m/s. Neither value represents actual motion here.",
     "The error is still positive but is decreasing towards zero. What sign does the backward difference have?",
     "Negative|Positive|Always zero",
