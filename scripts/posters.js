@@ -13,7 +13,9 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
   await page.goto(server.resolvedUrls.local[0] + "src/labs.js");
+  const selected = process.argv.slice(2).map(Number);
   for (const lab of labs) {
+    if (selected.length && !selected.includes(lab.id)) continue;
     const data = await page.evaluate(async (id) => {
       const { labs } = await import("/src/labs.js");
       const { draw } = await import("/src/draw.js");

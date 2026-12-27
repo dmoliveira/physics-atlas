@@ -1,3 +1,4 @@
+import { lightClockPath } from "./experiments/models.js";
 import { scene } from "./experiments/visuals.js";
 import { range, spring, orbit, euler, gamma } from "./labs.js";
 const { sin, cos, PI, sqrt, exp, asin, abs, max, min } = Math,
@@ -329,19 +330,21 @@ export function draw(c, id, [a, b], t, yaw = 0.4, pitch = 0.42) {
         break;
       }
       case 12: {
-        const h = 230 / max(1, gamma(a) / 1.2),
-          d = a * gamma(a) * h;
-        const u = min(
-            1,
-            (t % (gamma(a) * b * 0.42 + 0.25)) / (gamma(a) * b * 0.42),
-          ),
-          x = 400 + d * (u - 0.5);
-        const first = [400 - d / 2, 200 + h / 2],
-          last = [400 + d / 2, 200 - h / 2];
-        line([first, last], gold, 2);
-        for (let s of [-1, 1]) rect(x - 65, 197 + (s * h) / 2, 130, 6, mint);
-        dot(x, 200 + h * (0.5 - u), 10);
+        const tick = gamma(a) * b * 0.42;
+        const phase = min(1, (t % (tick + 0.25)) / tick);
+        const [travel] = lightClockPath(a, 1);
+        const scale = min(220, 610 / Math.max(1, travel));
+        function screen(fraction) {
+          const [x, y] = lightClockPath(a, fraction);
+          return [400 + (x - travel / 2) * scale, 200 + scale * (0.5 - y)];
+        }
+        const [x, y] = screen(phase);
+        line([screen(0), screen(0.5), screen(1)], gold, 2.5);
+        for (const side of [-1, 1])
+          rect(x - 58, 197 + (side * scale) / 2, 116, 6, mint);
+        dot(x, y, 10);
         label("Lab frame", 30, 40);
+        label("One tick · out and back", 30, 376);
         break;
       }
     }

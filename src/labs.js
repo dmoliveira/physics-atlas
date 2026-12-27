@@ -236,11 +236,11 @@ export const labs = [
       "Travel (m)": 299.792458 * b * t * gamma(b),
     }),
     [
-      [0, 3, "A photon crosses vertically between two mirrors."],
-      [0.6, 3, "In the lab frame it travels a longer diagonal path."],
-      [0.9, 3, "Light speed stays fixed. The crossing takes more time."],
+      [0, 3, "A full tick sends a pulse to the top mirror and back."],
+      [0.6, 3, "Each leg follows a diagonal in the moving mirror setup."],
+      [0.9, 3, "Light speed stays fixed. The round trip takes longer."],
     ],
-    "The mirrors move together to the right. The proper interval is one crossing measured in their frame. The lab observer sees the gold diagonal. The animation fits each crossing to the screen.",
+    "A tick starts and ends at the lower mirror. The proper interval is the full round trip on that mirror’s clock. In the lab frame the moving mirrors trace a longer light path. The animation fits each tick to the screen.",
   ),
   ...newExperiments(lab),
 ];

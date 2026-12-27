@@ -15,72 +15,84 @@ with a
 00:00:08.675 --> 00:00:10.868
 clock made from two mirrors and light.
 
-00:00:11.600 --> 00:00:13.764
-The pulse crosses between two mirrors
+00:00:11.600 --> 00:00:14.938
+A pulse leaves the lower mirror, reflects
+from the upper one,
 
-00:00:13.764 --> 00:00:16.220
-in three microseconds in their rest frame.
+00:00:14.938 --> 00:00:16.689
+and returns to the lower mirror.
 
-00:00:16.270 --> 00:00:20.655
-Keep their separation fixed as we compare
-descriptions of this same clock.
+00:00:16.739 --> 00:00:18.507
+This round trip is one tick.
 
-00:00:21.400 --> 00:00:23.417
+00:00:18.557 --> 00:00:21.918
+It takes three microseconds in the clock’s
+rest frame.
+
+00:00:22.650 --> 00:00:24.667
 Now the clock travels to the right.
 
-00:00:23.467 --> 00:00:26.338
-In the lab, the pulse follows a longer
-diagonal.
+00:00:24.717 --> 00:00:27.823
+In the laboratory the light follows two
+diagonals.
 
-00:00:26.388 --> 00:00:30.475
-Light still travels at the same speed, so
-the lab interval increases.
+00:00:27.873 --> 00:00:31.021
+The path is longer, but light travels at
+the same speed.
 
-00:00:31.200 --> 00:00:34.391
-The right triangle gives the time dilation
-factor.
+00:00:31.071 --> 00:00:33.579
+The lab assigns more time to the round
+trip.
 
-00:00:34.441 --> 00:00:37.866
+00:00:34.300 --> 00:00:36.893
+Use a right triangle for each half of the
+trip.
+
+00:00:36.943 --> 00:00:40.369
 One minus the squared speed fraction is
 point six four.
 
-00:00:37.916 --> 00:00:40.829
-Invert its square root to get one point
-two five.
+00:00:40.419 --> 00:00:43.695
+The reciprocal of its square root is one
+point two five.
 
-00:00:41.550 --> 00:00:45.669
+00:00:43.745 --> 00:00:46.722
+Multiply three microseconds by that
+factor.
+
+00:00:47.450 --> 00:00:51.569
 For a new experiment, put two flashes six
 light seconds apart,
 
-00:00:45.669 --> 00:00:47.130
+00:00:51.569 --> 00:00:53.030
 both at lab time zero.
 
-00:00:47.180 --> 00:00:49.234
+00:00:53.080 --> 00:00:55.134
 Their separation is too great for a
 
-00:00:49.234 --> 00:00:51.815
+00:00:55.134 --> 00:00:57.715
 signal from either flash to cause the
 other.
 
-00:00:52.550 --> 00:00:56.052
+00:00:58.450 --> 00:01:01.952
 In a frame moving right at sixty percent
 of light speed,
 
-00:00:56.052 --> 00:00:58.429
+00:01:01.952 --> 00:01:04.329
 the line of simultaneous events tilts.
 
-00:00:58.479 --> 00:01:02.373
+00:01:04.379 --> 00:01:08.273
 The second flash has a time coordinate
 four and a half seconds earlier.
 
-00:01:03.100 --> 00:01:06.227
+00:01:09.000 --> 00:01:12.127
 Reverse the frame velocity and the order
 reverses.
 
-00:01:06.277 --> 00:01:10.252
+00:01:12.177 --> 00:01:16.152
 These are coordinates assigned by
 synchronised clocks within each frame.
 
-00:01:10.302 --> 00:01:13.097
+00:01:16.202 --> 00:01:18.997
 They already account for the time light
 takes to travel.

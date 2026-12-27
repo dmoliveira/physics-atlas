@@ -11,7 +11,7 @@ export default {
   ),
   "lorentz-factor": d(
     "Speed fraction β|Lorentz factor",
-    "Consider a light clock moving across a laboratory. During each half-tick the light travels a diagonal while the clock moves horizontally. Pythagoras gives a time factor through 1 − v² / c². Expressing speed as a fraction of c makes that factor dimensionless.",
+    "A light clock ticks when a pulse returns to its starting mirror. In the laboratory each half-trip is a diagonal. If the half-trip takes t in the lab and t₀ in the clock frame, Pythagoras gives (ct)² = (vt)² + (ct₀)². This gives t/t₀ = 1/√(1 − β²). Both halves stretch by the same factor.",
     "A relativistic simulation reports γ = 2.5. Find the corresponding speed as a fraction of c and check that it remains below one.",
     "Square the reciprocal to obtain 1 − β² = 1 / 2.5² = 0.16.|Then β² = 1 − 0.16 = 0.84.|The speed fraction is √0.84 ≈ 0.9165. The sign of velocity would require separate direction information.",
     "Two observers have relative velocities of equal magnitude in opposite directions in a lab frame. How do their Lorentz factors relative to the lab compare?",

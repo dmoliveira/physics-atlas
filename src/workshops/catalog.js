@@ -442,7 +442,7 @@ export const workshops = [
         [0, 3],
         [0.8, 3],
         1,
-        "A clock records 3 µs between ticks. A second observer sees it move at 0.8c. How far apart in time are those ticks in the observer’s frame?",
+        "A light clock records 3 µs for a full round trip. A second frame sees it move at 0.8c. How far apart in time are the two events at the lower mirror in that frame?",
         "5 µs",
         ["1.8 µs", "3.8 µs"],
         "The Lorentz factor is 1/√(1 − 0.8²) = 5/3. Multiplying the proper interval by this factor gives 5 µs. The proper interval on the clock itself is unchanged.",

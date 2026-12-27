@@ -38,7 +38,7 @@ export default {
     const x = 100 + 183 * b,
       y = 227 - 183 / r;
     return fig(
-      "In one lab time unit, light travels the diagonal. The horizontal leg is the clock’s travel and the vertical leg is the mirror separation, with equal axis scales.",
+      "The triangle shows half of one tick. The diagonal is the light path in the lab. The horizontal leg is the clock’s travel and the vertical leg is the mirror separation. All three lengths use the same scale.",
       poly(
         [
           [100, 227],
@@ -60,7 +60,7 @@ export default {
   dilation(t, _, r) {
     const length = t * 35;
     return fig(
-      "Both clocks start at the same event. The bar lengths compare time intervals between the two moving-clock ticks in each frame, at 0.6c.",
+      "The bars compare two descriptions of the same events. Both ticks occur at the lower mirror in the clock’s rest frame. The lab measures a longer interval at 0.6c.",
       text(62, 48, "Clock frame", blue, 23, "start"),
       text(538, 48, t + " µs", blue, 23, "end"),
       band(62, 90, length, blue, 24),

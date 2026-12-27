@@ -78,6 +78,11 @@ export function oscillator(h, count) {
   };
 }
 export const probOne = (theta) => Math.sin((theta * deg) / 2) ** 2;
+// Coordinates in units of mirror separation, with the lower mirror at y = 0.
+export function lightClockPath(beta, phase) {
+  const halfTravel = beta / Math.sqrt(1 - beta ** 2);
+  return [2 * halfTravel * phase, 1 - Math.abs(2 * phase - 1)];
+}
 export const boostTime = (beta, x) => (-beta * x) / Math.sqrt(1 - beta ** 2);
 export const amplitude = (ratio, zeta) =>
   1 / Math.hypot(1 - ratio ** 2, 2 * zeta * ratio);

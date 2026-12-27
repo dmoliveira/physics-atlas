@@ -54,6 +54,31 @@ test("measurement, actuators, signals and circuit limits", () => {
   assert.ok(Math.abs(energy.symplectic - 0.5) < 0.04);
 });
 
+test("a full light-clock tick returns to its emitting mirror and both legs travel at c", () => {
+  const lightClock = labs[11];
+  const c = 299.792458; // metres per microsecond
+  for (const beta of [0, 0.3, 0.6, 0.8, 0.95]) {
+    const proper = 3;
+    const reading = lightClock.read(beta, proper);
+    const gap = (c * proper) / 2;
+    const [start, reflection, end] = [0, 0.5, 1].map((t) =>
+      model.lightClockPath(beta, t),
+    );
+    near(start[1], 0);
+    near(reflection[1], 1);
+    near(end[1], 0);
+    near((end[0] - start[0]) * gap, reading["Travel (m)"]);
+    for (const [a, b] of [
+      [start, reflection],
+      [reflection, end],
+    ]) {
+      const length = gap * Math.hypot(b[0] - a[0], b[1] - a[1]);
+      near((2 * length) / reading["Observed (µs)"], c);
+    }
+  }
+  near(lightClock.read(0.6, 3)["Observed (µs)"], 3.75);
+});
+
 test("optics, relativity, quantum and astronomy reference points", () => {
   near(model.grating(500, 1000), 30);
   near(model.fringe(500, 0.5), 2);

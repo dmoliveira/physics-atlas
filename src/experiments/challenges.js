@@ -105,7 +105,7 @@ export const challenges = [
     1,
     1,
     "Stretch a clock reading",
-    "Divide the required lab time by the proper interval to get the required time factor. Increasing speed increases that factor.",
+    "Divide the required lab time by the proper interval for one round trip. Increasing speed increases this time factor.",
   ),
   challenge(
     10,
