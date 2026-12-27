@@ -1,4 +1,5 @@
 import { newExperiments } from "./experiments/catalogue.js";
+import { investigations } from "./experiments/investigations.js";
 // A lab is a physical model, a renderer and a three-shot experiment.
 // Controls are [label, unit, minimum, maximum, step, initial value].
 const { PI, sin, cos, sqrt, exp, asin } = Math;
@@ -243,9 +244,12 @@ export const labs = [
     "A tick starts and ends at the lower mirror. The proper interval is the full round trip on that mirror’s clock. In the lab frame the moving mirrors trace a longer light path. The animation fits each tick to the screen.",
   ),
   ...newExperiments(lab),
+  ...investigations(lab),
 ];
 labs.forEach((l, i) => {
   l.id = i + 1;
-  l.path = (i % 20) + 1;
+  // The first 40 IDs are two passes through the original paths.
+  // Later additions keep each pair of experiments together.
+  l.path = i < 40 ? (i % 20) + 1 : 21 + Math.floor((i - 40) / 2);
 });
 export const labsFor = (id) => labs.filter((l) => l.path === id);

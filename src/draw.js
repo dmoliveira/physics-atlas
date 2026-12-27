@@ -1,5 +1,6 @@
 import { lightClockPath } from "./experiments/models.js";
 import { scene } from "./experiments/visuals.js";
+import { investigation } from "./experiments/investigation-scenes.js";
 import { range, spring, orbit, euler, gamma } from "./labs.js";
 const { sin, cos, PI, sqrt, exp, asin, abs, max, min } = Math,
   rad = PI / 180,
@@ -82,7 +83,8 @@ export function draw(c, id, [a, b], t, yaw = 0.4, pitch = 0.42) {
   for (let x = 0; x < 800; x += 40) rect(x, 0, 1, 400, "#142839");
   for (let y = 0; y < 400; y += 40) rect(0, y, 800, 1, "#142839");
   c.lineJoin = c.lineCap = "round";
-  if (id >= 13) scene(c, id, a, b, t, yaw, pitch);
+  if (id >= 41) investigation(c, id, a, b, t, yaw, pitch);
+  else if (id >= 13) scene(c, id, a, b, t, yaw, pitch);
   else
     switch (id) {
       case 1: {

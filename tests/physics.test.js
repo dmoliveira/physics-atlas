@@ -103,6 +103,66 @@ test("optics, relativity, quantum and astronomy reference points", () => {
 
 // A strict recording context catches non-finite coordinates that browsers
 // can otherwise discard silently. The browser suite also uses real canvases.
+test("measurement, RLC power, heat diffusion and line reflections obey their limits", () => {
+  const small = model.repeatability(4, 2);
+  const large = model.repeatability(64, 2);
+  near(small.error / large.error, 4);
+  near(large.rms ** 2, (2 / 8) ** 2 + 0.5 ** 2);
+  const fit = model.fitSensor(0, 55);
+  near(fit.slope, 2);
+  near(fit.intercept, 5);
+  near(fit.distance, 25);
+  const shifted = model.fitSensor(10, 55);
+  near(shifted.slope, 2.2);
+  near(shifted.intercept, 3);
+  for (const r of [10, 20, 35, 100]) {
+    const peak = model.seriesCircuit(1, r);
+    near(peak.current, 5 / r);
+    near(peak.phase, 0);
+    near(peak.power, 25 / r);
+    const low = model.seriesCircuit(0.5, r);
+    const high = model.seriesCircuit(2, r);
+    near(low.current, high.current);
+    near(low.phase, -high.phase);
+    near(
+      low.frequency * high.frequency,
+      1 / (4 * Math.PI ** 2 * 0.01 * 1e-5),
+      1e-6,
+    );
+    assert.ok(peak.current > low.current);
+  }
+  for (const angle of [-90, 0, 30, 60, 90]) {
+    const power = model.acPower(2, angle);
+    let sum = 0;
+    for (let i = 0; i < 100; i++) {
+      const t = (i * Math.PI) / 50;
+      sum += 40 * Math.cos(t) * Math.cos(t - (angle * Math.PI) / 180);
+    }
+    near(power.average, sum / 100);
+  }
+  const rod = model.coolingRod(4, 40);
+  near(rod.centre, 40 * Math.exp(-(Math.PI ** 2) / 10));
+  near(model.coolingRod(8, 20).centre, rod.centre);
+  near(model.coolingRod(8, 0).centre, 40);
+  const pulse = model.diffusionPulse(2, 25);
+  near(pulse.width, 10);
+  near(pulse.fwhm, 20 * Math.sqrt(Math.log(4)));
+  let area = 0;
+  for (let x = -80; x < 80; x += 0.05)
+    area += 0.05 * pulse.peak * Math.exp((-x * x) / 200);
+  near(area, 1);
+  const wave = model.planeWave(90, 3);
+  near(wave.wavelength, 10);
+  near(wave.magnetic, 0.3);
+  near(model.planeWave(180, 6).intensity / wave.intensity, 4);
+  for (const load of [0, 25, 50, 100, 150]) {
+    const echo = model.cableEcho(load, 30);
+    near(echo.delay, 300);
+    near(50 * (1 + echo.reflection), load * (1 - echo.reflection));
+    near(1 - echo.returned / 100, (4 * 50 * load) / (50 + load) ** 2);
+  }
+});
+
 test("every lab draws finite geometry at opposite control limits, at release and in motion", () => {
   let here,
     depth = 0;

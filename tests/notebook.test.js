@@ -81,7 +81,7 @@ test("legacy backups, notes and runs survive a round trip without accepting malf
   assert.deepEqual(cleanRuns(dirty), { 1: [[27, 31]] });
   assert.equal(cleanRuns({ 1: Array(100).fill([20, 45]) })[1].length, maxRows);
   assert.deepEqual(
-    clean({ ...state, challenges: [1, 1, 42, "2", 3] }).challenges,
+    clean({ ...state, challenges: [1, 1, 49, "2", 3] }).challenges,
     [1, 3],
   );
   const table = csv(labs[0], state.runs[1]).trim().split("\r\n");

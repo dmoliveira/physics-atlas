@@ -109,3 +109,68 @@ export function planck(nm, temp) {
     ((p / nm) ** 5 * Math.expm1(c2 / (p * temp))) / Math.expm1(c2 / (nm * temp))
   );
 }
+
+// Repeatable measurements with a fixed half-millimetre offset.
+export function repeatability(count, sigma) {
+  const error = sigma / Math.sqrt(count);
+  const bias = 0.5;
+  return { error, bias, rms: Math.hypot(error, bias) };
+}
+
+export function fitSensor(shift, signal) {
+  const points = [
+    [0, 6],
+    [10, 23],
+    [20, 47],
+    [30, 63],
+    [40, 86 + shift],
+  ];
+  const average = points.reduce((sum, [, y]) => sum + y, 0) / points.length;
+  const slope =
+    points.reduce((sum, [x, y]) => sum + (x - 20) * (y - average), 0) / 1000;
+  const intercept = average - 20 * slope;
+  return { points, slope, intercept, distance: (signal - intercept) / slope };
+}
+
+// A 10 mH coil, 10 µF capacitor and 5 V RMS supply. Positive phase
+// means the supply voltage leads the current.
+export const resonantHz = 1 / (tau * Math.sqrt(0.01 * 10e-6));
+export function seriesCircuit(ratio, resistance) {
+  const reactance = Math.sqrt(0.01 / 10e-6) * (ratio - 1 / ratio);
+  const current = 5 / Math.hypot(resistance, reactance);
+  const phase = Math.atan2(reactance, resistance);
+  return {
+    current,
+    phase,
+    power: current ** 2 * resistance,
+    frequency: resonantHz * ratio,
+  };
+}
+export function acPower(current, phaseDegrees) {
+  const phase = phaseDegrees * deg;
+  const apparent = 10 * current;
+  const factor = Math.abs(phaseDegrees) === 90 ? 0 : Math.cos(phase);
+  return { apparent, phase, factor, average: apparent * factor };
+}
+
+export function coolingRod(alpha, seconds) {
+  const timeConstant = 40 ** 2 / (Math.PI ** 2 * alpha);
+  const centre = 40 * Math.exp(-seconds / timeConstant);
+  return { timeConstant, centre };
+}
+export function diffusionPulse(diffusivity, seconds) {
+  const width = Math.sqrt(2 * diffusivity * seconds);
+  const peak = 1 / (Math.sqrt(tau) * width);
+  return { width, peak, fwhm: 2 * Math.sqrt(2 * Math.log(2)) * width };
+}
+export function planeWave(field, ghz) {
+  return {
+    wavelength: 30 / ghz,
+    magnetic: field / 300,
+    intensity: field ** 2 / 754,
+  };
+}
+export function cableEcho(load, length) {
+  const reflection = (load - 50) / (load + 50);
+  return { reflection, delay: 10 * length, returned: 100 * reflection ** 2 };
+}
