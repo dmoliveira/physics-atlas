@@ -20,6 +20,7 @@ export async function capstoneTour(page, visit) {
   assert.equal(await $(".design-card").count(), 4);
   for (const c of capstones) {
     await visit("capstone/" + c.id, c.title);
+    await $("#design:not([inert])").waitFor();
     const start = c.presets[0].slice(1);
     assert.deepEqual(await inputs(), start);
     const slider = $("#d-slider-0");
@@ -114,7 +115,7 @@ export async function capstoneTour(page, visit) {
     assert.equal(await links.count(), 5);
     const settings = story.scenes.filter((s) => s.settings)[1].settings;
     await links.nth(1).click();
-    await $("#d-scrub").waitFor();
+    await $("#design:not([inert])").waitFor();
     assert.deepEqual(await inputs(), settings);
     await click('[data-load="0"]');
     assert.deepEqual(await inputs(), c.solution);
@@ -138,6 +139,7 @@ export async function capstoneTour(page, visit) {
   assert.equal(await $(".bookmark [href^='#/capstone/']").count(), 4);
   for (const c of capstones) {
     await visit("capstone/" + c.id, c.title);
+    await $("#design:not([inert])").waitFor();
     assert.deepEqual(await inputs(), c.solution);
     assert.equal(await $("#d-notes").inputValue(), note + c.id);
     assert.match(await $("#d-complete").innerText(), /Project complete/);

@@ -8,7 +8,6 @@ import {
   comparisonPage,
   activityRecords,
 } from "./workshops/views.js";
-import { mountComparison } from "./workshops/player.js";
 import {
   community,
   communityRecord,
@@ -25,7 +24,6 @@ import {
   designPage,
   designTitle,
 } from "./capstones/projects.js";
-import { mountDesign } from "./capstones/mount.js";
 import { handbook, handbookRecords, setupHandbook } from "./study/handbook.js";
 import { workbooks } from "./study/workbooks.js";
 import {
@@ -44,7 +42,7 @@ import {
   mountFilm,
   featureLink,
 } from "./film/library.js";
-import { readingLinks } from "./content/reading.js";
+import { foundations, related } from "./content/connections.js";
 import "./style.css";
 import "./study/plots.css";
 import { labTools } from "./experiments/notebook.js";
@@ -88,7 +86,6 @@ import { labs, labsFor } from "./labs.js";
 import { readable } from "./study/plot.js";
 import { feedback, nudge, rounding } from "./study/feedback.js";
 import { clean, empty, read, key, queue, schedule } from "./progress.js";
-import { mountLab } from "./player.js";
 const $ = (s) => document.querySelector(s);
 const main = $("main"),
   dialog = $("dialog");
@@ -390,16 +387,18 @@ function lessonList(p, current) {
 }
 function pathView(p) {
   const next = p.items.find((l) => !state.done.includes(l.slug)) || p.items[0];
+  const review = foundations(p);
   return `<section class="wrap section">${back()}<div class="columns"><div>
  <img class="cover" src="./art/${p.film}.webp" alt="">${pathHeader(p)}
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
+ ${review.length ? `<div class="actions foundations" role="group" aria-label="Review earlier lessons">${review.map((l) => go("lesson/" + l.slug, icon(BookOpen, 16) + l.title, "btn small")).join("")}</div>` : ""}
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
  <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("practice?scope=p" + p.id + "&kind=applications", icon(Lightbulb, 17) + "Applications") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}${go("handbook?path=" + p.id, icon(Sigma, 17) + "Equations")}</div>
  ${featureLink(p.film, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
- <h2>Further reading</h2>${readingLinks(ext, p.id)}
+ <h2>Further reading</h2><div id="reading-links">${go("resources", "View reading list")}</div>
  </div>${lessonList(p)}</div></section>`;
 }
 const listen = `<button class="btn small" data-action="listen" aria-controls="narration" aria-expanded="false">${icon(Volume2, 17)} Listen</button>`;
@@ -409,6 +408,7 @@ function lessonView(l) {
   const next = lessons[lessons.indexOf(l) + 1],
     done = state.done.includes(l.slug);
   const previous = lessons[lessons.indexOf(l) - 1];
+  const connection = related(l);
   return `<section class="wrap section">${back("path/" + p.id, p.title)}
  <div class="columns"><article class="reading">
  <div class="row">${pathHeader(p)}<div class="actions">${listen}${save("lesson/" + l.slug)}</div></div>
@@ -432,6 +432,7 @@ function lessonView(l) {
  <div class="actions">${labsFor(l.path)
    .map((m) => go("lab/" + m.id, icon(FlaskConical) + m.name, "btn small"))
    .join("")}${ext(forum + "/new?category=q-a", "Ask a question", "btn")}</div>
+ ${connection ? `<p class="related-lesson">${paths[connection.path - 1].order < p.order ? "Review" : "Explore next"} · ${go("lesson/" + connection.slug, connection.title + icon(ArrowRight, 16))}</p>` : ""}
  <div class="finish actions"><button class="btn ${done ? "" : "primary"}" data-action="complete">${icon(done ? CircleCheck : Check)} ${done ? "Completed · Undo" : "Mark complete"}</button>
  ${l.number === p.items.length ? go("project/" + l.path, "Open project" + icon(ArrowRight), "btn") : ""}</div>
  <div class="row next">${previous ? go("lesson/" + previous.slug, icon(ArrowLeft, 16) + previous.title) : "<span></span>"}
@@ -643,7 +644,7 @@ function learning() {
 }
 function resources() {
   return `<section class="wrap section narrow">${back()}<h1>Reading list</h1><p>Go deeper with an open textbook, a lecture or a programming guide.</p>
- ${readingLinks(ext)}</section>`;
+ <div id="reading-links"><p role="status">Loading reading list…</p></div></section>`;
 }
 let current, unit, mode;
 function updateConnection() {
@@ -659,6 +660,22 @@ function updateConnection() {
 }
 window.addEventListener("offline", updateConnection);
 window.addEventListener("online", updateConnection);
+// Load the drawing code with the simulation. A fast navigation can remove
+// the original target before the module arrives.
+async function loadSimulation(target, module, mount) {
+  target.inert = true;
+  try {
+    const renderer = await module;
+    if (!target.isConnected) return;
+    dispose = mount(renderer, target);
+    target.inert = false;
+  } catch {
+    if (!target.isConnected) return;
+    target.inert = false;
+    target.innerHTML =
+      '<p role="status">Reload to open this simulation or check your offline download.</p>';
+  }
+}
 function render(stay = false) {
   dispose?.();
   dispose = null;
@@ -756,15 +773,38 @@ function render(stay = false) {
   header(active);
   main.innerHTML = view;
   updateConnection();
-  if (pair) dispose = mountComparison($("#compare"), pair, params, mediaAPI());
+  if (pair)
+    loadSimulation(
+      $("#compare"),
+      import("./workshops/player.js"),
+      ({ mountComparison }, target) =>
+        mountComparison(target, pair, params, mediaAPI()),
+    );
   if ($("#community")) mountCommunity($("#community"), mediaAPI());
   if ($("#downloads")) dispose = mountOffline($("#downloads"), mediaAPI());
-  if (cap) dispose = mountDesign($("#design"), cap, params, mediaAPI());
+  if (cap)
+    loadSimulation(
+      $("#design"),
+      import("./capstones/mount.js"),
+      ({ mountDesign }, target) => mountDesign(target, cap, params, mediaAPI()),
+    );
   if ($("#reference")) setupHandbook($("#reference"), mediaAPI(), params);
   if ($("#make-set")) setupLobby($("#make-set"));
   if ($("#round"))
     loadRound($("#round"), mediaAPI(), params, route === "worksheet");
   if ($("#shelf")) loadLibrary(mediaAPI());
+  const reading = $("#reading-links");
+  if (reading) {
+    const pathID = unit?.id;
+    import("./content/reading.js")
+      .then(({ readingLinks }) => {
+        if (reading.isConnected) reading.innerHTML = readingLinks(ext, pathID);
+      })
+      .catch(() => {
+        if (reading.isConnected)
+          reading.textContent = "Reload to open the reading list.";
+      });
+  }
   if ($("#feature")) dispose = mountFilm(unit, mediaAPI());
   if ($("#tutorial")) {
     const target = $("#tutorial");
@@ -817,13 +857,12 @@ function render(stay = false) {
     };
   }
   if ($("#player"))
-    dispose = mountLab($("#player"), lab.id, {
-      icon,
-      params,
-      notify,
-      state,
-      persist,
-    });
+    loadSimulation(
+      $("#player"),
+      import("./player.js"),
+      ({ mountLab }, target) =>
+        mountLab(target, lab.id, { icon, params, notify, state, persist }),
+    );
   if ($("#backup"))
     $("#backup").onchange = async (e) => {
       const file = e.target.files[0];

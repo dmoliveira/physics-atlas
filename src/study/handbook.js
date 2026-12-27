@@ -78,7 +78,7 @@ function formulaIndex(icon) {
   return `<div class="hand-intro"><h2>Equations</h2>
  <p>Find a relationship or hide the equations to practise recalling them. Expand any card for the assumptions and a calculation.</p></div>
  <div class="hand-form">${search("an equation", "Try momentum, spring or λ")}
- <label>Learning path<select id="ref-path">${option("", "All 20 paths")}${studyPaths.map((p) => option(p.id, String(p.order).padStart(2, "0") + " · " + p.title)).join("")}</select></label></div>
+ <label>Learning path<select id="ref-path">${option("", "All " + studyPaths.length + " paths")}${studyPaths.map((p) => option(p.id, String(p.order).padStart(2, "0") + " · " + p.title)).join("")}</select></label></div>
  <div class="hand-tools"><label><input type="checkbox" id="ref-saved"> Bookmarks only</label>
  <label><input type="checkbox" id="ref-recall"> Hide equations</label>
  <button class="link" id="ref-print">${icon(Printer, 17)} Print selection</button></div>

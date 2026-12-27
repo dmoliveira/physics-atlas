@@ -36,7 +36,7 @@ export async function workshopTour(page, visit) {
       const lab = labs[t.id - 1],
         options = choices(t);
       await visit("compare/" + t.id, lab.name);
-      await $("#prediction").waitFor();
+      await $("#compare:not([inert])").waitFor();
       assert.equal(
         await $('.pair-after a[href^="#/film/"]').getAttribute("href"),
         "#/film/" + paths[lab.path - 1].film,

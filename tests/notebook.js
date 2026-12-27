@@ -53,7 +53,7 @@ export async function notebook(page, visit) {
   await visit("learning", "My learning");
   assert.match(
     await page.locator("main").innerText(),
-    /1 of 40 challenges completed/,
+    /1 of 48 challenges completed/,
   );
   const backup = JSON.parse(
     (await download('[data-action="export"]')).toString(),

@@ -12,6 +12,11 @@ import {
   euler,
 } from "../src/labs.js";
 import { format } from "../src/draw.js";
+import {
+  connections,
+  foundations,
+  related,
+} from "../src/content/connections.js";
 test("each path includes media, lessons, two labs and a project", () => {
   assert.equal(paths.length, 24);
   assert.equal(labs.length, 2 * paths.length);
@@ -51,6 +56,15 @@ test("each path includes media, lessons, two labs and a project", () => {
         });
       }
     }
+  }
+});
+test("related lessons connect both ways and the prerequisites precede the new material", () => {
+  for (const [first, next] of connections) {
+    assert.ok(lessons.includes(first) && lessons.includes(next));
+    assert.equal(related(first), next);
+    assert.equal(related(next), first);
+    assert.ok(paths[first.path - 1].order < paths[next.path - 1].order);
+    assert.ok(foundations(paths[next.path - 1]).includes(first));
   }
 });
 test("every generated practice variant is complete and accepts a rounded answer", () => {

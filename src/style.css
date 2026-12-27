@@ -1342,6 +1342,10 @@ select:hover {
 }
 
 /* Course and study navigation */
+.foundations {
+  gap: 10px;
+  margin-bottom: 18px;
+}
 .path-practice {
   display: flex;
   gap: 12px 24px;

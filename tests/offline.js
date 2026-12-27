@@ -131,7 +131,11 @@ try {
       await click('[data-save="lesson/projectiles"]');
       await $("#variable-0").press("ArrowLeft");
       await visit("lab/9", "#player canvas");
-      await visit("capstone/4", "#d-scrub");
+      await visit("lab/47", "#player canvas");
+      await visit("compare/48", "#compare:not([inert])");
+      await click("#reveal-pair");
+      await $("#pair-work").waitFor();
+      await visit("capstone/4", "#design:not([inert])");
       await click("#d-record");
       await visit("practice", "#make-set");
       await visit("lesson/units?part=context", "#context-answer");
@@ -147,6 +151,19 @@ try {
       await click("#db-run");
       assert.equal(await $("#db-count").textContent(), "25 / 25 passed");
       await visit("lesson/redshift", "#model-figure svg");
+      await visit("lesson/line-fit", "#model-figure svg");
+      await $('.related-lesson [href="#/lesson/tangent"]').waitFor();
+      await visit("path/21", '#reading-links [href$="pmd431.htm"]');
+      await visit("project/24?part=solution&run=25", "#solution-chart svg");
+      assert.match(
+        await $(".solution-result").innerText(),
+        /-0\.333 V at 300 ns/,
+      );
+      await visit("film/28", "#feature");
+      assert.equal(
+        await $("#feature track").getAttribute("src"),
+        "./films/28.vtt",
+      );
       await visit("project/20?part=solution&run=20", "#solution-chart svg");
       assert.equal(await $("#solution-input").inputValue(), "20");
       await $("#solution-input").selectOption("0");

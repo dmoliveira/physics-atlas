@@ -1,6 +1,7 @@
 // Background reading is optional. The experiments and articles work without a third-party embed.
 const textbook = (n) =>
   "https://openstax.org/details/books/university-physics-volume-" + n;
+const physics = "https://openstax.org/books/university-physics-volume-2/pages/";
 const lecture = "https://www.feynmanlectures.caltech.edu/";
 const mit = "https://ocw.mit.edu/courses/";
 const readings = [
@@ -14,7 +15,7 @@ const readings = [
     "University Physics, Volume 2",
     "OpenStax · Thermodynamics, electricity and magnetism",
     textbook(2),
-    [4, 5, 7],
+    [4, 5, 7, 22, 23, 24],
   ],
   [
     "University Physics, Volume 3",
@@ -116,7 +117,101 @@ const readings = [
     "Propagation of uncertainty",
     "NIST · Sensitivity, variance and covariance",
     "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
-    [10, 13, 16],
+    [10, 13, 16, 21],
+  ],
+  [
+    "Repeated measurements",
+    "NIST · Estimating standard uncertainty from observations",
+    "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-3-type-evaluation-standard-uncertainty",
+    [21],
+  ],
+  [
+    "Least squares",
+    "NIST · How a fitted line minimises the sum of squared residuals",
+    "https://www.itl.nist.gov/div898/handbook/pmd/section4/pmd431.htm",
+    [21],
+  ],
+  [
+    "Rolling motion",
+    "OpenStax · How rotation changes acceleration on an incline",
+    "https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion",
+    [1, 9],
+  ],
+  [
+    "Series RLC circuits",
+    "MIT OpenCourseWare · Phasors, impedance and phase (PDF)",
+    mit +
+      "8-02-physics-ii-electricity-and-magnetism-spring-2007/presentati_w13d2.pdf#page=19",
+    [22],
+  ],
+  [
+    "Power in an AC circuit",
+    "OpenStax · RMS quantities and the power factor",
+    physics + "15-4-power-in-an-ac-circuit",
+    [22],
+  ],
+  [
+    "Resonance in an AC circuit",
+    "OpenStax · Current, bandwidth and the quality factor",
+    physics + "15-5-resonance-in-an-ac-circuit",
+    [14, 22],
+  ],
+  [
+    "Mechanisms of heat transfer",
+    "OpenStax · Conduction through a material",
+    physics + "1-6-mechanisms-of-heat-transfer",
+    [7, 23],
+  ],
+  [
+    "Random walks and diffusion",
+    "MIT OpenCourseWare · From individual steps to a diffusion coefficient (PDF)",
+    mit +
+      "9-40-introduction-to-neural-computation-spring-2018/6b1b693b91378b6fa15da16eee7621d4_MIT9_40S18_Lec01.pdf#page=30",
+    [10, 23],
+  ],
+  [
+    "Diffusion and Fick’s law",
+    "MIT OpenCourseWare · Video on concentration gradients and flux",
+    mit +
+      "res-tll-004-stem-concept-videos-fall-2013/resources/diffusion-and-ficks-law/",
+    [23],
+  ],
+  [
+    "Finite differences",
+    "University of Maryland, Baltimore County · Time stepping the heat equation (PDF)",
+    "https://userpages.umbc.edu/~rostamia/cbook/fd1/finite-differences.pdf",
+    [10, 23],
+  ],
+  [
+    "Plane electromagnetic waves",
+    "OpenStax · Field directions, propagation and wave speed",
+    physics + "16-2-plane-electromagnetic-waves",
+    [5, 24],
+  ],
+  [
+    "Energy carried by electromagnetic waves",
+    "OpenStax · Energy flow and average intensity",
+    physics + "16-3-energy-carried-by-electromagnetic-waves",
+    [24],
+  ],
+  [
+    "Momentum and radiation pressure",
+    "OpenStax · Forces on absorbing and reflecting surfaces",
+    physics + "16-4-momentum-and-radiation-pressure",
+    [24],
+  ],
+  [
+    "Transmission lines",
+    "MIT OpenCourseWare · Travelling pulses and boundary conditions (PDF)",
+    mit +
+      "6-013-electromagnetics-and-applications-spring-2009/MIT6_013S09_chap07.pdf",
+    [24],
+  ],
+  [
+    "Time-domain reflectometry",
+    "Portland State University · Identifying line terminations from echoes (PDF)",
+    "https://web.cecs.pdx.edu/~tymerski/ece331/Lab2_TDR_331.pdf",
+    [24],
   ],
   [
     "Vibrations and waves",

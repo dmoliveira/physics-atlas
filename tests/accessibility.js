@@ -7,16 +7,20 @@ const base = server.resolvedUrls.local[0] + "#/";
 const pages = [
   "",
   "path/1",
+  "path/21",
   "lesson/units",
   "lesson/stellar-radius",
   "lesson/units?part=context",
   "lesson/snell",
+  "lesson/line-fit?part=context",
   "lab/9",
   "lab/1",
+  "lab/47",
   "labs",
   "projects",
   "project/14",
   "project/20?part=solution&run=20",
+  "project/23?part=solution",
   "debug",
   "debug/1",
   "debug/20",
@@ -24,15 +28,19 @@ const pages = [
   "capstone/2",
   "workshops",
   "workshop/audio",
+  "workshop/sensor-data",
   "compare/18",
+  "compare/48",
   "compare/19?a=500&b=0.2&c=510&d=0.2",
   "videos",
   "videos?type=audio",
   "film/24",
+  "film/28",
   "practice",
   "set?scope=p2&kind=mix&count=4&seed=13",
   "set?scope=p1&kind=applications&count=4&seed=12",
   "worksheet?scope=p4&seed=3",
+  "worksheet?scope=y4&edition=2&kind=applications&count=8&seed=500",
   "workbooks",
   "handbook",
   "handbook/units",
@@ -89,6 +97,11 @@ try {
         await p.locator("#context-solution summary").click();
         await p.locator("#context .first-step summary").click();
       }
+      if (route.startsWith("lab/")) await p.waitForSelector("#player canvas");
+      if (route.startsWith("compare/"))
+        await p.waitForSelector("#compare:not([inert])");
+      if (route.startsWith("capstone/"))
+        await p.waitForSelector("#design:not([inert])");
       if (route.startsWith("worksheet?")) await p.waitForSelector(".paper ol");
       if (route.startsWith("project/"))
         await p.waitForSelector("#tutorial pre");

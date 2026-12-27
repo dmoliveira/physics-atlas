@@ -162,6 +162,14 @@ try {
     await exampleOnPhone(page, l);
     assert.match(await $("#task").innerText(), /[0-9]/);
   }
+  await visit("lesson/units", lessons.find((l) => l.slug === "units").title);
+  await click('.related-lesson [href="#/lesson/resolution"]');
+  await $('.related-lesson [href="#/lesson/units"]').waitFor();
+  await visit("path/21", paths[20].title);
+  await $(
+    '[aria-label="Review earlier lessons"] [href="#/lesson/tangent"]',
+  ).waitFor();
+  await $('#reading-links [href*="nist.gov"]').first().waitFor();
   for (const p of paths) {
     await visit("path/" + p.id, p.title);
     assert.equal(
