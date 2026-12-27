@@ -19,6 +19,10 @@ export async function debugTour(page, visit) {
   await $('.d-filters [href="#/debug?year=4"]').click();
   await $('.d-filters [aria-current="page"][href="#/debug?year=4"]').waitFor();
   assert.equal(await $(".debug-tile").count(), 6);
+  assert.equal(
+    await $('[href="#/debug/24"] img').getAttribute("src"),
+    "./art/28.webp",
+  );
   for (const p of problems) {
     await visit("debug/" + p.id, p.title);
     await $("#db-editor").waitFor();

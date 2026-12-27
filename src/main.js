@@ -319,7 +319,7 @@ function card(p, mode = "path", lab) {
         "Video guide"
       : icon(ClipboardCheck, 16) + "3 milestones";
   const n = completed(p);
-  const image = isLab ? "posters/" + lab.id : "art/" + p.id;
+  const image = isLab ? "posters/" + lab.id : "art/" + p.film;
   return `<article class="card ${isLab ? "lab-card" : ""}">
  <div class="art"><img ${p.order < 4 ? "" : 'loading="lazy"'} src="./${image}.webp" alt="">${save(url)}</div>
  <div class="body"><div class="category ${p.level.toLowerCase()}">${isPath ? "Path " + pad(p.order) + " · Year " + p.year : p.title} <i></i> ${p.level}</div>
@@ -381,7 +381,7 @@ function mediaAPI() {
 function lessonList(p, current) {
   return `<div class="panel outline"><h3>${p.title}</h3><div class="meter">${progress(completed(p), p.items.length)}${completed(p)}/${p.items.length}</div>
  ${p.items.map((l) => go("lesson/" + l.slug, `<span>${state.done.includes(l.slug) ? icon(CircleCheck, 18) : pad(l.number)}</span>${l.title}`, "chapter " + (current === l.slug ? "here" : ""))).join("")}
- ${rowFor("film/" + p.id, state.watched.includes(p.id))}${labsFor(p.id)
+ ${rowFor("film/" + p.film, state.watched.includes(p.film))}${labsFor(p.id)
    .map((l) => rowFor("lab/" + l.id, state.challenges.includes(l.id)))
    .join(
      "",
@@ -391,12 +391,12 @@ function lessonList(p, current) {
 function pathView(p) {
   const next = p.items.find((l) => !state.done.includes(l.slug)) || p.items[0];
   return `<section class="wrap section">${back()}<div class="columns"><div>
- <img class="cover" src="./art/${p.id}.webp" alt="">${pathHeader(p)}
+ <img class="cover" src="./art/${p.film}.webp" alt="">${pathHeader(p)}
  <div class="row"><h1>${p.title}</h1>${save("path/" + p.id)}</div><p class="lead">${p.description}</p>
  <p><b>What you’ll need</b> · ${p.requires}</p>
  ${go("lesson/" + next.slug, (completed(p) ? "Continue path" : "Start path") + icon(ArrowRight), "btn primary")}
  <div class="actions path-practice">${go("practice?scope=p" + p.id, icon(Target, 17) + "Practice set") + go("practice?scope=p" + p.id + "&kind=applications", icon(Lightbulb, 17) + "Applications") + go("worksheet?scope=p" + p.id + "&seed=1", icon(ClipboardCheck, 17) + "Worksheet")}${go("handbook?path=" + p.id, icon(Sigma, 17) + "Equations")}</div>
- ${featureLink(p.id, mediaAPI())}
+ ${featureLink(p.film, mediaAPI())}
  <h2>What you’ll build</h2><p>${p.milestones[0]}</p>
  ${go("project/" + p.id, p.project + icon(ArrowRight))}
  <h2>Further reading</h2>${readingLinks(ext, p.id)}
@@ -467,7 +467,7 @@ function exercise(l) {
 function projectView(p) {
   const url = "project/" + p.id;
   return `<section class="wrap section">${back("projects", "Projects")}<div class="columns"><article class="reading">
- <img class="cover" src="./art/${p.id}.webp" alt="">
+ <img class="cover" src="./art/${p.film}.webp" alt="">
  <div class="row">${pathHeader(p)}${save(url)}</div><h1>${p.project}</h1>
  <ol class="steps">${p.milestones.map((m, j) => `<li><b>${["Predict", "Build & test", "Explain"][j]}</b><p>${m}</p></li>`).join("")}</ol>
  <section class="panel" id="tutorial"></section>
@@ -488,7 +488,7 @@ function labView(l) {
  <h2 id="clip">Watch the experiment</h2><p>18 seconds · Silent with on-screen explanations</p>
  <video controls playsinline preload="none" poster="./posters/${l.id}.webp" aria-label="${l.name} demonstration" src="./clips/${l.id}.mp4"></video>
  <details><summary>Video transcript</summary>${l.shots.map(([a, b, line], j) => `<p><b>0:${pad(j * 6)}</b> · ${l.controls.map(([name, unit], k) => name + " " + [a, b][k] + unit).join(", ")}<br>${line}</p>`).join("")}</details>
- ${ext(forum + "/new?category=q-a", "Ask about this experiment")}${featureLink(l.path, mediaAPI())}</article>${lessonList(p)}</div></section>`;
+ ${ext(forum + "/new?category=q-a", "Ask about this experiment")}${featureLink(p.film, mediaAPI())}</article>${lessonList(p)}</div></section>`;
 }
 
 function savedView() {
@@ -548,7 +548,7 @@ function learning() {
  <div class="columns"><div><h2>${state.last ? "Continue learning" : "Start learning"}</h2>
  ${rowFor("lesson/" + next.slug)}
  <h2>Your four-year study plan</h2>
- <p>Work at your own pace. Each year has five paths. Each path includes eight lessons, two labs and a programming project. Each year ends with a design challenge.</p>
+ <p>Work at your own pace. Each year has six paths. Each path includes eight lessons, two labs and a programming project. Each year ends with a design challenge.</p>
  ${[1, 2, 3, 4]
    .map(
      (
@@ -559,7 +559,7 @@ function learning() {
    .map((p) =>
      go(
        "path/" + p.id,
-       `<img src="./art/${p.id}.webp" alt=""><span><strong>${p.title}</strong><small>${completed(p)}/${p.items.length} lessons · ${state.projects.includes("project/" + p.id) ? "Project complete" : "Project open"}</small></span>${icon(ChevronRight)}`,
+       `<img src="./art/${p.film}.webp" alt=""><span><strong>${p.title}</strong><small>${completed(p)}/${p.items.length} lessons · ${state.projects.includes("project/" + p.id) ? "Project complete" : "Project open"}</small></span>${icon(ChevronRight)}`,
        "entry",
      ),
    )
@@ -573,7 +573,7 @@ function learning() {
  ${go("practice?kind=applications", "Practise applications" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Practice sets</h3><p>${Object.values(state.scores).reduce((n, row) => n + row.count, 0)} completed · ${state.sets.filter((row) => row.answers.includes(null)).length} in progress</p>${go("practice", "Choose a set" + icon(ArrowRight, 16), "btn small")}</div>
  <div class="panel"><h3>Guided workshops</h3>
- <p>${state.predictions.length} of 40 predictions solved. Compare two experiments side by side.</p>
+ <p>${state.predictions.length} of ${comparisons.length} predictions solved. Compare two experiments side by side.</p>
  ${workshops
    .filter((w) => solved(w, state) > 0)
    .map((w) =>

@@ -172,7 +172,7 @@ export function comparisonPage(t, api, params) {
  <small id="pair-status" role="status"></small>
  </section>
  <div class="columns pair-after"><div><h2>Try a new question</h2><p>${t.extend}</p>
- <div class="actions">${go("lesson/" + lesson.slug, icon(BookOpen, 16) + lesson.title)}${go("film/" + lab.path, icon(Film, 16) + "Related film")}</div></div>
+ <div class="actions">${go("lesson/" + lesson.slug, icon(BookOpen, 16) + lesson.title)}${go("film/" + paths[lab.path - 1].film, icon(Film, 16) + "Related film")}</div></div>
  <div class="panel"><h2>Model</h2><strong>${lab.formula}</strong><p>${lab.description}</p>
  ${go("lab/" + lab.id, icon(SlidersHorizontal, 16) + "Lab and notebook")}</div></div>
  <div class="row pair-next">${go("workshop/" + w.slug, icon(GraduationCap, 17) + "Workshop overview")}

@@ -8,6 +8,7 @@ import {
   results,
 } from "../src/workshops/model.js";
 import { labs } from "../src/labs.js";
+import { paths } from "../src/course.js";
 import { readable } from "../src/study/plot.js";
 export async function workshopTour(page, visit) {
   const $ = (s) => page.locator(s),
@@ -36,6 +37,10 @@ export async function workshopTour(page, visit) {
         options = choices(t);
       await visit("compare/" + t.id, lab.name);
       await $("#prediction").waitFor();
+      assert.equal(
+        await $('.pair-after a[href^="#/film/"]').getAttribute("href"),
+        "#/film/" + paths[lab.path - 1].film,
+      );
       assert.deepEqual(await values(), basePair(t));
       assert.equal(await $(".pair-side canvas").count(), 2);
       if (lab.spatial) {

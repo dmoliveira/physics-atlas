@@ -7,7 +7,7 @@ import { cleanSets } from "./study/sets.js";
 import { cleanRuns } from "./experiments/settings.js";
 import { lessons, paths } from "./course.js";
 import { labs } from "./labs.js";
-const filmIds = [...paths.map((p) => p.id), ...capstones.map((c) => c.film)];
+const filmIds = [...paths.map((p) => p.film), ...capstones.map((c) => c.film)];
 const lessonKeys = lessons.map((l) => l.slug);
 const projectKeys = paths.map((p) => "project/" + p.id);
 const codeIDs = paths.map((p) => p.id);

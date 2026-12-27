@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.027
+An alternating supply drives a resistor,
+coil and capacitor in series.
+
+00:00:05.077 --> 00:00:08.246
+The frequency changes while the supply
+stays fixed.
+
+00:00:08.296 --> 00:00:12.767
+Watch how the current changes in size and
+shifts relative to the voltage.
+
+00:00:13.500 --> 00:00:15.325
+At half the resonant frequency
+
+00:00:15.325 --> 00:00:18.184
+the capacitor contributes the larger
+reactance.
+
+00:00:18.234 --> 00:00:21.504
+The current reaches its peak before the
+supply voltage.
+
+00:00:21.554 --> 00:00:25.769
+The two traces show the phase difference
+on separate amplitude scales.
+
+00:00:26.500 --> 00:00:28.560
+At resonance the peaks coincide.
+
+00:00:28.610 --> 00:00:33.059
+The reactive voltages are equal in
+magnitude and opposite in phase.
+
+00:00:33.109 --> 00:00:36.151
+Only the twenty ohm resistance limits the
+current.
+
+00:00:36.201 --> 00:00:40.394
+Five volts divided by twenty ohms gives a
+quarter of an ampere.
+
+00:00:41.150 --> 00:00:44.106
+Set the two reactances equal and multiply
+
+00:00:44.106 --> 00:00:47.711
+both sides by angular frequency times
+capacitance.
+
+00:00:47.761 --> 00:00:52.253
+This gives the square of angular frequency
+times the component product.
+
+00:00:52.303 --> 00:00:55.281
+Convert the positive root to cycles per
+second.
+
+00:00:56.050 --> 00:01:00.691
+At twice the resonant frequency the coil
+contributes the larger reactance.
+
+00:01:00.741 --> 00:01:02.155
+The current now lags.
+
+00:01:02.205 --> 00:01:04.201
+Compare the two off-centre readings.
+
+00:01:04.251 --> 00:01:07.830
+Their current amplitudes are equal, but
+the phase signs differ.
+
+00:01:08.600 --> 00:01:11.294
+The second experiment sets the phase
+directly.
+
+00:01:11.344 --> 00:01:15.580
+Ten volts and two amperes give twenty volt
+amperes of apparent power.
+
+00:01:15.630 --> 00:01:18.202
+At sixty degrees the average is ten watts.
+
+00:01:18.252 --> 00:01:21.933
+The negative parts of the curve return
+energy to the supply.
+
+00:01:22.700 --> 00:01:27.533
+A quarter cycle of lag leaves equal
+positive and negative contributions.
+
+00:01:27.583 --> 00:01:29.345
+The average power is zero.
+
+00:01:29.395 --> 00:01:30.923
+The current still flows.
+
+00:01:30.973 --> 00:01:34.463
+Change the angle again and watch the
+dashed average line.

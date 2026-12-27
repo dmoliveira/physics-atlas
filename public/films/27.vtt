@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.872
+One experiment tracks temperature in a
+rod.
+
+00:00:02.922 --> 00:00:06.241
+Another tracks the position of a tracer in
+a still channel.
+
+00:00:06.291 --> 00:00:08.007
+Both involve diffusion.
+
+00:00:08.057 --> 00:00:11.461
+Their boundary conditions give them very
+different histories.
+
+00:00:12.200 --> 00:00:14.325
+Both ends stay at room temperature.
+
+00:00:14.375 --> 00:00:16.499
+The middle starts forty kelvin warmer.
+
+00:00:16.549 --> 00:00:18.609
+The profile is a half sine wave.
+
+00:00:18.659 --> 00:00:23.001
+That choice makes the entire excess decay
+with a single time constant.
+
+00:00:23.750 --> 00:00:26.807
+Forty seconds later the profile has the
+same shape,
+
+00:00:26.807 --> 00:00:28.605
+with a much smaller amplitude.
+
+00:00:28.655 --> 00:00:32.293
+The centre is about fifteen kelvin above
+room temperature.
+
+00:00:32.343 --> 00:00:33.960
+The ends are still fixed.
+
+00:00:34.700 --> 00:00:36.682
+Use millimetres for the length and
+
+00:00:36.682 --> 00:00:39.363
+square millimetres per second for
+diffusivity.
+
+00:00:39.413 --> 00:00:42.966
+The square of pi comes from the curvature
+of the sine profile.
+
+00:00:43.016 --> 00:00:45.326
+After one time constant the initial
+
+00:00:45.326 --> 00:00:48.361
+amplitude falls to about thirty seven
+percent.
+
+00:00:49.100 --> 00:00:52.909
+Now release particles at a point in a long
+channel with no flow.
+
+00:00:52.959 --> 00:00:56.828
+After four seconds their position
+distribution has a standard
+
+00:00:56.828 --> 00:00:58.731
+deviation of four millimetres.
+
+00:00:58.781 --> 00:01:00.820
+The centre stays where they were released.
+
+00:01:01.550 --> 00:01:04.634
+After sixteen seconds the variance has
+quadrupled.
+
+00:01:04.684 --> 00:01:06.346
+The width has only doubled.
+
+00:01:06.396 --> 00:01:08.925
+As the profile spreads, its peak falls.
+
+00:01:08.975 --> 00:01:12.486
+The full area remains one because the
+tracer is conserved.
+
+00:01:13.250 --> 00:01:17.166
+Keep the elapsed time fixed and multiply
+diffusivity by four.
+
+00:01:17.216 --> 00:01:18.800
+The width doubles again.
+
+00:01:18.850 --> 00:01:20.601
+Can you pick a shorter time in
+
+00:01:20.601 --> 00:01:23.577
+this material that reproduces the previous
+profile?

@@ -45,7 +45,7 @@ function list({ icon, go, state }, params) {
        draft = Object.hasOwn(state.programs, p.id);
      return go(
        "debug/" + p.id,
-       `<img src="./art/${p.id}.webp" alt="" loading="lazy">
+       `<img src="./art/${path.film}.webp" alt="" loading="lazy">
  <span><small>Year ${path.year} · ${path.title}</small><strong>${p.title}</strong>
  <small class="${done ? "success" : ""}">${icon(done ? CircleCheck : CodeXml, 15)} ${done ? "Repaired" : draft ? "Resume draft" : "25 checks"}</small></span>${icon(ChevronRight, 20)}`,
        "debug-tile",

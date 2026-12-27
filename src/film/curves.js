@@ -11,6 +11,10 @@ import {
   probOne,
   transitDepth,
   adc,
+  repeatability,
+  seriesCircuit,
+  diffusionPulse,
+  cableEcho,
 } from "../experiments/models.js";
 
 const curve = (x, y, min, max, focus, fixed, fn) => ({
@@ -239,6 +243,42 @@ export const curves = {
     3.5,
     "Central transit · Uniform star · Full overlap",
     (k) => (k * k) / 100,
+  ),
+  25: curve(
+    "Readings",
+    "Standard error (mm)",
+    1,
+    100,
+    64,
+    "Independent readings · Spread 2 mm",
+    (n) => repeatability(n, 2).error,
+  ),
+  26: curve(
+    "Frequency / resonance",
+    "Current (A)",
+    0.25,
+    3,
+    1,
+    "5 V RMS · 20 Ω · 10 mH · 10 µF",
+    (r) => seriesCircuit(r, 20).current,
+  ),
+  27: curve(
+    "Elapsed time (s)",
+    "Width (mm)",
+    1,
+    80,
+    16,
+    "Point release · D = 2 mm²/s",
+    (t) => diffusionPulse(2, t).width,
+  ),
+  28: curve(
+    "Load (Ω)",
+    "Voltage ratio",
+    0,
+    150,
+    25,
+    "Lossless 50 Ω line · Real load",
+    (r) => cableEcho(r, 30).reflection,
   ),
 };
 export function series(id, count = 144) {

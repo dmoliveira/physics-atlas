@@ -22,17 +22,17 @@ const titles = {
   ],
   audio: [
     "Lesson audio",
-    "160 spoken introductions. Longer read-aloud sessions depend on voices available on your device.",
+    "192 spoken introductions. Longer read-aloud sessions depend on voices available on your device.",
     Volume2,
   ],
   clips: [
     "Lab previews",
-    "40 short, captioned experiment demonstrations.",
+    "48 short, captioned experiment demonstrations.",
     Play,
   ],
   films: [
     "Narrated films",
-    "24 walkthroughs with English captions. Written transcripts and live models are already in the course.",
+    "28 walkthroughs with English captions. Written transcripts and live models are already in the course.",
     Film,
   ],
   workbooks: [

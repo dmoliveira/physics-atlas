@@ -32,12 +32,12 @@ export const films = stories.map((f) => {
     ...f,
     path: f.capstone
       ? { ...capstones[f.capstone - 1], id: f.id }
-      : paths[f.id - 1],
+      : paths.find((p) => p.film === f.id),
     duration: frames.at(-1) / fps,
     scenes: f.scenes.map((s, i) => ({ ...s, start: frames[i] / fps })),
   };
 });
-const byPath = (id) => films.find((f) => f.id === id);
+const byID = (id) => films.find((f) => f.id === id);
 export const filmPath = (id) => films.find((f) => String(f.id) === id)?.path;
 const clock = (seconds) =>
   Math.floor(seconds / 60) +
@@ -55,7 +55,7 @@ const filmRecord = (f) => ({
 export const filmRecords = films.map(filmRecord);
 
 export function featureLink(id, { go, icon, state }) {
-  const f = byPath(id);
+  const f = byID(id);
   return go(
     "film/" + id,
     `<div class="video-thumb"><img loading="lazy" alt="" src="./art/${id}.webp">${icon(Play, 21)}</div>
@@ -187,7 +187,7 @@ function toShot(s, { go, icon }, cls = "link", cap) {
 }
 export function filmView(p, api) {
   const { go, icon, state, back, save } = api;
-  const f = byPath(p.id);
+  const f = byID(p.film);
   const next = films[films.indexOf(f) + 1];
   const cap = f.capstone ? capstones[f.capstone - 1] : null;
   const time = Math.min(state.videoTime[f.id] || 0, Math.floor(f.duration) - 1);
@@ -251,7 +251,7 @@ export function filmView(p, api) {
 
 export function mountFilm(p, api) {
   const { persist, state, notify, icon } = api;
-  const f = byPath(p.id);
+  const f = byID(p.film);
   const $ = (s) => document.querySelector(s);
   const player = $("#feature"),
     button = $("#watched"),

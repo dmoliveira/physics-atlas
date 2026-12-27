@@ -46,13 +46,13 @@ try {
   await visit("", "Physics in motion.");
   assert.equal(await $(".cards .card").count(), paths.length);
   await click('[data-filter="Advanced"]');
-  assert.equal(await $(".cards .card").count(), 10);
+  assert.equal(await $(".cards .card").count(), 12);
   await click(".view");
   assert.ok(await $(".list").isVisible());
   await click(".view");
   await click('[data-filter="All"]');
   await $("#year").selectOption("3");
-  assert.equal(await $(".cards .card").count(), 5);
+  assert.equal(await $(".cards .card").count(), 6);
   assert.equal(await $(".card [href='#/path/18']").count(), 1);
   await $("#year").selectOption("0");
   await click('[data-save="path/1"]');
@@ -92,7 +92,7 @@ try {
   await page.reload();
   assert.equal(await $("#notes").inputValue(), "A scale of <2> & a reminder");
   await visit("learning", "My learning");
-  assert.match(await $(".metrics").innerText(), /1 \/ 160/);
+  assert.match(await $(".metrics").innerText(), /1 \/ 192/);
   assert.equal(await $('a[href="#/lesson/vectors?part=context"]').count(), 1);
   assert.equal(
     await $(".columns .entry").first().getAttribute("href"),
@@ -164,6 +164,14 @@ try {
   }
   for (const p of paths) {
     await visit("path/" + p.id, p.title);
+    assert.equal(
+      await $(".featured-video").getAttribute("href"),
+      "#/film/" + p.film,
+    );
+    assert.equal(
+      await $(".cover").getAttribute("src"),
+      "./art/" + p.film + ".webp",
+    );
     await visit("project/" + p.id, p.project);
     await $("#tutorial output").waitFor();
     const value = await $("#tutorial output").innerText();

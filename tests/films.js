@@ -8,11 +8,11 @@ export async function filmTour(page, visit) {
   await visit("videos", "Videos & audio");
   assert.equal(await $("#shelf .card").count(), stories.length);
   await $("#media-year").selectOption("2");
-  assert.equal(await $("#shelf .card").count(), 6);
+  assert.equal(await $("#shelf .card").count(), 7);
   await click('[data-kind="clips"]');
-  assert.equal(await $("#shelf .card").count(), 10);
+  assert.equal(await $("#shelf .card").count(), 12);
   await click('[data-kind="audio"]');
-  assert.equal(await $(".audio-item").count(), 40);
+  assert.equal(await $(".audio-item").count(), 48);
   await $("#media-filter").fill("refraction");
   await $("#media-filter").fill("Snell");
   await $(".listen-link").first().click();
@@ -79,12 +79,12 @@ export async function filmTour(page, visit) {
       () =>
         JSON.parse(localStorage.getItem("physics-atlas.v1")).filmChecks.length,
     ),
-    48,
+    stories.length * 2,
   );
   await $("#pause-checks").uncheck();
   await visit("bookmarks", "Bookmarks");
   assert.equal(await $(".bookmark [href='#/film/24']").count(), 1);
   console.log(
-    "All 24 films, 168 chapters, 48 questions with retry, captions, linked labs, interactive plots and watch state passed",
+    "All 28 films, 196 chapters, 56 questions with retry, captions, linked labs, interactive plots and watch state passed",
   );
 }

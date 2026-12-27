@@ -24,7 +24,7 @@ try {
       page.on("pageerror", (e) => errors.push(e.stack));
       const items = process.env.ATLAS_URL
         ? stories.filter((f) =>
-            [1, 3, 13, 18, 20, 21, 22, 23, 24].includes(f.id),
+            [1, 3, 13, 18, 20, 21, 22, 23, 24, 25, 26, 27, 28].includes(f.id),
           )
         : stories;
       for (const f of items) {
@@ -106,7 +106,9 @@ try {
           );
         }
       }
-      for (const id of [1, 8, 19, 20, 31, 38, 40]) {
+      for (const id of [
+        1, 8, 19, 20, 31, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48,
+      ]) {
         await page.goto(base + "#/lab/" + id + "?clip=1");
         await page
           .locator('video[src="./clips/' + id + '.mp4"]')
@@ -129,7 +131,7 @@ try {
       console.log(
         engine.name(),
         items.length,
-        "films and caption tracks, playback, question pauses, resume, lab settings and seven lab clips passed",
+        "films and caption tracks, playback, question pauses, resume, lab settings and 15 lab clips passed",
       );
     } finally {
       await browser.close();

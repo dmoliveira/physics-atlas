@@ -14,7 +14,7 @@ export async function checkHandbook(page, visit) {
         ].some((el) => el.scrollWidth > el.clientWidth + 1),
     );
   await open("");
-  assert.equal(await $(".ref-card").count(), 160);
+  assert.equal(await $(".ref-card").count(), 192);
   assert.ok(await noOverflow());
   await $("#ref-path").selectOption("1");
   assert.equal(await $(".ref-card").count(), 8);
@@ -37,7 +37,7 @@ export async function checkHandbook(page, visit) {
   assert.equal(await $(".ref-card").count(), 1);
   await bookmark.click();
   await $("#clear-refs").click();
-  assert.equal(await $(".ref-card").count(), 160);
+  assert.equal(await $(".ref-card").count(), 192);
   await open("?path=13");
   assert.equal(await $(".ref-card").count(), 8);
   await open("/constants");

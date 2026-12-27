@@ -392,6 +392,70 @@ export const prompts = {
       "Each visit allows 7,200/15 = 480 complete frames. Four visits require 1,920 frames, so storage and observing cost matter even with a clean signal.",
     ),
   ],
+  25: [
+    question(
+      "A gauge has a single-reading spread of 2 mm. If errors are independent, what standard error remains after 64 readings?",
+      "0.25 mm",
+      "0.5 mm",
+      "0.03125 mm",
+      "The spread of the average is 2/√64 = 0.25 mm. The known fixed offset is a separate contribution that averaging leaves in place.",
+    ),
+    question(
+      "A sensor follows y = 2x + 5, with y in millivolts and x in centimetres. What position produces 55 mV?",
+      "25 cm",
+      "27.5 cm",
+      "30 cm",
+      "Subtract the intercept first. The remaining 50 mV corresponds to 25 cm at 2 mV per centimetre.",
+    ),
+  ],
+  26: [
+    question(
+      "At series resonance, a 5 V RMS supply drives a 20 Ω resistor with ideal inductance and capacitance. What is the RMS current?",
+      "0.25 A",
+      "4 A",
+      "0.125 A",
+      "At resonance the voltage drops across the ideal coil and capacitor cancel. Divide the 5 V supply by the 20 Ω resistance.",
+    ),
+    question(
+      "A 10 V RMS source drives 2 A RMS with current lagging by 60°. What is the mean power?",
+      "10 W",
+      "20 W",
+      "40 W",
+      "Apparent power is 20 VA. The cosine of sixty degrees is one half, giving a real power of 10 W.",
+    ),
+  ],
+  27: [
+    question(
+      "A rod starts with a single sine mode. At one time constant, what fraction of its original temperature excess remains?",
+      "About 37%",
+      "About 63%",
+      "Exactly 50%",
+      "The remaining fraction is exp(−1), approximately 0.368. The other 63% of the original excess has decayed.",
+    ),
+    question(
+      "A tracer spreads freely along one dimension with constant diffusivity. Its width is 4 mm after four seconds. What is the width after sixteen seconds?",
+      "8 mm",
+      "16 mm",
+      "64 mm",
+      "The standard deviation is proportional to the square root of time. Multiplying time by four doubles the width.",
+    ),
+  ],
+  28: [
+    question(
+      "A vacuum plane wave doubles its electric field amplitude at the same frequency. What happens to its average intensity?",
+      "It quadruples",
+      "It doubles",
+      "It stays fixed",
+      "The magnetic field amplitude also doubles. The mean energy flux is proportional to the square of the electric field amplitude.",
+    ),
+    question(
+      "A pulse reflects from a 50 Ω load on an ideal 50 Ω cable. What voltage reflection coefficient should you expect?",
+      "Zero",
+      "Positive one",
+      "Negative one",
+      "The numerator is the difference of the load and line impedances. It vanishes for a matched load, so there is no returning pulse.",
+    ),
+  ],
 };
 export function filmQuestions(id) {
   const questions = prompts[id];

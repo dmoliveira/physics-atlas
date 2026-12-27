@@ -19,7 +19,7 @@ const sec = (time) => time.split(":").reduce((a, x) => a * 60 + Number(x), 0);
 test("all film chapters align with full transcripts and valid live experiment settings", () => {
   assert.deepEqual(
     stories.map((f) => f.id),
-    [...studyPaths.map((p) => p.id), ...capstones.map((c) => c.film)],
+    [...studyPaths.map((p) => p.film), ...capstones.map((c) => c.film)],
   );
   for (const f of stories) {
     const id = f.id;
@@ -36,7 +36,9 @@ test("all film chapters align with full transcripts and valid live experiment se
     assert.equal(f.scenes.length, 7);
     const cap = f.capstone ? capstones[f.capstone - 1] : null;
     if (cap) assert.ok(cap.lessons.includes(f.lesson));
-    else assert.equal(lessons.find((l) => l.slug === f.lesson).path, f.id);
+    const path = studyPaths.find((p) => p.film === id);
+    if (!cap)
+      assert.equal(lessons.find((l) => l.slug === f.lesson).path, path.id);
     const ends = frames.slice(1).map((n) => n / fps);
     assert.ok(ends.at(-1) > 60);
     const words = f.scenes.map(() => []);
@@ -63,7 +65,7 @@ test("all film chapters align with full transcripts and valid live experiment se
       }
       if (!scene.lab) continue;
       const lab = labs[scene.lab - 1];
-      assert.equal(lab.path, f.id);
+      assert.equal(lab.path, path.id);
       const inputs = [scene.a, scene.b];
       inputs.forEach((v, i) =>
         assert.ok(allowed(v, lab.controls[i]), lab.name),
@@ -80,8 +82,34 @@ test("all film chapters align with full transcripts and valid live experiment se
 });
 test("film plot domains and numerical focus values", () => {
   const examples = [
-    55.174911, 3, 0.5, 0.5, 0.628319, 15, 30, 4, 400.561, 3, 50, 1.25, 2.1,
-    2.837, 3, 4095, 0.0914, -0.4, 2, 1, 36.04012, 3.136, 8.748, 0.1225,
+    55.174911,
+    3,
+    0.5,
+    0.5,
+    0.628319,
+    15,
+    30,
+    4,
+    400.561,
+    3,
+    50,
+    1.25,
+    2.1,
+    2.837,
+    3,
+    4095,
+    0.0914,
+    -0.4,
+    2,
+    1,
+    36.04012,
+    3.136,
+    8.748,
+    0.1225,
+    0.25,
+    0.25,
+    8,
+    -1 / 3,
   ];
   assert.equal(Object.keys(curves).length, examples.length);
   for (const [i, expected] of examples.entries()) {
@@ -118,7 +146,7 @@ test("all film questions have distinct options, an explanation and a live experi
       ids.push(q.key);
     }
   }
-  assert.equal(new Set(ids).size, 48);
+  assert.equal(new Set(ids).size, 2 * stories.length);
   assert.deepEqual(ids.sort(), validCheckpoints.slice().sort());
 });
 test("legacy backups default to uninterrupted playback and ignore foreign checkpoint keys", () => {
@@ -134,9 +162,9 @@ test("legacy backups default to uninterrupted playback and ignore foreign checkp
   const state = clean({
     ...legacy,
     pauseChecks: true,
-    filmChecks: ["1-2", "1-2", "3-5", "24-1", 24, "25-2"],
+    filmChecks: ["1-2", "1-2", "3-5", "24-1", 24, "25-2", "29-2"],
   });
-  assert.deepEqual(state.filmChecks, ["1-2", "3-5"]);
+  assert.deepEqual(state.filmChecks, ["1-2", "3-5", "25-2"]);
   assert.equal(clean(state).pauseChecks, true);
   assert.equal(clean({ ...state, pauseChecks: "true" }).pauseChecks, false);
 });

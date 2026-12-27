@@ -91,7 +91,7 @@ function header(icon, p, i, title, accent) {
   );
   box(274, 33, 1, 24, "#47677a");
   text(
-    (p.film ? "Capstone " + p.year : "Path " + pad(p.order)) +
+    (p.order ? "Path " + pad(p.order) : "Capstone " + p.year) +
       "   /   " +
       p.title,
     300,
@@ -368,7 +368,7 @@ export async function animator(movie, timing) {
   ]);
   const p = movie.capstone
     ? capstones[movie.capstone - 1]
-    : paths[movie.id - 1];
+    : paths.find((path) => path.film === movie.id);
   const runs = movie.scenes.map((s) =>
     s.settings ? p.model(...s.settings) : null,
   );

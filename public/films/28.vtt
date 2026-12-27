@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.595
+A voltage pulse travels down a cable.
+
+00:00:02.645 --> 00:00:04.086
+An echo comes back.
+
+00:00:04.136 --> 00:00:08.105
+To interpret it, first consider how a
+travelling wave carries energy,
+
+00:00:08.105 --> 00:00:11.039
+then look at the load where the pulse
+turns around.
+
+00:00:11.800 --> 00:00:16.082
+In vacuum the electric field and magnetic
+field oscillate at right
+
+00:00:16.082 --> 00:00:17.444
+angles to each other.
+
+00:00:17.494 --> 00:00:19.228
+They reach their peaks together.
+
+00:00:19.278 --> 00:00:23.109
+Rotate the scene to see the two planes and
+the direction of travel.
+
+00:00:23.850 --> 00:00:27.531
+Double the electric field amplitude at the
+same frequency.
+
+00:00:27.581 --> 00:00:29.919
+The magnetic amplitude also doubles.
+
+00:00:29.969 --> 00:00:33.512
+The energy flux depends on the product of
+the two fields,
+
+00:00:33.512 --> 00:00:36.807
+so the average intensity becomes four
+times as large.
+
+00:00:37.550 --> 00:00:40.591
+Inside a cable the signal travels more
+slowly.
+
+00:00:40.641 --> 00:00:44.131
+Suppose its speed is two hundred million
+metres per second.
+
+00:00:44.181 --> 00:00:46.791
+With a three hundred nanosecond return
+delay,
+
+00:00:46.791 --> 00:00:48.822
+half that time gets it to the load.
+
+00:00:48.872 --> 00:00:50.792
+The distance is thirty metres.
+
+00:00:51.550 --> 00:00:53.631
+The line impedance is fifty ohms.
+
+00:00:53.681 --> 00:00:57.021
+A twenty five ohm load sends an inverted
+pulse back.
+
+00:00:57.071 --> 00:00:59.750
+Its amplitude is a third of the original.
+
+00:00:59.800 --> 00:01:03.524
+A small resistance pulls the voltage down
+at the termination.
+
+00:01:04.250 --> 00:01:05.850
+Match the load to the line.
+
+00:01:05.900 --> 00:01:08.771
+All the incident energy goes into the
+resistor.
+
+00:01:08.821 --> 00:01:11.002
+The signal still takes time to get there.
+
+00:01:11.052 --> 00:01:14.904
+With no return, the source cannot infer
+the distance from an echo.
+
+00:01:15.650 --> 00:01:17.747
+Raise the load to one hundred ohms.
+
+00:01:17.797 --> 00:01:20.028
+The return now has positive sign.
+
+00:01:20.078 --> 00:01:23.326
+Its voltage is still a third of the
+incident voltage,
+
+00:01:23.326 --> 00:01:26.084
+so the reflected power fraction is one
+ninth.
+
+00:01:26.134 --> 00:01:29.901
+Change the cable length and look for the
+change in arrival time.
